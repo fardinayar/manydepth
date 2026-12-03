@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-12-03T11:50:12.478149+00:00",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "experiments": 11,
+  "completed_training_runs": 33,
+  "input_height": 182,
+  "input_width": 630,
+  "encoder": "vitb",
+  "depth_reference": "KITTI Eigen benchmark ground truth, 652 images per evaluation",
+  "boundary_reference": "Frozen Depth Anything V2-Large pseudo-ground truth at matched input resolution",
+  "aggregation": "Mean and sample standard deviation (ddof=1) of per-run image means across training seeds",
+  "boundary_uncertainty": "Driving-sequence bootstrap intervals within each seed, separate from across-seed standard deviations",
+  "working_tree_base_commit": "ae07dbbc5022a2b4dfc73ba523655e8776cfaf3c",
+  "files_sha256": {
+    "boundary_per_seed.csv": "9a37cacec31085e3d77016485db78be15fed4fd1471efd7199297eb0ba6daffe",
+    "boundary_seed_1.json": "b357ee82bac887b2667f81e6d4d58dff7f25ff2881c9d646d5ca9f0208408d70",
+    "boundary_seed_2.json": "17b6717be7080ad02a78ba9f6db40c3227f572fa428a54041c1036eb72e56fab",
+    "boundary_seed_3.json": "c2a6dd87ceb848ea418253e2219e8a1f00db1cdde3f1ed2f9129b59f3b9de863",
+    "boundary_summary.csv": "ea7b7930e17af87d9ff1bb5ca0520641da8ad3885ce8332f76173627a6692137",
+    "depth_per_seed.csv": "b082c8a320b1adfc1e44c8c6cf19286cf291bd46a7443856d3b96f07fec0dd1f",
+    "depth_summary.csv": "103a5c853f11c2d641901c178f2b5cac764de3c24b6dea9c8d94c719ab87e941",
+    "experiment_manifest.json": "a69428a76d1ca52707350e1089327e03acef1d54b19c0e07ecb95bc268ee8db3",
+    "results.json": "a47aebb1059b394c39c40facfcbd22a4ef88015b2929f8916e8e4f4cfabd8d68"
+  },
+  "csv_line_endings": "LF; values unchanged from the local evaluation exports"
+}
