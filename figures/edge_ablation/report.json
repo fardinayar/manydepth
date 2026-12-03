@@ -1,0 +1,180 @@
+{
+  "protocol": "sparse valid-neighbor boundary proxy; not iBims DBE",
+  "arguments": {
+    "model": null,
+    "data_path": "kitti_data",
+    "split": "eigen_benchmark",
+    "output": "figures/edge_ablation",
+    "device": "cpu",
+    "threads": 4,
+    "max_samples": 0,
+    "ratio": 1.25,
+    "min_jump": 0.5,
+    "band": 3,
+    "tolerances": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "max_depth": 300,
+    "bootstrap": 2000,
+    "resume": true
+  },
+  "models": {
+    "full": "released/mdp/weights_4",
+    "no_head": "released/mdp_no_cls_scale_shift/weights_4"
+  },
+  "frames": 652,
+  "max_standardized_raw_output_difference": {
+    "full": 4.76837158203125e-07,
+    "no_head": 0.0
+  },
+  "max_absrel_difference_from_saved_evaluation": {
+    "full": 0.007904276251792908,
+    "no_head": 0.03917384147644043
+  },
+  "reload_and_affine_checks_frames": {
+    "full": 4,
+    "no_head": 652
+  },
+  "paired_differences": {
+    "full_minus_no_head": {
+      "metric_all_absrel": {
+        "mean": -5.210244148238305e-06,
+        "ci95": [
+          -0.0007796488575786468,
+          0.0007346500325151655
+        ],
+        "sequences": 28,
+        "frames": 652
+      },
+      "metric_boundary_absrel": {
+        "mean": -0.0014287807542462403,
+        "ci95": [
+          -0.0038777866409458305,
+          0.0007085361672014612
+        ],
+        "sequences": 28,
+        "frames": 617
+      },
+      "metric_interior_absrel": {
+        "mean": -4.124396303497209e-06,
+        "ci95": [
+          -0.000779442188205721,
+          0.0007347847409923857
+        ],
+        "sequences": 28,
+        "frames": 652
+      },
+      "median_all_absrel": {
+        "mean": -3.266034567831484e-05,
+        "ci95": [
+          -0.0005297874098899373,
+          0.0004716118003042367
+        ],
+        "sequences": 28,
+        "frames": 652
+      },
+      "median_boundary_absrel": {
+        "mean": -0.0010834499662274093,
+        "ci95": [
+          -0.0034642435913333435,
+          0.0010050362409558874
+        ],
+        "sequences": 28,
+        "frames": 617
+      },
+      "median_interior_absrel": {
+        "mean": -3.228852799607932e-05,
+        "ci95": [
+          -0.0005272268198518566,
+          0.0004734209567961608
+        ],
+        "sequences": 28,
+        "frames": 652
+      },
+      "affine_all_absrel": {
+        "mean": -0.00015599569420050258,
+        "ci95": [
+          -0.0006184395038097479,
+          0.0003211394393999189
+        ],
+        "sequences": 28,
+        "frames": 652
+      },
+      "affine_boundary_absrel": {
+        "mean": -0.001638960220052512,
+        "ci95": [
+          -0.004049392559095262,
+          0.0005950629101992388
+        ],
+        "sequences": 28,
+        "frames": 617
+      },
+      "affine_interior_absrel": {
+        "mean": -0.00015276703309336322,
+        "ci95": [
+          -0.0006149163322854684,
+          0.0003207019516439676
+        ],
+        "sequences": 28,
+        "frames": 652
+      },
+      "affine_all_gradient_rel": {
+        "mean": -4.478257447469313e-05,
+        "ci95": [
+          -0.0003825219922553961,
+          0.0003674932978640893
+        ],
+        "sequences": 28,
+        "frames": 652
+      },
+      "affine_boundary_gradient_rel": {
+        "mean": -0.0013362082877573648,
+        "ci95": [
+          -0.003827262740678382,
+          0.0008593758981500303
+        ],
+        "sequences": 28,
+        "frames": 617
+      },
+      "f1_0px": {
+        "mean": 1.9574987537165096e-05,
+        "ci95": [
+          -0.0016783638366635585,
+          0.001694709236980631
+        ],
+        "sequences": 28,
+        "frames": 617
+      },
+      "f1_1px": {
+        "mean": 0.0001872828756071591,
+        "ci95": [
+          -0.0017177185000341768,
+          0.002171216648431631
+        ],
+        "sequences": 28,
+        "frames": 617
+      },
+      "f1_2px": {
+        "mean": 0.0005237774714729633,
+        "ci95": [
+          -0.0016102213858195798,
+          0.002528950711402799
+        ],
+        "sequences": 28,
+        "frames": 617
+      },
+      "f1_3px": {
+        "mean": 0.000824275142098988,
+        "ci95": [
+          -0.0013626280671777027,
+          0.003022715402193822
+        ],
+        "sequences": 28,
+        "frames": 617
+      }
+    }
+  }
+}

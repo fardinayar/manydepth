@@ -1,0 +1,7 @@
+# Keep alpha/rank = 1, matching the rank-16 baseline and rank-32 ablation.
+extends: base_vitb.yaml
+model_name: vitb_rank8
+lora_encoder_rank: 8
+lora_encoder_alpha: 8
+lora_decoder_rank: 8
+lora_decoder_alpha: 8

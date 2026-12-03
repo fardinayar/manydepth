@@ -1,0 +1,3 @@
+extends: base_vitb.yaml
+model_name: vitb_pose_from_scratch
+pose_from_scratch: true

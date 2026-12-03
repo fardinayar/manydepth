@@ -1,0 +1,5 @@
+extends: ../../../ablation_no_consistency_loss.yaml
+log_dir: outs/vitb_multiseed
+model_name: vitb_no_consistency_loss_seed2
+pytorch_random_seed: 2
+dataloader_seed: 2

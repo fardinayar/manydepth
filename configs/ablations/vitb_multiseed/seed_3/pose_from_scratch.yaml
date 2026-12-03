@@ -1,0 +1,5 @@
+extends: ../../../ablation_pose_from_scratch.yaml
+log_dir: outs/vitb_multiseed
+model_name: vitb_pose_from_scratch_seed3
+pytorch_random_seed: 3
+dataloader_seed: 3

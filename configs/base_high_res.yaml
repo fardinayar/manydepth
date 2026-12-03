@@ -19,7 +19,7 @@ max_depth: 300.0                  # Maximum depth value (meters)
 frame_ids: [0, -1, 1]             # Frame indices to load (0=ref, -1=prev, 1=next)
 
 # OPTIMIZATION
-batch_size: 12                    # Training batch size
+batch_size: 6                    # Training batch size
 learning_rate: 0.0001             # Learning rate
 num_epochs: 5                     # Number of training epochs
 pytorch_random_seed: null         # Random seed for reproducibility (null = no fix)
@@ -38,7 +38,7 @@ consistency_global_ssi_weight: 1.0  # Weight of the global SSI term, relative to
 
 # SYSTEM
 no_cuda: false                    # Disable CUDA (CPU only)
-num_workers: 12                   # DataLoader workers
+num_workers: 6                   # DataLoader workers
 
 # LOADING
 load_weights_folder: null        # Path to folder to resume from (encoder/depth/pose weights)
@@ -70,7 +70,7 @@ g2s: true                        # Use g2s (gradient-to-scale) loss
 g2s_weight_factor: 4    ####         # g2s ramp-up: max_steps = factor * (total_steps / num_epochs)
 data_percent: 100.0               # Percent of training data to use (1–100)
 pose_from_scratch: false          # Initialize pose encoder/decoder randomly (no pretrain)
-gradient_accumulation_steps: 1    # Gradient accumulation steps (effective batch = batch_size * this)
+gradient_accumulation_steps: 2    # Gradient accumulation steps (effective batch = batch_size * this)
 
 # Ablation: LoRA (encoder/decoder)
 lora_encoder_rank: 16              # LoRA rank for the encoder

@@ -1,6 +1,6 @@
-# Ablation: do not ignore the top high-loss pixels (keep all pixels in the reprojection loss).
-extends: base.yaml
-model_name: "high_lora"
+# Ablation: increase encoder and decoder LoRA rank/alpha from 16 to 32.
+extends: base_vitb.yaml
+model_name: "vitb_rank32"
 lora_decoder_rank: 32
 lora_decoder_alpha: 32
 lora_encoder_rank: 32

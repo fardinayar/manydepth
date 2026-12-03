@@ -1,0 +1,5 @@
+extends: ../../vitb_head/lowres_without_head.yaml
+log_dir: outs/vitb_multiseed
+model_name: vitb_lowres_without_head_seed3
+pytorch_random_seed: 3
+dataloader_seed: 3

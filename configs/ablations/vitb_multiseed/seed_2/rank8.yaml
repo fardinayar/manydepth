@@ -1,0 +1,5 @@
+extends: ../../../ablation_lora_rank8.yaml
+log_dir: outs/vitb_multiseed
+model_name: vitb_rank8_seed2
+pytorch_random_seed: 2
+dataloader_seed: 2

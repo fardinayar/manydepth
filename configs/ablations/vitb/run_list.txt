@@ -1,0 +1,12 @@
+# ViT-B component ablations; completed runs are skipped automatically.
+# All use low resolution, one fixed seed, and the existing train.py entry point.
+# Data-efficiency results remain ViT-S and are excluded from this queue.
+configs/ablation_no_consistency_loss.yaml
+configs/ablation_no_ignore_high_low_loss.yaml
+configs/ablation_gps_g2s_original.yaml
+configs/ablation_gps_ratio_matched.yaml
+configs/ablation_no_loss_dynamic_weight.yaml
+configs/high_lora.yaml
+configs/ablation_pose_from_scratch.yaml
+configs/ablation_pose_from_scratch_2x.yaml
+configs/ablation_lora_rank8.yaml

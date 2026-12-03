@@ -132,6 +132,7 @@ class TrainConfig:
     encoder_lr_coef: float
     encoder_token_lr_coef: float
     g2s: bool
+    gps_loss_variant: str  # robust_log, g2s_original, or g2s_ratio_matched
     g2s_weight_factor: int  # Factor for g2s weight ramp (maximum_steps = factor * total_steps / num_epochs)
     data_percent: float
     pose_from_scratch: bool
@@ -146,6 +147,9 @@ class TrainConfig:
     lora_dropout: float
 
     use_cls_scale_shift: bool
+    train_cls_token: Optional[bool]  # None preserves the legacy head-dependent policy.
+    isolate_cls_head_rng: bool  # Keep shared initialization unchanged when adding the head.
+    dataloader_seed: Optional[int]  # Independent train/validation sampling generators.
 
     # Scheduler
     cosine_min_lr_factor: float
@@ -172,6 +176,12 @@ class TrainConfig:
             d["pose_weights_init"] = d.pop("weights_init")
         if "use_cls_scale_shift" not in d:
             d["use_cls_scale_shift"] = False
+        d.setdefault("train_cls_token", None)
+        d.setdefault("isolate_cls_head_rng", False)
+        d.setdefault("dataloader_seed", None)
+        d.setdefault("gps_loss_variant", "robust_log")
+        if d["gps_loss_variant"] not in {"robust_log", "g2s_original", "g2s_ratio_matched"}:
+            raise ValueError("Unknown gps_loss_variant: {!r}".format(d["gps_loss_variant"]))
         if "encoder_token_lr_coef" not in d:
             d["encoder_token_lr_coef"] = 0.1
         if "consistency_global_ssi" not in d:

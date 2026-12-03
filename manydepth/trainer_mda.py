@@ -16,6 +16,7 @@ import numpy as np
 import time
 import random
 import math
+import hashlib
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -27,7 +28,7 @@ import json
 
 from utils import readlines, sec_to_hm_str
 from layers import SSIM, BackprojectDepth, Project3D, transformation_from_parameters, \
-    disp_to_depth, get_smooth_loss
+    disp_to_depth, get_smooth_loss, gps_scale_loss, gps_scale_loss_weight
 import loralib as lora
 
 import datasets, networks
@@ -112,7 +113,10 @@ class Trainer:
             for param in self.models["encoder"].parameters():
                 param.requires_grad = True
 
-        if self.opt.use_cls_scale_shift:
+        train_cls_token = self.opt.train_cls_token
+        if train_cls_token is None:
+            train_cls_token = self.opt.use_cls_scale_shift
+        if train_cls_token:
             activated_cls_params = 0
             activated_cls_tensors = 0
             for name, param in self.models["encoder"].named_parameters():
@@ -137,6 +141,7 @@ class Trainer:
             patch_h=self.opt.height // 14,
             patch_w=self.opt.width // 14,
             use_cls_scale_shift=self.opt.use_cls_scale_shift,
+            isolate_cls_head_rng=self.opt.isolate_cls_head_rng,
         )
 
         depth_anything_path = os.path.join(
@@ -338,10 +343,14 @@ class Trainer:
             self.opt.data_path, train_filenames, self.opt.height, self.opt.width,
             frames_to_load, 4, is_train=True, img_ext=img_ext, load_gps=self.g2s)
         
+        train_generator = val_generator = None
+        if self.opt.dataloader_seed is not None:
+            train_generator = torch.Generator().manual_seed(self.opt.dataloader_seed)
+            val_generator = torch.Generator().manual_seed(self.opt.dataloader_seed + 1)
         self.train_loader = DataLoader(
             train_dataset, self.opt.batch_size, True,
             num_workers=self.opt.num_workers, pin_memory=True, drop_last=True,
-            worker_init_fn=seed_worker)
+            worker_init_fn=seed_worker, generator=train_generator)
         val_dataset = self.dataset(
             self.opt.data_path, val_filenames, self.opt.height, self.opt.width,
             frames_to_load, 4, is_train=False, img_ext=img_ext, load_gps=self.g2s)
@@ -353,7 +362,9 @@ class Trainer:
         val_num_workers = min(self.opt.num_workers, 2)
         self.val_loader = DataLoader(
             val_dataset, self.opt.batch_size, False,
-            num_workers=val_num_workers, pin_memory=False, drop_last=False)
+            num_workers=val_num_workers, pin_memory=False, drop_last=False,
+            generator=val_generator,
+            worker_init_fn=seed_worker if val_generator is not None else None)
         self.val_iter = iter(self.val_loader)
 
         self.writers = {}
@@ -396,6 +407,61 @@ class Trainer:
         if maximum_steps <= 0:
             return 1
         return (self.step / maximum_steps) ** 2 if self.step <= maximum_steps else 1
+
+    def preflight(self):
+        """One disposable optimizer step through the normal training entry point."""
+        def digest(tensor):
+            return hashlib.sha256(tensor.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+
+        model_hashes = {}
+        for name, model in self.models.items():
+            sha = hashlib.sha256()
+            for key, value in sorted(model.state_dict().items()):
+                if name == "depth" and key.startswith("cls_scale_shift."):
+                    continue
+                sha.update(key.encode())
+                sha.update(str(value.dtype).encode())
+                sha.update(str(tuple(value.shape)).encode())
+                sha.update(value.detach().cpu().contiguous().numpy().tobytes())
+            model_hashes[name] = sha.hexdigest()
+        report = {"config": self.opt.to_dict(), "shared_model_sha256": model_hashes,
+                  "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
+                  "train_items": len(self.train_loader.dataset),
+                  "optimizer_steps": self.num_total_steps}
+        iterator = iter(self.train_loader)
+        try:
+            batch = next(iterator)
+            report["first_batch_sha256"] = {repr(k): digest(v) for k, v in batch.items()}
+            _, losses, _ = self.process_batch(batch, is_train=True)
+            loss = losses["loss"]
+            if not torch.isfinite(loss):
+                raise ValueError("Non-finite preflight loss")
+            loss.backward()
+            trainable = [p for model in self.models.values() for p in model.parameters() if p.requires_grad]
+            if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in trainable):
+                raise ValueError("Non-finite preflight gradient")
+            if self.opt.max_grad_norm > 0:
+                torch.nn.utils.clip_grad_norm_(trainable, self.opt.max_grad_norm)
+            self.model_optimizer.step()
+            if any(not torch.isfinite(p).all() for p in trainable):
+                raise ValueError("Non-finite parameters after preflight optimizer step")
+            report.update({"state": "passed", "loss": float(loss.detach()),
+                           "gps_loss_variant": self.opt.gps_loss_variant,
+                           "gps_loss": float(losses.get("g2s_loss", torch.tensor(0.))),
+                           "gps_coefficient": float(losses.get("g2s_coefficient", torch.tensor(0.)))})
+            if not self.opt.no_cuda:
+                report["peak_reserved_mib"] = torch.cuda.max_memory_reserved()/2**20
+            path = os.path.join(self.log_path, "preflight.json")
+            with open(path, "w") as handle:
+                json.dump(report, handle, indent=2)
+            print(f"PREFLIGHT PASSED: {self.opt.model_name}; loss={report['loss']:.6f}; report={path}", flush=True)
+        finally:
+            if hasattr(iterator, "_shutdown_workers"):
+                iterator._shutdown_workers()
+            if hasattr(self.val_iter, "_shutdown_workers"):
+                self.val_iter._shutdown_workers()
+            for writer in self.writers.values():
+                writer.close()
     
     def get_warmup_factor(self):
         """Calculate warmup factor for learning rate
@@ -954,34 +1020,23 @@ class Trainer:
             t12 = self.pose_translation_norm(outputs[("translation", 0, -1)])
             t23 = self.pose_translation_norm(outputs[("translation", 0, 1)])
 
-            eps = 1e-5
-            min_gps_motion = 0.05
-
-            pred_t = torch.stack([t12, t23], dim=1).clamp_min(eps)
+            pred_t = torch.stack([t12, t23], dim=1)
             gps12 = inputs["gps12"].float().view(-1)
             gps23 = inputs["gps23"].float().view(-1)
             gps_t = torch.stack([gps12, gps23], dim=1).to(
                 device=pred_t.device, dtype=pred_t.dtype
             )
 
-            valid_g2s = gps_t > min_gps_motion
-            clamped_gps_t = gps_t.clamp_min(eps)
-            log_scale_error = (torch.log(pred_t) - torch.log(clamped_gps_t)).clamp(-5.0, 5.0)
-
-            if valid_g2s.any().item():
-                g2s_loss = log_scale_error[valid_g2s].pow(2).mean()
-                scale_values = (clamped_gps_t / pred_t.detach())[valid_g2s]
-                losses["scale"] = scale_values.mean()
-            else:
-                g2s_loss = pred_t.new_tensor(0.0)
-                losses["scale"] = pred_t.new_tensor(0.0)
-            
-            if not self.opt.no_loss_dynamic_weight:
-                total_loss += self.g2s_weight() * g2s_loss * 0.5
-            else:
-                total_loss += g2s_loss
+            g2s_loss, scale_value, valid_ratio = gps_scale_loss(
+                pred_t, gps_t, variant=self.opt.gps_loss_variant)
+            coefficient = gps_scale_loss_weight(
+                self.opt.gps_loss_variant, self.epoch, self.opt.num_epochs,
+                self.g2s_weight(), fixed=self.opt.no_loss_dynamic_weight)
+            losses["scale"] = scale_value
+            total_loss += coefficient*g2s_loss
             losses["g2s_loss"] = g2s_loss.detach()
-            losses["g2s_valid_ratio"] = valid_g2s.float().mean()
+            losses["g2s_valid_ratio"] = valid_ratio
+            losses["g2s_coefficient"] = pred_t.new_tensor(coefficient)
             
         losses["loss"] = total_loss
 

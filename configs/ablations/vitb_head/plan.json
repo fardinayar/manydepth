@@ -1,0 +1,12 @@
+{
+  "description": "One fixed-seed pair at 182x630 only; with head followed by without head.",
+  "allowed_gpu_indices": [
+    0,
+    1
+  ],
+  "preferred_gpu_index": 0,
+  "configs": [
+    "configs/ablations/vitb_head/lowres_with_head.yaml",
+    "configs/ablations/vitb_head/lowres_without_head.yaml"
+  ]
+}

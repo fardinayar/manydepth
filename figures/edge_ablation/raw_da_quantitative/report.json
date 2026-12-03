@@ -1,0 +1,46 @@
+{
+  "protocol": "sparse valid-neighbor boundary proxy; not iBims DBE",
+  "arguments": {
+    "model": [
+      "raw_da=pretrained:vits:182x630"
+    ],
+    "data_path": "kitti_data",
+    "split": "eigen_benchmark",
+    "output": "figures/edge_ablation/raw_da_quantitative",
+    "device": "cpu",
+    "threads": 4,
+    "max_samples": 0,
+    "ratio": 1.25,
+    "min_jump": 0.5,
+    "band": 3,
+    "tolerances": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "max_depth": 300,
+    "bootstrap": 2000,
+    "resume": true
+  },
+  "models": {
+    "raw_da": "pretrained:vits:182x630"
+  },
+  "frames": 652,
+  "max_standardized_raw_output_difference": {
+    "raw_da": 0.0
+  },
+  "max_absrel_difference_from_saved_evaluation": {
+    "raw_da": null
+  },
+  "reload_and_affine_checks_frames": {
+    "raw_da": 303
+  },
+  "inference_dimensions": {
+    "raw_da": [
+      182,
+      630
+    ]
+  },
+  "paired_differences": {}
+}

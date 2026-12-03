@@ -1,0 +1,5 @@
+extends: ../../../ablation_no_loss_dynamic_weight.yaml
+log_dir: outs/vitb_multiseed
+model_name: vitb_fixed_loss_weights_seed3
+pytorch_random_seed: 3
+dataloader_seed: 3

@@ -1,0 +1,23 @@
+# Additional seeds only; seed 1 is already complete. No low-data or retired variants.
+configs/ablations/vitb_multiseed/seed_2/with_head.yaml
+configs/ablations/vitb_multiseed/seed_2/without_head.yaml
+configs/ablations/vitb_multiseed/seed_2/no_consistency_loss.yaml
+configs/ablations/vitb_multiseed/seed_2/no_ignore_high_low_loss.yaml
+configs/ablations/vitb_multiseed/seed_2/gps_g2s_original.yaml
+configs/ablations/vitb_multiseed/seed_2/gps_ratio_matched.yaml
+configs/ablations/vitb_multiseed/seed_2/fixed_loss_weights.yaml
+configs/ablations/vitb_multiseed/seed_2/rank8.yaml
+configs/ablations/vitb_multiseed/seed_2/rank32.yaml
+configs/ablations/vitb_multiseed/seed_2/pose_from_scratch.yaml
+configs/ablations/vitb_multiseed/seed_2/pose_from_scratch_2x.yaml
+configs/ablations/vitb_multiseed/seed_3/with_head.yaml
+configs/ablations/vitb_multiseed/seed_3/without_head.yaml
+configs/ablations/vitb_multiseed/seed_3/no_consistency_loss.yaml
+configs/ablations/vitb_multiseed/seed_3/no_ignore_high_low_loss.yaml
+configs/ablations/vitb_multiseed/seed_3/gps_g2s_original.yaml
+configs/ablations/vitb_multiseed/seed_3/gps_ratio_matched.yaml
+configs/ablations/vitb_multiseed/seed_3/fixed_loss_weights.yaml
+configs/ablations/vitb_multiseed/seed_3/rank8.yaml
+configs/ablations/vitb_multiseed/seed_3/rank32.yaml
+configs/ablations/vitb_multiseed/seed_3/pose_from_scratch.yaml
+configs/ablations/vitb_multiseed/seed_3/pose_from_scratch_2x.yaml

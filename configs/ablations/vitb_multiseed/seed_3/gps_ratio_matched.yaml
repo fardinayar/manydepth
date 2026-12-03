@@ -1,0 +1,5 @@
+extends: ../../../ablation_gps_ratio_matched.yaml
+log_dir: outs/vitb_multiseed
+model_name: vitb_gps_ratio_matched_seed3
+pytorch_random_seed: 3
+dataloader_seed: 3

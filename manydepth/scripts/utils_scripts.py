@@ -132,6 +132,11 @@ def setup_models(
             out_channels=config["out_channels"],
             use_cls_scale_shift=getattr(saved_cfg, "use_cls_scale_shift", False),
         )
+        networks.load_depth_head_weights(
+            depth_decoder,
+            encoder_name=depth_anything_encoder,
+            checkpoint_dir=saved_cfg.depth_anything_checkpoint_dir,
+        )
         if not saved_cfg.no_lora:
             encoder = replace_linear_with_lora(
                 encoder,

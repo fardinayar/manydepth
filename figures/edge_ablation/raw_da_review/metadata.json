@@ -1,0 +1,21 @@
+{
+  "samples": [
+    0,
+    12,
+    110,
+    217,
+    244,
+    401,
+    434,
+    651
+  ],
+  "height": 182,
+  "width": 630,
+  "encoder": "vits",
+  "preprocessing": "PIL LANCZOS + ImageNet normalization",
+  "models": {
+    "raw_da": "checkpoints/depth_anything_v2_vits.pth",
+    "full": "released/mdp/weights_4",
+    "no_head": "released/mdp_no_cls_scale_shift/weights_4"
+  }
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "frame": 0,
+    "object": "wall_and_pole",
+    "roi": [
+      680,
+      60,
+      890,
+      250
+    ],
+    "image": "figures/edge_ablation/raw_da_review/000_wall_and_pole.png"
+  },
+  {
+    "frame": 12,
+    "object": "gate_and_pillar",
+    "roi": [
+      930,
+      60,
+      1170,
+      330
+    ],
+    "image": "figures/edge_ablation/raw_da_review/012_gate_and_pillar.png"
+  },
+  {
+    "frame": 110,
+    "object": "cyclist",
+    "roi": [
+      210,
+      150,
+      400,
+      360
+    ],
+    "image": "figures/edge_ablation/raw_da_review/110_cyclist.png"
+  },
+  {
+    "frame": 217,
+    "object": "parked_car",
+    "roi": [
+      690,
+      150,
+      890,
+      330
+    ],
+    "image": "figures/edge_ablation/raw_da_review/217_parked_car.png"
+  },
+  {
+    "frame": 244,
+    "object": "car_and_distant_trunks",
+    "roi": [
+      540,
+      100,
+      795,
+      300
+    ],
+    "image": "figures/edge_ablation/raw_da_review/244_car_and_distant_trunks.png"
+  },
+  {
+    "frame": 244,
+    "object": "near_tree_trunk",
+    "roi": [
+      900,
+      25,
+      1045,
+      320
+    ],
+    "image": "figures/edge_ablation/raw_da_review/244_near_tree_trunk.png"
+  },
+  {
+    "frame": 401,
+    "object": "traffic_island_sign",
+    "roi": [
+      460,
+      130,
+      670,
+      300
+    ],
+    "image": "figures/edge_ablation/raw_da_review/401_traffic_island_sign.png"
+  },
+  {
+    "frame": 434,
+    "object": "cyclist_and_rail",
+    "roi": [
+      740,
+      135,
+      900,
+      300
+    ],
+    "image": "figures/edge_ablation/raw_da_review/434_cyclist_and_rail.png"
+  },
+  {
+    "frame": 651,
+    "object": "car",
+    "roi": [
+      550,
+      140,
+      740,
+      290
+    ],
+    "image": "figures/edge_ablation/raw_da_review/651_car.png"
+  },
+  {
+    "frame": 651,
+    "object": "signs",
+    "roi": [
+      170,
+      70,
+      340,
+      230
+    ],
+    "image": "figures/edge_ablation/raw_da_review/651_signs.png"
+  }
+]

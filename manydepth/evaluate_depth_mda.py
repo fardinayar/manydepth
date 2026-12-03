@@ -140,6 +140,11 @@ def evaluate(opt):
                 features=config['features'], in_channels=config['in_channels'], out_channels=config['out_channels'],
                 use_cls_scale_shift=getattr(opt, "use_cls_scale_shift", False),
             )
+            networks.load_depth_head_weights(
+                depth_decoder,
+                encoder_name=opt.depth_anything_encoder,
+                checkpoint_dir=opt.depth_anything_checkpoint_dir,
+            )
             if not opt.no_lora:
                 encoder = replace_linear_with_lora(
                     encoder, r=opt.lora_encoder_rank, lora_alpha=opt.lora_encoder_alpha, lora_dropout=0.0,

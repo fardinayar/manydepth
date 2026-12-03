@@ -105,11 +105,12 @@ def replace_conv_with_loraconv(model, r=4, lora_alpha=4, lora_dropout=0.0):
                 lora_dropout=lora_dropout
             )
 
-            # Copy the weights and bias from the original layer
+            # loralib.Conv2d wraps the frozen conv in `.conv`; older drops expose `.weight` directly.
+            base = new_layer.conv if hasattr(new_layer, "conv") else new_layer
             with torch.no_grad():
-                new_layer.weight.copy_(module.weight)
-                if module.bias is not None:
-                    new_layer.bias.copy_(module.bias)
+                base.weight.copy_(module.weight)
+                if module.bias is not None and base.bias is not None:
+                    base.bias.copy_(module.bias)
 
             # Replace the old layer with the new one
             setattr(model, name, new_layer)

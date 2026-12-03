@@ -14,6 +14,22 @@ MODEL_CONFIGS = {
 }
 
 
+def load_depth_head_weights(decoder, encoder_name='vits', checkpoint_dir='checkpoints'):
+    """Load the Depth Anything V2 DPT head into a student decoder.
+
+    Released checkpoints store LoRA adapters only, so the frozen head has to be
+    restored from the base checkpoint before those adapters are attached.
+    """
+    checkpoint_path = os.path.join(checkpoint_dir, f'depth_anything_v2_{encoder_name}.pth')
+    weights = torch.load(checkpoint_path, map_location='cpu')
+    decoder_weights = {
+        key.replace('depth_head.', '', 1): value
+        for key, value in weights.items()
+        if key.startswith('depth_head.')
+    }
+    return decoder.load_state_dict(decoder_weights, strict=False)
+
+
 def get_da_encoder_decoder(encoder_name='vits', checkpoint=True, checkpoint_dir='checkpoints'):
     cfg = MODEL_CONFIGS[encoder_name]
     da_model = DepthAnythingV2(
@@ -127,6 +143,7 @@ class ManyDepthAnythingDecoder(nn.Module):
         patch_h=518//14,
         patch_w=518//14,
         use_cls_scale_shift=False,
+        isolate_cls_head_rng=False,
     ):
         super(ManyDepthAnythingDecoder, self).__init__()
         self.num_ch_enc = in_channels
@@ -135,9 +152,15 @@ class ManyDepthAnythingDecoder(nn.Module):
         self.out_channels = out_channels
         self.use_clstoken = use_clstoken
         self.use_cls_scale_shift = use_cls_scale_shift
-        self.cls_scale_shift = (
-            ClsTokenScaleShiftCorrector(in_channels) if use_cls_scale_shift else None
-        )
+        self.cls_scale_shift = None
+        if use_cls_scale_shift:
+            if isolate_cls_head_rng:
+                # The optional head must not advance the CPU RNG used to
+                # initialize shared decoder layers and later LoRA adapters.
+                with torch.random.fork_rng(devices=[]):
+                    self.cls_scale_shift = ClsTokenScaleShiftCorrector(in_channels)
+            else:
+                self.cls_scale_shift = ClsTokenScaleShiftCorrector(in_channels)
 
         self.projects = nn.ModuleList([
             nn.Conv2d(

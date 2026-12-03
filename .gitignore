@@ -3,7 +3,7 @@
 outs
 checkpoints
 outs2
-kitti_data/
+kitti_data
 *.pth
 our_data/
 splits/cityscapes/gt_depths/*

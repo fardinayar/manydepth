@@ -1,0 +1,3 @@
+extends: base_vitb.yaml
+model_name: vitb_gps_ratio_matched
+gps_loss_variant: g2s_ratio_matched

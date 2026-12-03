@@ -1,0 +1,8 @@
+# Common recipe for all new ViT-B low-resolution ablations.
+extends: ablations/vitb_head/lowres_common.yaml
+log_dir: outs/vitb_ablations
+model_name: vitb_full
+pytorch_random_seed: 1
+dataloader_seed: 1
+use_cls_scale_shift: true
+gps_loss_variant: robust_log

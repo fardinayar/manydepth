@@ -21,56 +21,89 @@ A YAML config can inherit a base **inside the file** via `extends`, so you don't
 - **`extends: base.yaml`** – path is relative to the config file's directory. The base is loaded first, then the current file's keys override.
 - **`extends: [first.yaml, second.yaml]`** – multiple bases; first, then second, then this file.
 
-Example: `configs/ablation_no_lora.yaml` contains:
+Example: `configs/ablation_lora_rank8.yaml` contains:
 
 ```yaml
-extends: base.yaml
-no_lora: true
-model_name: "mdp_no_lora"
+extends: base_vitb.yaml
+model_name: vitb_rank8
+lora_encoder_rank: 8
+lora_encoder_alpha: 8
+lora_decoder_rank: 8
+lora_decoder_alpha: 8
 ```
 
-Then a single `-c configs/ablation_no_lora.yaml` gives you the full base plus these overrides (no need for `-c configs/base.yaml`).
+Then a single `-c configs/ablation_lora_rank8.yaml` resolves the inherited recipe plus these overrides.
 
-## Ablation configs
+## ViT-B ablations
 
-- **`base.yaml`** – full default set; use as the common base for experiments.
-- **`ablation_*.yaml`** – each extends `base.yaml` and overrides only the relevant flag(s) and `model_name`. No need to write a full config per ablation.
+`base_vitb.yaml` inherits the completed head experiment's recipe: ViT-B,
+182 × 630, seed 1, batch size 12, five epochs, and the existing local pose
+pretraining. New runs write to `outs/vitb_ablations/`. The completed full model
+and no-head model remain in `outs/vitb_head_ablation/`; reuse their results.
+`base.yaml` remains the legacy ViT-S base for historical recipes.
 
-Each ablation turns **one component off** relative to the full model in `base.yaml`.
+| Config | Change from the full ViT-B model |
+|--------|---------------------------------|
+| `ablation_no_cls_scale_shift.yaml` | No alignment head; already complete |
+| `ablation_no_consistency_loss.yaml` | No SSI consistency loss |
+| `ablation_no_ignore_high_low_loss.yaml` | Keep all reprojection pixels |
+| `ablation_gps_g2s_original.yaml` | Original G2S ratio loss and epoch schedule |
+| `ablation_gps_ratio_matched.yaml` | Ratio loss with our moving-pair mask, reduction, and schedule |
+| `ablation_no_loss_dynamic_weight.yaml` | Fixed GPS and SSI coefficients |
+| `high_lora.yaml` | Encoder and decoder LoRA rank/alpha 32 |
+| `ablation_lora_rank8.yaml` | Encoder and decoder LoRA rank/alpha 8 |
+| `ablation_pose_from_scratch.yaml` | Random pose initialization |
+| `ablation_pose_from_scratch_2x.yaml` | Random pose initialization, 10 epochs (2× budget) |
 
-| Config | Override (component removed) | model_name |
-|--------|----------|------------|
-| `ablation_no_lora.yaml` | no_lora: true | mdp_no_lora |
-| `ablation_no_consistency_loss.yaml` | no_consistency_loss: true | mdp_no_consistency_loss |
-| `ablation_no_loss_dynamic_weight.yaml` | no_loss_dynamic_weight: true | mdp_no_loss_dynamic_weight |
-| `ablation_no_ignore_high_low_loss.yaml` | ignore_high_low_loss_pixels: false | mdp_no_ignore_high_low_loss |
-| `ablation_no_cls_scale_shift.yaml` | use_cls_scale_shift: false | mdp_no_cls_scale_shift |
-| `ablation_no_g2s.yaml` | g2s: false | mdp_no_g2s |
-| `ablation_pose_from_scratch.yaml` | pose_from_scratch: true | mdp_pose_from_scratch |
+Rank 8, 16, and 32 all use alpha/rank = 1 in both encoder and decoder.
+The 2× pose run starts fresh with a ten-epoch cosine schedule, the same 500-step
+warmup and four-epoch GPS ramp, and a final checkpoint at `weights_9`.
+The low-data table keeps the existing ViT-S results in
+`released/mdp_{1,5,10,20,50}pct/weights_4/`. Its configs under `data_percent/`
+continue to inherit the ViT-S `base.yaml` and are excluded from the ViT-B queue.
 
-### Using one config file
+Use the existing trainer with a config argument for every run:
 
 ```bash
-# Any ablation: base inherited via extends, only the flag and model_name differ
-python manydepth/train.py -c configs/ablation_no_lora.yaml --log_dir outs/ablation_no_lora
-# Or base + CLI overrides
-python manydepth/train.py -c configs/base.yaml --log_dir outs/exp1 --no_lora
+CUDA_VISIBLE_DEVICES=0 /data/fardin/miniconda3/envs/manydepth/bin/python \
+  manydepth/train.py -c configs/ablation_gps_g2s_original.yaml
 ```
 
-### Layering configs via CLI (optional)
+`--validate-config` prints the resolved configuration without creating a model.
+`--preflight` performs one disposable forward/backward/optimizer step, saves
+`preflight.json`, and exits without a model checkpoint. Start actual training in
+a fresh process with the same config and seed.
 
-You can still pass **multiple** `-c` options; later files override earlier ones:
+The existing `ablation.sh` sequentially invokes that same training entry point.
+Its default list contains nine component runs, excluding the completed full
+and no-head models:
 
 ```bash
-python manydepth/train.py -c configs/base.yaml -c configs/ablation_no_lora.yaml --log_dir "$LOG_BASE_DIR/baseline_no_lora"
+bash ablation.sh --validate-only
+bash ablation.sh --list
+bash ablation.sh --gpu 0 --detach
+# Or select particular configs:
+bash ablation.sh --gpu 0 configs/ablation_gps_g2s_original.yaml
 ```
 
-## Examples matching ablation.sh
+The historical default queue accepts physical GPUs 0 and 1. A suite uses its
+explicit GPU allowlist; the current multi-seed suite permits only GPU 2, as
+requested on November 28. The queue checks card models and memory sizes, then
+exposes only the selected physical UUID. A mismatch or failure stops the queue.
+See [the experiment notes](../docs/VITB_ABLATIONS.md)
+for loss definitions, controls, output locations, and queue management.
+
+### Additional training seeds
+
+`ablations/vitb_multiseed/plan.json` describes the three-seed follow-up. Seed 1
+is reused; 22 inherited configs repeat the 11 retained experiments for seeds 2
+and 3. They change only the output names and the training/data-loader seeds.
+The existing trainer and queue are reused:
 
 ```bash
-# Full model (base + g2s via CLI)
-python manydepth/train.py -c configs/base.yaml --data_path "$DATA_PATH" --log_dir "$LOG_BASE_DIR/full_model" --png --g2s
-
-# No LoRA ablation (base + ablation file + CLI)
-python manydepth/train.py -c configs/base.yaml -c configs/ablation_no_lora.yaml --data_path "$DATA_PATH" --log_dir "$LOG_BASE_DIR/baseline_no_lora" --png --g2s
+bash ablation.sh --suite configs/ablations/vitb_multiseed/plan.json --validate-only
+bash ablation.sh --gpu 2 --suite configs/ablations/vitb_multiseed/plan.json --detach
 ```
+
+New outputs go to `outs/vitb_multiseed/`. The suite runs each seed's matched
+head boundary evaluation automatically once both checkpoints are complete.

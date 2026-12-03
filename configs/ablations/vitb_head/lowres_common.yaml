@@ -1,0 +1,22 @@
+# Controlled ViT-B head ablation, matched to the ViT-S input resolution.
+extends: ../../base.yaml
+log_dir: outs/vitb_head_ablation
+depth_anything_encoder: vitb
+# Load the complete local pretrained pose checkpoints without an ImageNet fetch.
+pose_weights_init: scratch
+pose_from_scratch: false
+height: 182
+width: 630
+max_depth: 300.0
+batch_size: 12
+gradient_accumulation_steps: 1
+encoder_token_lr_coef: 0.0
+train_cls_token: true
+isolate_cls_head_rng: true
+num_epochs: 5
+# Retain final weights; TensorBoard supplies convergence traces.
+save_frequency: 5
+log_frequency: 100
+eval_after_each_epoch: true
+eval_split: eigen_benchmark
+save_pred_disps: true

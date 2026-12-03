@@ -1,0 +1,19 @@
+{
+  "model": null,
+  "data_path": "kitti_data",
+  "split": "eigen_benchmark",
+  "device": "cpu",
+  "threads": 4,
+  "max_samples": 0,
+  "ratio": 1.25,
+  "min_jump": 0.5,
+  "band": 3,
+  "tolerances": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "max_depth": 300,
+  "bootstrap": 2000
+}

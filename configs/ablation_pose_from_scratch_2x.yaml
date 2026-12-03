@@ -1,0 +1,6 @@
+# Give the randomly initialized pose network twice the baseline training budget.
+# Start fresh so the cosine schedule spans all ten epochs.
+extends: ablation_pose_from_scratch.yaml
+model_name: vitb_pose_from_scratch_2x
+num_epochs: 10
+save_frequency: 10

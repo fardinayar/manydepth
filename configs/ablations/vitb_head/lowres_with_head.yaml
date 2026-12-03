@@ -1,0 +1,5 @@
+extends: lowres_common.yaml
+model_name: vitb_lowres_with_head
+pytorch_random_seed: 1
+dataloader_seed: 1
+use_cls_scale_shift: true
