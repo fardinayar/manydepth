@@ -1,10 +1,48 @@
-# ViT-B ablation results
+# ViT-B results and ablations
 
-All 22 follow-up training runs and both new head/no-head boundary evaluations are complete.
-Together with the existing seed-1 runs, this gives three seeds (1, 2, 3) for all 11 retained variants.
-ViT-B, 182 x 630, effective batch size 12; 652 KITTI Eigen benchmark images per run.
+## Main Table 2: high-resolution backbones
+
+The new ViT-B model completed five epochs and 16,590 optimizer updates on GPU 2.
+Both backbones use **378×1246 (height×width)** inputs, microbatch 2, six gradient
+accumulation steps (effective batch 12), LoRA rank/alpha 16, learning rate
+`1e-4`, a 300 m depth cap, and zero encoder token learning rate. The saved
+ViT-B checkpoint metadata and resolved training config agree on this resolution.
+
+Scores use the **652-image improved KITTI Eigen benchmark**. Direct output uses
+the predicted metric scale. Median-scaled output uses one ground-truth scale
+factor per image, with no fitted shift. The ViT-L row comes from its fresh
+evaluation under the current evaluator, rather than its older archived scores.
+
+| Backbone | Output | AbsRel ↓ | SqRel ↓ | RMSE ↓ | RMSElog ↓ | δ1 ↑ | δ2 ↑ | δ3 ↑ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| ViT-B, new run | Direct metric | 0.06123 | 0.24697 | 2.74046 | 0.09167 | 0.96617 | 0.99573 | 0.99880 |
+| ViT-L, fresh evaluation | Direct metric | 0.06228 | 0.26962 | 2.77216 | 0.09148 | 0.96826 | 0.99541 | 0.99875 |
+| ViT-B, new run | Median-scaled | 0.05279 | 0.22543 | 2.65696 | 0.08445 | 0.97171 | 0.99582 | 0.99873 |
+| ViT-L, fresh evaluation | Median-scaled | 0.05447 | 0.24375 | 2.67886 | 0.08455 | 0.97316 | 0.99567 | 0.99876 |
+
+These are one checkpoint per backbone; the ViT-B run uses seed 1 and the
+historical ViT-L config does not record an explicit seed. The comparison does
+not estimate seed variability. ViT-B has lower AbsRel, SqRel, and RMSE in both
+output modes, while ViT-L has higher δ1. This does not establish a general
+backbone ranking. These improved-ground-truth scores must not be mixed with
+the original 697-image Eigen scores or treated as a protocol-matched comparison
+to quoted third-party numbers whose evaluation details have not been verified.
+
+Checkpoint: `outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4`.
+
+[Full-precision results](../results/vitb_table2/results.json) ·
+[CSV table](../results/vitb_table2/summary.csv) ·
+[Training config](../results/vitb_table2/training_config.yaml) ·
+[Experiment manifest](../results/vitb_table2/experiment_manifest.json) ·
+[Fresh ViT-L evaluation](../results/vitb_table2/reference_evaluation.json) ·
+[Bundle checksums](../results/vitb_table2/bundle_metadata.json)
 
 ## Three-seed depth results
+
+The original 22 follow-up training runs and both new head/no-head boundary evaluations are complete.
+The whole-image SSI follow-up adds three completed runs and three boundary comparisons.
+Together with the existing seed-1 runs, this gives three seeds (1, 2, 3) for all 12 variants below.
+These ablations use **ViT-B, 182×630**, effective batch size 12, and 652 KITTI Eigen benchmark images per run.
 
 Values are mean +/- sample standard deviation across the three training seeds (ddof=1).
 Metrics are averaged over images within each run before averaging over training seeds.
@@ -15,6 +53,7 @@ Main metrics use predicted metric scale; MS denotes per-image ground-truth media
 | Full model (ours; rank 16) | 5 | 0.0666 ± 0.0001 | 0.3126 ± 0.0016 | 3.091 ± 0.028 | 0.9560 ± 0.0012 | 0.0594 ± 0.0002 | 3.005 ± 0.020 |
 | Without alignment head | 5 | 0.0672 ± 0.0001 | 0.3190 ± 0.0006 | 3.141 ± 0.020 | 0.9540 ± 0.0006 | 0.0600 ± 0.0001 | 3.054 ± 0.012 |
 | Without SSI consistency | 5 | 0.0672 ± 0.0004 | 0.3164 ± 0.0051 | 3.117 ± 0.045 | 0.9546 ± 0.0017 | 0.0597 ± 0.0004 | 3.032 ± 0.037 |
+| Whole-image SSI (182×630) | 5 | 0.0674 ± 0.0003 | 0.3180 ± 0.0031 | 3.116 ± 0.033 | 0.9544 ± 0.0014 | 0.0599 ± 0.0003 | 3.026 ± 0.023 |
 | Without high-loss filtering | 5 | 0.0704 ± 0.0005 | 0.3241 ± 0.0063 | 3.187 ± 0.044 | 0.9510 ± 0.0015 | 0.0602 ± 0.0004 | 3.061 ± 0.033 |
 | Original G2S GPS loss | 5 | 0.0696 ± 0.0006 | 0.3296 ± 0.0024 | 3.214 ± 0.037 | 0.9517 ± 0.0017 | 0.0618 ± 0.0003 | 3.151 ± 0.025 |
 | Ratio GPS loss, matched mask/schedule | 5 | 0.0680 ± 0.0004 | 0.3194 ± 0.0010 | 3.135 ± 0.024 | 0.9544 ± 0.0009 | 0.0604 ± 0.0001 | 3.063 ± 0.012 |
@@ -26,6 +65,60 @@ Main metrics use predicted metric scale; MS denotes per-image ground-truth media
 
 The ten-epoch pose run is a higher-budget control; the five-epoch pose row is the equal-budget comparison.
 LoRA ranks 8, 16, and 32 use alpha equal to rank in both encoder and decoder.
+
+## Incremental GPS loss study
+
+All six new runs are complete. This study uses the same 182×630 ViT-B recipe
+and seeds 1–3. The clipped full model and the matched ratio-L2 controls are reused.
+Values are mean ± sample SD across seeds; errors are scored on the 652-image
+improved benchmark. The photometric high-loss pixel mask stays enabled.
+
+| GPS variant | Direct AbsRel ↓ | Direct RMSE ↓ | MS AbsRel ↓ |
+|---|---:|---:|---:|
+| Log loss only | 0.06752 ± 0.00011 | 3.129 ± 0.026 | 0.05981 ± 0.00015 |
+| + Low-displacement filtering | 0.06642 ± 0.00016 | 3.090 ± 0.043 | 0.05925 ± 0.00028 |
+| + Log-residual clipping | 0.06659 ± 0.00011 | 3.091 ± 0.028 | 0.05935 ± 0.00024 |
+| Matched ratio-L2 + low-displacement filtering | 0.06803 ± 0.00036 | 3.135 ± 0.024 | 0.06035 ± 0.00014 |
+
+The moving-pair gate retains GPS displacement >0.05 m; clipping bounds log
+residuals to ±5 before squaring. The log-versus-ratio comparison uses the
+unclipped, filtered log row so the mask, reduction, and coefficient match.
+The results support log loss and low-motion filtering. Adding clipping raises
+mean direct AbsRel by 0.00017; these runs do not show a clear accuracy benefit
+from that component.
+
+[Full numerical results](../results/vitb_gps_incremental/results.json) ·
+[Paired component changes](../results/vitb_gps_incremental/component_changes.csv) ·
+[Experiment manifest](../results/vitb_gps_incremental/experiment_manifest.json)
+
+## Patch versus whole-image SSI
+
+The same complete SSI formula is used with overlapping 32×32 windows or one 182×630 window.
+The head, teacher, margin, gradient term, validity rule, loss coefficient/schedule, optimizer,
+five-epoch budget, and batch size 12 are matched. Initial model weights and first augmented
+batches matched the stored patch-control audits in every seed.
+
+Patch SSI has lower AbsRel and RMSE than whole-image SSI in each of seeds 1, 2, and 3.
+Mean unscaled AbsRel is 1.23% lower than whole-image SSI and 0.92% lower than no SSI.
+The global depth gains are modest; the boundary comparison provides additional support.
+Both boundary definitions favor patch SSI in all three seed means.
+
+| Training seed | Depth-jump F1 gain at 3 px (pp) | Normalized-Canny F1 gain at 3 px (pp) |
+|---|---:|---:|
+| 1 | +1.171 | +1.727 |
+| 2 | +2.179 | +1.746 |
+| 3 | +1.890 | +1.600 |
+| Mean ± sample SD | +1.746 ± 0.519 | +1.691 ± 0.079 |
+
+Gains are patch minus whole-image F1. Across-seed standard deviations are not confidence intervals.
+All per-seed depth-jump 95% sequence-bootstrap intervals at 3 px are positive. The corresponding
+Canny interval crosses zero for seed 1; the intervals for seeds 2 and 3 are positive.
+The edge reference is Large-model pseudo-ground truth, so these scores establish reference agreement.
+The results support the patch design in this three-seed KITTI setup, without establishing universal superiority.
+
+[Full numerical SSI comparison](../results/vitb_ssi_scope/results.json) ·
+[Per-seed boundary scores and intervals](../results/vitb_ssi_scope/boundary_per_seed.csv) ·
+[Experiment manifest](../results/vitb_ssi_scope/experiment_manifest.json)
 
 ## Head boundary results across training seeds
 

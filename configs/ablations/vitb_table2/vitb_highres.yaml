@@ -1,0 +1,33 @@
+# Main Table 2 replacement: match the released ViT-L training recipe at 378x1246.
+# Use the existing trainer: python manydepth/train.py -c THIS_CONFIG.
+extends: ../../../configs_514/vitl.yaml
+model_name: vitb_table2_highres_seed1
+log_dir: outs/vitb_table2
+depth_anything_encoder: vitb
+height: 378
+width: 1246
+
+# Match both the microbatch and accumulated batch of the existing ViT-L model.
+batch_size: 2
+gradient_accumulation_steps: 6
+max_depth: 300.0
+encoder_token_lr_coef: 0.0
+
+# Explicit reproducibility, using the same controls as the recent ViT-B runs.
+pytorch_random_seed: 1
+dataloader_seed: 1
+train_cls_token: true
+isolate_cls_head_rng: true
+
+# The complete local pose weights are loaded immediately after construction.
+# Avoid an unnecessary ImageNet download before loading those same pose weights.
+pose_weights_init: scratch
+pose_from_scratch: false
+
+# Keep one final checkpoint and evaluate on the common 652-image benchmark.
+num_epochs: 5
+save_frequency: 5
+log_frequency: 100
+eval_after_each_epoch: true
+eval_split: eigen_benchmark
+save_pred_disps: true

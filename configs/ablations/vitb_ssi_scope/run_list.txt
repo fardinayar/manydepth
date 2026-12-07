@@ -1,0 +1,4 @@
+# Three new whole-image SSI runs; completed patch/no-SSI controls are reused.
+configs/ablations/vitb_ssi_scope/global_seed_1.yaml
+configs/ablations/vitb_ssi_scope/global_seed_2.yaml
+configs/ablations/vitb_ssi_scope/global_seed_3.yaml

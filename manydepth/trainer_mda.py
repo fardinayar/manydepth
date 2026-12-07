@@ -447,8 +447,15 @@ class Trainer:
                 raise ValueError("Non-finite parameters after preflight optimizer step")
             report.update({"state": "passed", "loss": float(loss.detach()),
                            "gps_loss_variant": self.opt.gps_loss_variant,
+                           "gps_filter_low_motion": self.opt.gps_filter_low_motion,
+                           "gps_log_residual_clip": self.opt.gps_log_residual_clip,
                            "gps_loss": float(losses.get("g2s_loss", torch.tensor(0.))),
-                           "gps_coefficient": float(losses.get("g2s_coefficient", torch.tensor(0.)))})
+                           "gps_coefficient": float(losses.get("g2s_coefficient", torch.tensor(0.))),
+                           "gps_low_motion_ratio": float(losses.get("g2s_low_motion_ratio", torch.tensor(0.))),
+                           "gps_log_error_gt5_ratio": float(losses.get("g2s_log_error_gt5_ratio", torch.tensor(0.))),
+                           "ssi_patch_size": self.opt.consistency_patch_size,
+                           "ssi_raw_loss": float(losses.get("ssi_raw_loss/0", torch.tensor(0.))),
+                           "ssi_coefficient": float(losses.get("ssi_coefficient/0", torch.tensor(0.)))})
             if not self.opt.no_cuda:
                 report["peak_reserved_mib"] = torch.cuda.max_memory_reserved()/2**20
             path = os.path.join(self.log_path, "preflight.json")
@@ -810,10 +817,17 @@ class Trainer:
 
     @staticmethod
     def patch_ssi_loss(prediction, target, margin, patch_size=16, variance_threshold=1e-5):
-        """Scale/shift-invariant patch loss for relative disparity supervision."""
-        stride = patch_size // 2
-        prediction_patches = F.unfold(prediction, kernel_size=patch_size, stride=stride)
-        target_patches = F.unfold(target, kernel_size=patch_size, stride=stride)
+        """The same SSI formula on square patches or one rectangular image window."""
+        if isinstance(patch_size, int):
+            patch_size = (patch_size, patch_size)
+        patch_h, patch_w = patch_size
+        if prediction.ndim != 4 or target.shape != prediction.shape:
+            raise ValueError("SSI inputs must have matching [batch, channels, height, width] shapes")
+        if min(patch_h, patch_w) < 2 or patch_h > prediction.shape[-2] or patch_w > prediction.shape[-1]:
+            raise ValueError("SSI windows must fit the image and have both dimensions >= 2")
+        stride = (patch_h // 2, patch_w // 2)
+        prediction_patches = F.unfold(prediction, kernel_size=(patch_h, patch_w), stride=stride)
+        target_patches = F.unfold(target, kernel_size=(patch_h, patch_w), stride=stride)
 
         prediction_mean = prediction_patches.mean(dim=1, keepdim=True)
         target_mean = target_patches.mean(dim=1, keepdim=True)
@@ -825,9 +839,9 @@ class Trainer:
 
         patch_loss = F.relu(torch.abs(prediction_norm - target_norm).mean(dim=1) - float(margin))
         prediction_norm_grid = prediction_norm.reshape(
-            prediction.shape[0], prediction.shape[1], patch_size, patch_size, -1)
+            prediction.shape[0], prediction.shape[1], patch_h, patch_w, -1)
         target_norm_grid = target_norm.reshape(
-            target.shape[0], target.shape[1], patch_size, patch_size, -1)
+            target.shape[0], target.shape[1], patch_h, patch_w, -1)
         grad_x_diff = torch.abs(
             (prediction_norm_grid[:, :, :, 1:, :] - prediction_norm_grid[:, :, :, :-1, :])
             - (target_norm_grid[:, :, :, 1:, :] - target_norm_grid[:, :, :, :-1, :])
@@ -959,7 +973,7 @@ class Trainer:
             # consistency loss:
             if is_student and not self.opt.no_consistency_loss:
 
-                patch_size = 32
+                patch_h, patch_w = self.opt.consistency_patch_size
                 multi_disp = outputs[("disp", scale)]
                 mono_disp = outputs[("mono_disp", scale)].detach()
 
@@ -967,14 +981,13 @@ class Trainer:
                     multi_disp,
                     mono_disp,
                     self.opt.consistency_disp_margin,
-                    patch_size=patch_size,
+                    patch_size=(patch_h, patch_w),
                 )
                 
                 # Store patch-wise SSI loss for visualization
                 b, _, h, w = multi_disp.shape
-                stride = patch_size // 2
-                patch_grid_h = (h - patch_size) // stride + 1
-                patch_grid_w = (w - patch_size) // stride + 1
+                patch_grid_h = (h - patch_h) // (patch_h // 2) + 1
+                patch_grid_w = (w - patch_w) // (patch_w // 2) + 1
                 patch_ssi_loss_spatial = patch_ssi_loss.view(b, patch_grid_h, patch_grid_w)
                 outputs[("ssi_loss", scale)] = patch_ssi_loss_spatial
                 
@@ -985,6 +998,8 @@ class Trainer:
                     ssi_weight = 0.01
                 
                 consistency_loss = (ssi_weight * ssi_loss)
+                losses['ssi_raw_loss/{}'.format(scale)] = ssi_loss.detach()
+                losses['ssi_coefficient/{}'.format(scale)] = multi_disp.new_tensor(ssi_weight)
 
                 # Optional whole-image SSI term: constrains global depth ordering and
                 # cross-patch (e.g. far-field) structure the patch term cannot see.
@@ -1028,7 +1043,9 @@ class Trainer:
             )
 
             g2s_loss, scale_value, valid_ratio = gps_scale_loss(
-                pred_t, gps_t, variant=self.opt.gps_loss_variant)
+                pred_t, gps_t, variant=self.opt.gps_loss_variant,
+                filter_low_motion=self.opt.gps_filter_low_motion,
+                log_residual_clip=self.opt.gps_log_residual_clip)
             coefficient = gps_scale_loss_weight(
                 self.opt.gps_loss_variant, self.epoch, self.opt.num_epochs,
                 self.g2s_weight(), fixed=self.opt.no_loss_dynamic_weight)
@@ -1037,6 +1054,12 @@ class Trainer:
             losses["g2s_loss"] = g2s_loss.detach()
             losses["g2s_valid_ratio"] = valid_ratio
             losses["g2s_coefficient"] = pred_t.new_tensor(coefficient)
+            with torch.no_grad():
+                moving = gps_t > .05
+                selected = moving if self.opt.gps_filter_low_motion else torch.ones_like(moving)
+                log_error = torch.log(pred_t.clamp_min(1e-5))-torch.log(gps_t.clamp_min(1e-5))
+                losses['g2s_low_motion_ratio'] = (~moving).float().mean()
+                losses['g2s_log_error_gt5_ratio'] = ((log_error.abs()>5) & selected).sum()/selected.sum().clamp_min(1)
             
         losses["loss"] = total_loss
 

@@ -1,0 +1,231 @@
+{
+  "reference_config": "released/mdp_518_vitl/weights_4/config.yaml",
+  "new_config": "configs/ablations/vitb_table2/vitb_highres.yaml",
+  "effective_batch_size": 12,
+  "raw_resolved_differences": {
+    "data_path": {
+      "released_vitl": "/work/gn21/share/datasets/kitti_data/",
+      "new_vitb": "kitti_data"
+    },
+    "log_dir": {
+      "released_vitl": "outs",
+      "new_vitb": "outs/vitb_table2"
+    },
+    "model_name": {
+      "released_vitl": "mdp_518_vitl",
+      "new_vitb": "vitb_table2_highres_seed1"
+    },
+    "pytorch_random_seed": {
+      "released_vitl": null,
+      "new_vitb": 1
+    },
+    "pose_weights_init": {
+      "released_vitl": "pretrained",
+      "new_vitb": "scratch"
+    },
+    "log_frequency": {
+      "released_vitl": 50,
+      "new_vitb": 100
+    },
+    "save_frequency": {
+      "released_vitl": 1,
+      "new_vitb": 5
+    },
+    "eval_split": {
+      "released_vitl": "eigen",
+      "new_vitb": "eigen_benchmark"
+    },
+    "save_pred_disps": {
+      "released_vitl": false,
+      "new_vitb": true
+    },
+    "depth_anything_encoder": {
+      "released_vitl": "vitl",
+      "new_vitb": "vitb"
+    },
+    "train_cls_token": {
+      "released_vitl": null,
+      "new_vitb": true
+    },
+    "isolate_cls_head_rng": {
+      "released_vitl": false,
+      "new_vitb": true
+    },
+    "dataloader_seed": {
+      "released_vitl": null,
+      "new_vitb": 1
+    }
+  },
+  "full_new_config": {
+    "data_path": "kitti_data",
+    "log_dir": "outs/vitb_table2",
+    "model_name": "vitb_table2_highres_seed1",
+    "split": "eigen_zhou",
+    "dataset": "kitti",
+    "png": true,
+    "height": 378,
+    "width": 1246,
+    "disparity_smoothness": 0.0001,
+    "scales": [
+      0
+    ],
+    "max_depth": 300.0,
+    "frame_ids": [
+      0,
+      -1,
+      1
+    ],
+    "batch_size": 2,
+    "learning_rate": 0.0001,
+    "num_epochs": 5,
+    "pytorch_random_seed": 1,
+    "max_grad_norm": 10,
+    "warmup_steps": 500,
+    "pose_weights_init": "scratch",
+    "no_lora": false,
+    "no_consistency_loss": false,
+    "no_loss_dynamic_weight": false,
+    "ignore_high_low_loss_pixels": true,
+    "consistency_disp_margin": 0.05,
+    "consistency_patch_size": [
+      32,
+      32
+    ],
+    "consistency_global_ssi": false,
+    "consistency_global_ssi_weight": 1.0,
+    "no_cuda": false,
+    "num_workers": 12,
+    "load_weights_folder": null,
+    "mono_weights_folder": null,
+    "models_to_load": [
+      "encoder",
+      "depth",
+      "pose_encoder",
+      "pose"
+    ],
+    "log_frequency": 100,
+    "save_frequency": 5,
+    "save_intermediate_models": false,
+    "disable_median_scaling": false,
+    "pred_depth_scale_factor": 1.0,
+    "ext_disp_to_eval": null,
+    "eval_split": "eigen_benchmark",
+    "save_pred_disps": true,
+    "no_eval": false,
+    "eval_eigen_to_benchmark": false,
+    "eval_teacher": false,
+    "eval_after_each_epoch": true,
+    "depth_anything_encoder": "vitb",
+    "depth_anything_checkpoint_dir": "checkpoints",
+    "encoder_lr_coef": 1,
+    "encoder_token_lr_coef": 0.0,
+    "g2s": true,
+    "gps_loss_variant": "robust_log",
+    "gps_filter_low_motion": true,
+    "gps_log_residual_clip": 5.0,
+    "g2s_weight_factor": 4,
+    "data_percent": 100.0,
+    "pose_from_scratch": false,
+    "gradient_accumulation_steps": 6,
+    "lora_encoder_rank": 16,
+    "lora_encoder_alpha": 16,
+    "lora_encoder_targets": [
+      "mlp"
+    ],
+    "lora_decoder_rank": 16,
+    "lora_decoder_alpha": 16,
+    "lora_dropout": 0.1,
+    "use_cls_scale_shift": true,
+    "train_cls_token": true,
+    "isolate_cls_head_rng": true,
+    "dataloader_seed": 1,
+    "cosine_min_lr_factor": 0.01,
+    "pose_encoder_num_layers": 18
+  },
+  "full_reference_config": {
+    "data_path": "/work/gn21/share/datasets/kitti_data/",
+    "log_dir": "outs",
+    "model_name": "mdp_518_vitl",
+    "split": "eigen_zhou",
+    "dataset": "kitti",
+    "png": true,
+    "height": 378,
+    "width": 1246,
+    "disparity_smoothness": 0.0001,
+    "scales": [
+      0
+    ],
+    "max_depth": 300.0,
+    "frame_ids": [
+      0,
+      -1,
+      1
+    ],
+    "batch_size": 2,
+    "learning_rate": 0.0001,
+    "num_epochs": 5,
+    "pytorch_random_seed": null,
+    "max_grad_norm": 10,
+    "warmup_steps": 500,
+    "pose_weights_init": "pretrained",
+    "no_lora": false,
+    "no_consistency_loss": false,
+    "no_loss_dynamic_weight": false,
+    "ignore_high_low_loss_pixels": true,
+    "consistency_disp_margin": 0.05,
+    "consistency_patch_size": [
+      32,
+      32
+    ],
+    "consistency_global_ssi": false,
+    "consistency_global_ssi_weight": 1.0,
+    "no_cuda": false,
+    "num_workers": 12,
+    "load_weights_folder": null,
+    "mono_weights_folder": null,
+    "models_to_load": [
+      "encoder",
+      "depth",
+      "pose_encoder",
+      "pose"
+    ],
+    "log_frequency": 50,
+    "save_frequency": 1,
+    "save_intermediate_models": false,
+    "disable_median_scaling": false,
+    "pred_depth_scale_factor": 1.0,
+    "ext_disp_to_eval": null,
+    "eval_split": "eigen",
+    "save_pred_disps": false,
+    "no_eval": false,
+    "eval_eigen_to_benchmark": false,
+    "eval_teacher": false,
+    "eval_after_each_epoch": true,
+    "depth_anything_encoder": "vitl",
+    "depth_anything_checkpoint_dir": "checkpoints",
+    "encoder_lr_coef": 1,
+    "encoder_token_lr_coef": 0.0,
+    "g2s": true,
+    "gps_loss_variant": "robust_log",
+    "gps_filter_low_motion": true,
+    "gps_log_residual_clip": 5.0,
+    "g2s_weight_factor": 4,
+    "data_percent": 100.0,
+    "pose_from_scratch": false,
+    "gradient_accumulation_steps": 6,
+    "lora_encoder_rank": 16,
+    "lora_encoder_alpha": 16,
+    "lora_encoder_targets": [
+      "mlp"
+    ],
+    "lora_decoder_rank": 16,
+    "lora_decoder_alpha": 16,
+    "lora_dropout": 0.1,
+    "use_cls_scale_shift": true,
+    "train_cls_token": null,
+    "isolate_cls_head_rng": false,
+    "dataloader_seed": null,
+    "cosine_min_lr_factor": 0.01,
+    "pose_encoder_num_layers": 18
+  }
+}

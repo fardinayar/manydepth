@@ -1,0 +1,50 @@
+{
+  "0": {
+    "completed_runs": [
+      "vitb_gps_log_only_seed2",
+      "vitb_gps_log_only_seed3",
+      "vitb_gps_log_low_motion_seed3"
+    ],
+    "completed_boundary_evaluations": [],
+    "state": "complete",
+    "active_model": null,
+    "config": null,
+    "child_pid": null,
+    "physical_gpu": 0,
+    "gpu_uuid": "GPU-3bfe67ee-a8f5-a9a8-0e60-84f440e2c7aa",
+    "suite": "configs/ablations/vitb_gps_incremental/plan_gpu0.json",
+    "active_boundary_pair": null,
+    "updated_at_unix": 1796515011.3822038,
+    "additional_runs": 3,
+    "total_seeds": [
+      1,
+      2,
+      3
+    ],
+    "minimum_free_disk_gib": 15
+  },
+  "2": {
+    "completed_runs": [
+      "vitb_gps_log_only_seed1",
+      "vitb_gps_log_low_motion_seed1",
+      "vitb_gps_log_low_motion_seed2"
+    ],
+    "completed_boundary_evaluations": [],
+    "state": "complete",
+    "active_model": null,
+    "config": null,
+    "child_pid": null,
+    "physical_gpu": 2,
+    "gpu_uuid": "GPU-3e4277b2-2a3c-6f9b-6a87-273c09bfd49d",
+    "suite": "configs/ablations/vitb_gps_incremental/plan_gpu2.json",
+    "active_boundary_pair": null,
+    "updated_at_unix": 1796515755.6562269,
+    "additional_runs": 3,
+    "total_seeds": [
+      1,
+      2,
+      3
+    ],
+    "minimum_free_disk_gib": 15
+  }
+}

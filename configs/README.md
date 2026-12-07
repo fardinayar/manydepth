@@ -107,3 +107,98 @@ bash ablation.sh --gpu 2 --suite configs/ablations/vitb_multiseed/plan.json --de
 
 New outputs go to `outs/vitb_multiseed/`. The suite runs each seed's matched
 head boundary evaluation automatically once both checkpoints are complete.
+
+### Patch versus whole-image SSI
+
+`consistency_patch_size` defaults to `[32, 32]` for existing configs. The three
+configs in `ablations/vitb_ssi_scope/` change it to `[182, 630]`, giving one
+full-image window with the same normalization, margin, gradient term, validity
+rule, and loss schedule. The optional extra global-L1 term remains disabled.
+
+```bash
+bash ablation.sh --suite configs/ablations/vitb_ssi_scope/plan.json --validate-only
+bash ablation.sh --gpu 2 --suite configs/ablations/vitb_ssi_scope/plan.json --detach
+```
+
+This suite reuses the completed patch-SSI and no-SSI runs for seeds 1–3. It waits
+automatically if GPU 2 has less than 20,000 MiB free. Its disk reserve is 10 GiB;
+the three new final checkpoints and boundary caches fit the measured output
+budget without deleting previous results. Status and outputs are under
+`outs/vitb_ssi_scope/`. Each new optimizer-step preflight must match the original
+patch model's initial weights and first augmented batch before training starts.
+Each seed gets a patch-versus-global boundary comparison. Once all three finish,
+the queue writes three-way depth means/sample SD and paired boundary gains to
+`results.json` and `summary.csv` in that output directory.
+
+### Incremental GPS loss controls
+
+`ablations/vitb_gps_incremental/plan.json` adds GPS components in order:
+
+| Stage | Low-motion filtering | GPS log-residual clipping |
+|-------|----------------------|---------------------------|
+| Log loss only | Off | Off |
+| + Low-motion filtering | Keep displacement > 0.05 m | Off |
+| + Residual clipping (completed full model) | Keep displacement > 0.05 m | Clamp to [-5, 5] |
+
+The first two stages each train seeds 1–3; the final stage reuses the three
+completed full models. The completed matched ratio-L2 controls are compared
+with the second stage to isolate the residual formula with identical filtering,
+reduction, and coefficient. All stages keep the photometric pixel mask enabled.
+
+```bash
+bash ablation.sh --suite configs/ablations/vitb_gps_incremental/plan.json --validate-only
+bash ablation.sh --suite configs/ablations/vitb_gps_incremental/plan_gpu0.json --detach
+bash ablation.sh --suite configs/ablations/vitb_gps_incremental/plan_gpu2.json --detach
+```
+
+These six new runs use the existing trainer, with one process on GPU 0 and one
+on GPU 2 under the user's updated instruction. Each worker has three disjoint
+assignments and its own tmux session, lock, and status under
+`outs/vitb_gps_incremental/workers/gpu{0,2}/`. GPU 2's original active run
+finishes uninterrupted; its replacement worker waits for the GPU queue lock,
+then skips that completed checkpoint. The original queue's `stop_after_current`
+file prevents it from taking jobs assigned to the other worker. GPU 2's worker
+waits for GPU 0's queue to finish before writing the combined summary.
+Outputs and paired component changes are under `outs/vitb_gps_incremental/`. On this machine,
+that directory links to `/ehsan/fardin/manydepth_runs/vitb_gps_incremental_20261205`
+because the local drive cannot hold the additional checkpoints. The queue
+checks free space on the output volume and requires a 15 GiB reserve.
+
+The six new runs are complete. The numerical summary, paired component
+changes, manifest, and six matched preflight audits are saved in
+`results/vitb_gps_incremental/`; see the
+[incremental results](../docs/VITB_ABLATION_RESULTS.md#incremental-gps-loss-study).
+
+### Main Table 2: high-resolution ViT-B
+
+`ablations/vitb_table2/vitb_highres.yaml` trains one ViT-B full model at
+**378×1246 (height×width)**. It matches the released ViT-L recipe's microbatch
+2, gradient accumulation 6 (effective batch 12), five epochs, learning rate
+`1e-4`, rank/alpha 16, 300 m depth cap, zero CLS/position-token learning rate,
+GPS log loss with the 0.05 m gate and ±5 clipping, and local 32×32 SSI.
+
+The historical `configs_514/vitb.yaml` instead uses microbatch 3/accumulation 4,
+a 1000 m depth cap, and token learning-rate multiplier 1. The new comparison
+does not inherit those differences. It fixes training and loader seeds to 1
+and uses the current reproducible initialization controls. The original Large
+run did not record an explicit seed. `comparison.json` records every resolved
+config difference, including logging, evaluation, and local pose-loading details.
+
+```bash
+bash ablation.sh --suite configs/ablations/vitb_table2/plan.json --validate-only
+bash ablation.sh --suite configs/ablations/vitb_table2/plan.json --detach
+```
+
+The existing queue and trainer are reused. This suite permits only GPU 2 and
+waits until it has no active compute processes. Outputs and status are under
+`outs/vitb_table2/`, linked on this machine to
+`/ehsan/fardin/manydepth_runs/vitb_table2_20261206`. The optimizer-step preflight
+must pass before the fresh training process starts. The run retains its final
+full checkpoint and evaluates on the same 652-image Eigen benchmark, saving
+both direct and median-scaled errors. Historical Large scores and its fresh
+evaluation report remain separate references in the manifest.
+
+This run is complete: five epochs, 16,590 optimizer updates, and the final
+652-image evaluation. Direct AbsRel is **0.06123** and median-scaled AbsRel is
+**0.05279**. See the [high-resolution result table](../docs/VITB_ABLATION_RESULTS.md#main-table-2-high-resolution-backbones)
+and the reproducibility bundle under `results/vitb_table2/`.

@@ -1,0 +1,184 @@
+{
+  "created_at_unix": 1796568488.2205117,
+  "purpose": "Compare the same trained ViT-S models under the original Eigen and improved Eigen benchmark protocols. No training, no checkpoint changes, no historical metric overwrite.",
+  "models": {
+    "vits_lowres_released": {
+      "checkpoint": "released/mdp/weights_4",
+      "resolution_height_width": [
+        182,
+        630
+      ],
+      "encoder": "vits",
+      "eigen": {
+        "median_scaled": {
+          "abs_rel": 0.0890600861716946,
+          "sq_rel": 0.664332575989163,
+          "rmse": 4.188987532766854,
+          "rmse_log": 0.16554272728016764,
+          "delta1": 0.9175997729539946,
+          "delta2": 0.9701936686808195,
+          "delta3": 0.9849140238446606
+        },
+        "unscaled": {
+          "abs_rel": 0.09576669439053433,
+          "sq_rel": 0.6781660975297776,
+          "rmse": 4.298707627839645,
+          "rmse_log": 0.17755002492084737,
+          "delta1": 0.9032102344950487,
+          "delta2": 0.9670560819349567,
+          "delta3": 0.9836519246734834
+        }
+      },
+      "eigen_benchmark": {
+        "median_scaled": {
+          "abs_rel": 0.06494646042905336,
+          "sq_rel": 0.3528925520510761,
+          "rmse": 3.229527176249247,
+          "rmse_log": 0.10358185870744334,
+          "delta1": 0.9516214113477891,
+          "delta2": 0.9908398344977377,
+          "delta3": 0.9975339403972102
+        },
+        "unscaled": {
+          "abs_rel": 0.07217511538976083,
+          "sq_rel": 0.37838557423120994,
+          "rmse": 3.312913930763496,
+          "rmse_log": 0.11051139445758305,
+          "delta1": 0.9436399782566818,
+          "delta2": 0.9903749370830021,
+          "delta3": 0.9974970335801455
+        }
+      }
+    },
+    "vits_highres": {
+      "checkpoint": "outs/mdp_high_res_vits/models/weights_4",
+      "resolution_height_width": [
+        378,
+        1246
+      ],
+      "encoder": "vits",
+      "eigen": {
+        "median_scaled": {
+          "abs_rel": 0.08363392732374723,
+          "sq_rel": 0.6313157263539272,
+          "rmse": 4.004743887926619,
+          "rmse_log": 0.16063294167412576,
+          "delta1": 0.9288590338271034,
+          "delta2": 0.9726318292256109,
+          "delta3": 0.9850356924942439
+        },
+        "unscaled": {
+          "abs_rel": 0.09021364989953712,
+          "sq_rel": 0.6444294155926752,
+          "rmse": 4.116117106106565,
+          "rmse_log": 0.1719182934371522,
+          "delta1": 0.9156015970348467,
+          "delta2": 0.970174961652093,
+          "delta3": 0.9839033410386653
+        }
+      },
+      "eigen_benchmark": {
+        "median_scaled": {
+          "abs_rel": 0.059009194696904875,
+          "sq_rel": 0.2927804567274049,
+          "rmse": 2.9559510476384427,
+          "rmse_log": 0.09437371255612813,
+          "delta1": 0.9622911720808666,
+          "delta2": 0.9935358247267412,
+          "delta3": 0.9980273361039035
+        },
+        "unscaled": {
+          "abs_rel": 0.0674561686568145,
+          "sq_rel": 0.3188214727671691,
+          "rmse": 3.0432193935648795,
+          "rmse_log": 0.10189999394872985,
+          "delta1": 0.9539128445784705,
+          "delta2": 0.9931962997812436,
+          "delta3": 0.9980149404316699
+        }
+      }
+    }
+  },
+  "split_checks": {
+    "eigen": {
+      "test_images": 697,
+      "unique_test_images": 697,
+      "exact_training_frame_overlap": 0,
+      "training_or_neighbor_overlap": 0,
+      "training_sequence_overlap": 0,
+      "validation_overlap": 0,
+      "test_list_sha256": "e226d4ca16e0e6e9695435014347dcf973588531330536fd8a68d298ef091a6b"
+    },
+    "eigen_benchmark": {
+      "test_images": 652,
+      "unique_test_images": 652,
+      "exact_training_frame_overlap": 0,
+      "training_or_neighbor_overlap": 0,
+      "training_sequence_overlap": 0,
+      "validation_overlap": 0,
+      "test_list_sha256": "d56e5e509e6960a01fb93795f85028ac6e4a82ad40e64b6e968988e4db95b9be"
+    }
+  },
+  "alignment": "Student evaluations apply one per-image ground-truth median scale only; no affine least-squares fit. Direct scores are retained separately.",
+  "forward_input": "Normalized RGB only; eval_teacher=false and ext_disp_to_eval=null.",
+  "state": "complete",
+  "source_sha256": {
+    "manydepth/evaluate_depth_mda.py": "70380fd63d7b46bbac923bec2c7d911245774f6a238e1f2e915d482531c6185a",
+    "manydepth/export_gt_depth.py": "a7876d73f5d57dc0c3b31f8a12f1841891c1f57faafa9738de170b2324fa3672",
+    "manydepth/networks/da.py": "f7cea79490b1486d2d73460ae9d49f3972913de0b4247ede9a2e10df9f9ce1d3"
+  },
+  "ground_truth_cache_checks": {
+    "eigen_map_count": 697,
+    "eigen_benchmark_map_count": 652,
+    "matches_test_list_lengths": true,
+    "depth_completion_png_spot_checks_available": false,
+    "note": "Evaluation uses the existing cached ground-truth archives. Original depth-completion PNGs were absent at the five checked paths, so an independent cache-to-PNG comparison was not performed."
+  },
+  "conclusion": {
+    "scores_reproduce_on_current_evaluator": true,
+    "original_eigen_median_absrel": {
+      "vits_182x630": 0.0890600861716946,
+      "vits_378x1246": 0.08363392732374723
+    },
+    "protocols_are_interchangeable": false,
+    "fair_comparison_to_quoted_foundation_model_metrics_verified": false,
+    "reason": "Test images, ground truth, masks, resolution and alignment must be matched before comparing with quoted third-party scores."
+  },
+  "external_context": {
+    "paper": "Depth Anything V2",
+    "url": "https://arxiv.org/html/2406.09414v2#S7.SS2",
+    "supported_statement": "Section 7.2 reports zero-shot relative-depth performance on unseen test datasets. The local models here were adapted on KITTI training sequences.",
+    "exact_published_kitti_protocol_independently_reconstructed": false
+  },
+  "alignment_protocol_verification": {
+    "our_student_eigen": {
+      "method": "Per-image depth median scaling",
+      "formula": "depth *= median(gt[mask]) / median(depth[mask])",
+      "fit_parameters": 1,
+      "source": "manydepth/evaluate_depth_mda.py:336"
+    },
+    "our_student_eigen_benchmark": {
+      "method": "Identical per-image depth median scaling",
+      "fit_parameters": 1,
+      "source": "manydepth/evaluate_depth_mda.py:336"
+    },
+    "our_raw_teacher_evaluation_branch": {
+      "method": "Least-squares inverse-depth scale and shift",
+      "fit_parameters": 2,
+      "source": "manydepth/evaluate_depth_mda.py:325"
+    },
+    "original_depth_anything_documentation": {
+      "method": "Scale and shift aligned to ground truth",
+      "primary_source": "https://arxiv.org/html/2401.10891v2#S6",
+      "verified": true
+    },
+    "depth_anything_v2_quoted_kitti_0_078": {
+      "exact_alignment_implementation_verified": false,
+      "primary_paper": "https://arxiv.org/html/2406.09414v2#S7.SS2",
+      "note": "The paper describes affine-invariant inverse depth and comparison to V1/MiDaS. This check did not establish the exact released evaluation code for the quoted 0.078; do not label it median-only without further evidence."
+    },
+    "eigen_mask": "GT depth in (0.001,80) metres plus the configured Garg crop; 697 test images and raw LiDAR ground truth.",
+    "eigen_benchmark_mask": "Positive improved ground-truth pixels; 652 test images; predictions clipped to [0.001,80] metres.",
+    "interpretation": "The two local ViT-S protocol columns use the same median scaling. Their large difference cannot be attributed to one column getting an extra alignment step."
+  }
+}

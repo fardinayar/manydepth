@@ -1,0 +1,11 @@
+{
+  "source_commit": "83d807c",
+  "source_function": "Trainer.patch_ssi_loss",
+  "patch_size": 32,
+  "margin": 0.05,
+  "variance_threshold": 1e-05,
+  "dtype": "float64",
+  "torch_version": "2.6.0+cu124",
+  "threads": 1,
+  "purpose": "Frozen pre-change values and full input gradient, including an invalid constant image."
+}

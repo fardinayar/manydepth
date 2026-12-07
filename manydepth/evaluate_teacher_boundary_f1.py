@@ -50,8 +50,9 @@ def normalized_edges(disparity):
     return canny(normalized, sigma=1., low_threshold=.1, high_threshold=.2)
 
 
-def score_frame(predictions, lidar, tolerances=(1, 2, 3)):
+def score_frame(predictions, lidar, tolerances=(1, 2, 3), names=None):
     """Return both models' metrics using exactly the same reference and masks."""
+    names = NAMES if names is None else names
     h, w = lidar.shape
     resize = lambda x: cv2.resize(x, (w, h), interpolation=cv2.INTER_LINEAR)
     teacher_raw = resize(predictions["large_raw"])
@@ -69,7 +70,7 @@ def score_frame(predictions, lidar, tolerances=(1, 2, 3)):
     reference_canny_edges = normalized_edges(teacher_raw)
     metrics, visuals = {}, {"jump_reference": reference_jump_edges,
                             "canny_reference": reference_canny_edges}
-    for name in NAMES:
+    for name in names:
         student = resize(predictions[name])
         aligned, student_scale, student_shift = affine_align(student, reference_depth, valid)
         depth = 1/np.maximum(aligned, 1/80)
@@ -94,10 +95,11 @@ def score_frame(predictions, lidar, tolerances=(1, 2, 3)):
     return metrics, visuals
 
 
-def summarize(rows, out, settings):
+def summarize(rows, out, settings, names=None):
+    names = NAMES if names is None else names
     metrics = [k for k in rows[0] if "_f1_" in k or "_precision_" in k or "_recall_" in k]
     summary = []
-    for name in NAMES:
+    for name in names:
         selected = [r for r in rows if r["model"] == name]
         row = {"model": name, "images": len(selected)}
         for k in metrics:
@@ -107,24 +109,26 @@ def summarize(rows, out, settings):
             row[f"{protocol}_scored_images"] = sum(np.isfinite(r[f"{protocol}_f1_3px"]) for r in selected)
         summary.append(row)
     save_csv(out/"summary.csv", summary)
-    by_name = {name: {r["index"]: r for r in rows if r["model"] == name} for name in NAMES}
-    indices = sorted(set(by_name[NAMES[0]]) & set(by_name[NAMES[1]]))
+    by_name = {name: {r["index"]: r for r in rows if r["model"] == name} for name in names}
+    indices = sorted(set(by_name[names[0]]) & set(by_name[names[1]]))
     paired = {k: cluster_interval(
-        [by_name[NAMES[0]][i][k]-by_name[NAMES[1]][i][k] for i in indices],
-        [by_name[NAMES[0]][i]["sequence"] for i in indices], bootstrap=2000, seed=0)
+        [by_name[names[0]][i][k]-by_name[names[1]][i][k] for i in indices],
+        [by_name[names[0]][i]["sequence"] for i in indices], bootstrap=2000, seed=0)
         for k in metrics if "_f1_" in k}
     report = {"reference": "frozen Depth Anything V2-Large predictions (pseudo-ground truth)",
               "settings": settings, "paired_images": len(indices),
               "summary": [{k: int(v) if isinstance(v, np.integer) else v for k, v in r.items()}
                           for r in summary],
-              "with_head_minus_without_head": paired}
+              f"{names[0]}_minus_{names[1]}": paired}
     (out/"report.json").write_text(json.dumps(report, indent=2)+"\n")
     for row in summary:
         print(json.dumps({k: v for k, v in row.items() if k in {"model", "images"} or "f1_" in k}), flush=True)
     return report
 
 
-def render(out, lines, lidar, data_path, indices):
+def render(out, lines, lidar, data_path, indices, names=None, titles=None):
+    names = NAMES if names is None else names
+    titles = ["With head", "Without head"] if titles is None else titles
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -132,8 +136,8 @@ def render(out, lines, lidar, data_path, indices):
     fig, axes = plt.subplots(len(indices), 3, figsize=(12, 2.5*len(indices)), squeeze=False)
     for row, i in enumerate(indices):
         with np.load(out/"predictions"/f"{i:06d}.npz") as data:
-            values = {k: data[k] for k in ["large_raw"]+NAMES}
-        scores, visual = score_frame(values, lidar[i])
+            values = {k: data[k] for k in ["large_raw"]+list(names)}
+        scores, visual = score_frame(values, lidar[i], names=names)
         reference = visual["jump_reference"]
         # Select a crop from reference boundaries, independently of either model.
         density = cv2.boxFilter(reference.astype(np.float32), -1, (320, 160),
@@ -144,7 +148,7 @@ def render(out, lines, lidar, data_path, indices):
         rgb = np.asarray(Image.open(image_path(data_path, lines[i])).convert("RGB"))
         axes[row, 0].imshow(rgb[roi])
         axes[row, 0].set_ylabel(f"Image {i}")
-        for column, name in enumerate(NAMES, 1):
+        for column, name in enumerate(names, 1):
             predicted = visual[f"jump_{name}"]
             overlay = np.zeros((*reference.shape, 4), np.float32)
             overlay[reference] = (0, 1, 1, 1)
@@ -153,7 +157,7 @@ def render(out, lines, lidar, data_path, indices):
             axes[row, column].imshow(rgb[roi])
             axes[row, column].imshow(overlay[roi])
             axes[row, column].set_xlabel(f'Whole-image F1 @3px: {scores[name]["jump_f1_3px"]:.3f}')
-    for ax, title in zip(axes[0], ["RGB crop", "With head", "Without head"]):
+    for ax, title in zip(axes[0], ["RGB crop"]+list(titles)):
         ax.set_title(title)
     for ax in axes.ravel():
         ax.set_xticks([])

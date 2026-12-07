@@ -1,0 +1,9 @@
+# Same SSI formula on one full-image normalization window.
+extends: ../vitb_multiseed/seed_3/with_head.yaml
+model_name: vitb_ssi_global_seed3
+log_dir: outs/vitb_ssi_scope
+pytorch_random_seed: 3
+dataloader_seed: 3
+consistency_patch_size:
+- 182
+- 630

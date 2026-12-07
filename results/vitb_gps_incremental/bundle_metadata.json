@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-12-07T07:00:13.871530+00:00",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "input_height": 182,
+  "input_width": 630,
+  "encoder": "vitb",
+  "new_training_runs": 6,
+  "reused_controls": 6,
+  "images_per_depth_evaluation": 652,
+  "incremental_order": [
+    "log_only",
+    "log_low_motion",
+    "log_low_motion_clipped"
+  ],
+  "aggregation": "Mean and sample SD across per-run image means (ddof=1)",
+  "training_gpus": [
+    0,
+    2
+  ],
+  "all_new_initializations_and_first_batches_match_controls": true,
+  "files_sha256": {
+    "component_changes.csv": "b4e3ea345e7de0d5ea8c9877dd1d3b3e75a5b81569644598e764f8511437fe54",
+    "experiment_manifest.json": "10588a85b12e8bb55937abc4cf46f1fe311c73b78902edb015f8205fab0ec83b",
+    "preflight_audits.json": "92ce345e263c64bcddc03d1675c0270e050be2f03114aa2b080b0760b36a5069",
+    "results.json": "8d908257e8f79b6b529e08f36dd1742de26969ff10ef226ce6bafe682f058b74",
+    "summary.csv": "b6a0a95dbd40fad5caeebf898107bd7058707ce3f322420757d73fade1c576af",
+    "worker_statuses.json": "4049b019b25da7de94e9a1490932871f47d8d8d6462fd8fd345b152cdb83648a"
+  }
+}

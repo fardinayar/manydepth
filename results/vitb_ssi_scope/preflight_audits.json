@@ -1,0 +1,35 @@
+[
+  {
+    "seed": 1,
+    "reference": "outs/vitb_head_ablation/audits/lowres_with_head.json",
+    "initial_weights_match": true,
+    "first_batch_matches": true,
+    "ssi_patch_size": [
+      182,
+      630
+    ],
+    "ssi_coefficient": 0.009999999776482582
+  },
+  {
+    "seed": 2,
+    "reference": "outs/vitb_multiseed/vitb_lowres_with_head_seed2/preflight.json",
+    "initial_weights_match": true,
+    "first_batch_matches": true,
+    "ssi_patch_size": [
+      182,
+      630
+    ],
+    "ssi_coefficient": 0.009999999776482582
+  },
+  {
+    "seed": 3,
+    "reference": "outs/vitb_multiseed/vitb_lowres_with_head_seed3/preflight.json",
+    "initial_weights_match": true,
+    "first_batch_matches": true,
+    "ssi_patch_size": [
+      182,
+      630
+    ],
+    "ssi_coefficient": 0.009999999776482582
+  }
+]

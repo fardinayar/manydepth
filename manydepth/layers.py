@@ -12,7 +12,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 
-def gps_scale_loss(predicted_motion, gps_motion, variant="robust_log", eps=1e-5, min_motion=.05):
+def gps_scale_loss(predicted_motion, gps_motion, variant="robust_log", eps=1e-5, min_motion=.05,
+                   *, filter_low_motion=True, log_residual_clip=5.0):
     """GPS supervision on [batch, previous/next] translation magnitudes.
 
     g2s_original reproduces the ratio penalty and directional reduction in
@@ -20,14 +21,19 @@ def gps_scale_loss(predicted_motion, gps_motion, variant="robust_log", eps=1e-5,
     floor is added for zero predictions. Its published epoch weight is applied
     separately by gps_scale_loss_weight. The matched variant keeps our mask,
     directional averaging and schedule while using the ratio penalty.
+    The log variant's motion gate and residual clipping can be disabled
+    independently. Clipping bounds the error; it does not reject frame pairs.
     """
     if predicted_motion.ndim != 2 or predicted_motion.shape[1] != 2:
         raise ValueError("Expected predicted motion shaped [batch, 2]")
     if gps_motion.shape != predicted_motion.shape:
         raise ValueError("GPS and predicted motion shapes must match")
+    if log_residual_clip is not None and (not math.isfinite(log_residual_clip) or log_residual_clip <= 0):
+        raise ValueError('Log-residual clipping bound must be positive and finite, or None')
     predicted = predicted_motion.clamp_min(eps)
     gps = gps_motion.to(device=predicted.device, dtype=predicted.dtype)
     moving = gps > min_motion
+    valid = moving
     if variant == "g2s_original":
         ratio = gps/predicted
         loss = (ratio-1).square().sum(dim=1).mean()
@@ -35,12 +41,15 @@ def gps_scale_loss(predicted_motion, gps_motion, variant="robust_log", eps=1e-5,
     elif variant in {"robust_log", "g2s_ratio_matched"}:
         safe_gps = gps.clamp_min(eps)
         if variant == "robust_log":
-            error = (torch.log(predicted)-torch.log(safe_gps)).clamp(-5., 5.)
+            error = torch.log(predicted)-torch.log(safe_gps)
+            if log_residual_clip is not None:
+                error = error.clamp(-log_residual_clip, log_residual_clip)
         else:
             error = safe_gps/predicted-1
-        if moving.any().item():
-            loss = error[moving].square().mean()
-            scale = (safe_gps/predicted.detach())[moving].mean()
+        valid = moving if filter_low_motion else torch.ones_like(moving)
+        if valid.any().item():
+            loss = error[valid].square().mean()
+            scale = (safe_gps/predicted.detach())[valid].mean()
         else:
             # Keep the zero connected to the prediction graph for standalone
             # finite-gradient checks and training without moving GPS pairs.
@@ -48,7 +57,7 @@ def gps_scale_loss(predicted_motion, gps_motion, variant="robust_log", eps=1e-5,
             scale = predicted.new_tensor(0.)
     else:
         raise ValueError(f"Unknown GPS loss variant: {variant}")
-    return loss, scale, moving.float().mean()
+    return loss, scale, valid.float().mean()
 
 
 def gps_scale_loss_weight(variant, epoch, num_epochs, curriculum_weight, fixed=False):

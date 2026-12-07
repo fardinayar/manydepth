@@ -11,6 +11,7 @@ YAML configs can inherit a base via 'extends: base.yaml' (path relative to the c
 """
 
 import json
+import math
 import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -98,6 +99,7 @@ class TrainConfig:
     no_loss_dynamic_weight: bool
     ignore_high_low_loss_pixels: bool
     consistency_disp_margin: float  # Margin on patch-normalized disparity shape difference
+    consistency_patch_size: List[int]  # SSI normalization window [height, width].
     consistency_global_ssi: bool  # Add a whole-image SSI distillation term alongside the patch SSI
     consistency_global_ssi_weight: float  # Weight of the global SSI term, relative to the patch SSI
 
@@ -133,6 +135,8 @@ class TrainConfig:
     encoder_token_lr_coef: float
     g2s: bool
     gps_loss_variant: str  # robust_log, g2s_original, or g2s_ratio_matched
+    gps_filter_low_motion: bool  # Exclude GPS displacement <= 0.05 m.
+    gps_log_residual_clip: Optional[float]  # Symmetric log-error bound; None disables clipping.
     g2s_weight_factor: int  # Factor for g2s weight ramp (maximum_steps = factor * total_steps / num_epochs)
     data_percent: float
     pose_from_scratch: bool
@@ -180,6 +184,25 @@ class TrainConfig:
         d.setdefault("isolate_cls_head_rng", False)
         d.setdefault("dataloader_seed", None)
         d.setdefault("gps_loss_variant", "robust_log")
+        d.setdefault("gps_filter_low_motion", d['gps_loss_variant'] != 'g2s_original')
+        d.setdefault("gps_log_residual_clip", 5.0 if d['gps_loss_variant'] == 'robust_log' else None)
+        if not isinstance(d['gps_filter_low_motion'], bool):
+            raise ValueError('gps_filter_low_motion must be a boolean')
+        clip = d['gps_log_residual_clip']
+        if clip is not None:
+            if isinstance(clip, bool) or not isinstance(clip, (int, float)) or not math.isfinite(clip) or clip <= 0:
+                raise ValueError('gps_log_residual_clip must be positive and finite, or null')
+            d['gps_log_residual_clip'] = float(clip)
+        size = d.setdefault("consistency_patch_size", [32, 32])
+        if isinstance(size, int):
+            size = [size, size]
+        if not isinstance(size, (list, tuple)) or len(size) != 2 or any(
+                not isinstance(v, int) or isinstance(v, bool) or v < 2 for v in size):
+            raise ValueError("consistency_patch_size must contain two integer sizes >= 2")
+        if all(k in d for k in ("height", "width")) and any(
+                v > d[k] for v, k in zip(size, ("height", "width"))):
+            raise ValueError("consistency_patch_size must fit inside the input image")
+        d["consistency_patch_size"] = list(size)
         if d["gps_loss_variant"] not in {"robust_log", "g2s_original", "g2s_ratio_matched"}:
             raise ValueError("Unknown gps_loss_variant: {!r}".format(d["gps_loss_variant"]))
         if "encoder_token_lr_coef" not in d:

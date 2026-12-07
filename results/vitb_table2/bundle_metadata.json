@@ -1,0 +1,39 @@
+{
+  "created_utc": "2026-12-07T06:52:58.017261+00:00",
+  "completed_at_utc": "2026-12-06T23:34:30.792943+00:00",
+  "comparison": "One high-resolution ViT-B training run versus the fresh evaluation of the released high-resolution ViT-L model.",
+  "input_height": 378,
+  "input_width": 1246,
+  "images_per_evaluation": 652,
+  "evaluation_split": "eigen_benchmark",
+  "microbatch": 2,
+  "gradient_accumulation_steps": 6,
+  "effective_batch_size": 12,
+  "epochs": 5,
+  "optimizer_updates": 16590,
+  "training_gpu": 2,
+  "seed": 1,
+  "uncertainty": "One checkpoint per backbone; no across-seed uncertainty is estimated.",
+  "checkpoint_paths": {
+    "vitb": "outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4",
+    "vitl": "released/mdp_518_vitl/weights_4"
+  },
+  "vitb_checkpoint_sha256": {
+    "encoder.pth": "e499927b188ab2058ac77fa712f9c0ecd2dcb7c73da12dcedf24a7cee91e0f13",
+    "depth.pth": "1935a113e12c400d260db4f1fe9862b5c3509de833057b0b5569758065c32b3e",
+    "training_state.pth": "2edb5c1c1a3bb3fa815245df2714ed7bb88e38d72f50811e583f2ae90b3d1e05",
+    "multi_eigen_benchmark_metric_errors.npy": "48e4c1a004714f31785e8bb80e55bf8c3ba8ae7f8ddb2044046b1ed1a001d47c",
+    "multi_eigen_benchmark_errors.npy": "67550b66c9c2f4cc4e7dcd2fede1a85e5e5c6879f3e159c443300327986738a7"
+  },
+  "files_sha256": {
+    "comparison.json": "ac2a8c170fc7f8e597f9994cef472481e299f049730b2cefb73b08f11a3f0acf",
+    "experiment_manifest.json": "58fa63442bcc4db53ebfc5c17d300ddbdb8706dea67eabcd9767183d320221d8",
+    "preflight.json": "a14b5ab958cee72abeccd397bfa079d998026cabf494d658d0c38c8c4bd4d677",
+    "queue_status.json": "5245684d7af6cbb675401b782eb33363db3b31b3bf80351131707441e4cfd361",
+    "reference_evaluation.json": "aec1d9fea2d866f3e4c5608525b3ac1fa7b405cf3d01277a4d820f44dc22736a",
+    "results.json": "24a87a81723c88b0de7ea9419d3212c74b49da1fdc6ea28434295189cdcb0e25",
+    "summary.csv": "73ccc80e4b54ed5525c898de85dfc8ad1d32a2b47d745ed862b25a86ad55620e",
+    "training_config.yaml": "20bf5023f5c1e5e12785508bd3c2ea620865cae4ac46c506a4cf1d7e679b5b0f",
+    "training_state.json": "a2eeac137538e1f007e6b1dd7a90ebed1c2501af2e2b071e318f21518dba1942"
+  }
+}

@@ -6,6 +6,7 @@ import unittest
 import torch
 
 from manydepth.layers import gps_scale_loss, gps_scale_loss_weight
+from manydepth.config import TrainConfig, load_yaml_with_extends
 
 
 class GPSLossTests(unittest.TestCase):
@@ -60,6 +61,50 @@ class GPSLossTests(unittest.TestCase):
     def test_invalid_formulation_rejected(self):
         with self.assertRaises(ValueError):
             gps_scale_loss(self.predicted, self.gps, "unknown")
+
+    def test_unfiltered_unclipped_log_includes_near_stationary_pairs(self):
+        p = torch.ones((1, 2), dtype=torch.float64, requires_grad=True)
+        gps = torch.tensor([[0., .01]], dtype=torch.float64)
+        loss, _, valid = gps_scale_loss(p, gps, filter_low_motion=False, log_residual_clip=None)
+        expected = .5*(math.log(1e5)**2+math.log(100)**2)
+        self.assertAlmostEqual(float(loss.detach()), expected, places=10)
+        self.assertEqual(float(valid), 1.)
+        gradient = torch.autograd.grad(loss, p)[0]
+        torch.testing.assert_close(gradient, torch.tensor([[math.log(1e5), math.log(100)]], dtype=torch.float64))
+        filtered, _, valid = gps_scale_loss(p, gps, filter_low_motion=True, log_residual_clip=None)
+        self.assertEqual(float(filtered.detach()), 0.)
+        self.assertEqual(float(valid), 0.)
+
+    def test_clipping_caps_large_log_errors_without_dropping_pairs(self):
+        p = torch.tensor([[math.exp(6), math.exp(2)]], dtype=torch.float64, requires_grad=True)
+        gps = torch.ones_like(p)
+        raw, _, raw_valid = gps_scale_loss(p, gps, log_residual_clip=None)
+        clipped, _, clipped_valid = gps_scale_loss(p, gps, log_residual_clip=5.)
+        self.assertAlmostEqual(float(raw.detach()), 20.)
+        self.assertAlmostEqual(float(clipped.detach()), 14.5)
+        self.assertEqual(float(raw_valid), float(clipped_valid))
+        raw_gradient = torch.autograd.grad(raw, p, retain_graph=True)[0]
+        clipped_gradient = torch.autograd.grad(clipped, p)[0]
+        self.assertGreater(float(raw_gradient[0, 0]), 0.)
+        self.assertEqual(float(clipped_gradient[0, 0]), 0.)
+        self.assertAlmostEqual(float(raw_gradient[0, 1]), float(clipped_gradient[0, 1]))
+
+    def test_motion_threshold_is_the_same_five_centimeters(self):
+        p = torch.ones((1, 2), dtype=torch.float64, requires_grad=True)
+        loss, _, valid = gps_scale_loss(p, torch.tensor([[.05, .1]], dtype=torch.float64), log_residual_clip=None)
+        self.assertEqual(float(valid), .5)
+        self.assertAlmostEqual(float(loss.detach()), math.log(10)**2)
+
+    def test_legacy_gps_config_defaults_match_each_original_formulation(self):
+        base = load_yaml_with_extends('configs/base_vitb.yaml')[0]
+        for variant, filtered, clip in [('robust_log', True, 5.), ('g2s_ratio_matched', True, None),
+                                        ('g2s_original', False, None)]:
+            c = TrainConfig.from_dict({**base, 'gps_loss_variant': variant})
+            self.assertEqual(c.gps_filter_low_motion, filtered)
+            self.assertEqual(c.gps_log_residual_clip, clip)
+        for invalid in (0, -1, True, float('inf'), float('nan')):
+            with self.assertRaises(ValueError):
+                TrainConfig.from_dict({**base, 'gps_log_residual_clip': invalid})
 
 
 if __name__ == "__main__":

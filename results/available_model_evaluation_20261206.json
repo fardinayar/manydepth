@@ -1,0 +1,803 @@
+{
+  "created_at_unix": 1796548972.5499053,
+  "evaluation": {
+    "split": "eigen_benchmark",
+    "image_count": 652,
+    "eval_teacher": false,
+    "batch_size": 2,
+    "num_workers": 2,
+    "save_pred_disps": false,
+    "physical_gpu": 0
+  },
+  "source_sha256": {
+    "manydepth/evaluate_depth_mda.py": "70380fd63d7b46bbac923bec2c7d911245774f6a238e1f2e915d482531c6185a",
+    "manydepth/networks/da.py": "f7cea79490b1486d2d73460ae9d49f3972913de0b4247ede9a2e10df9f9ce1d3",
+    "manydepth/config.py": "6b6c5a7b3cab5475b862bbee4ca9c1471b0845431e375edbfb15930c47c81169",
+    "splits/eigen_benchmark/test_files.txt": "d56e5e509e6960a01fb93795f85028ac6e4a82ad40e64b6e968988e4db95b9be"
+  },
+  "models": {
+    "vitb": {
+      "folder": "outs/vitb_head_ablation/vitb_lowres_with_head/models/weights_4",
+      "resolved_config": {
+        "data_path": "kitti_data",
+        "log_dir": "outs/vitb_head_ablation",
+        "model_name": "vitb_lowres_with_head",
+        "split": "eigen_zhou",
+        "dataset": "kitti",
+        "png": true,
+        "height": 182,
+        "width": 630,
+        "disparity_smoothness": 0.0001,
+        "scales": [
+          0
+        ],
+        "max_depth": 300.0,
+        "frame_ids": [
+          0,
+          -1,
+          1
+        ],
+        "batch_size": 2,
+        "learning_rate": 0.0001,
+        "num_epochs": 5,
+        "pytorch_random_seed": 1,
+        "max_grad_norm": 10,
+        "warmup_steps": 500,
+        "pose_weights_init": "scratch",
+        "no_lora": false,
+        "no_consistency_loss": false,
+        "no_loss_dynamic_weight": false,
+        "ignore_high_low_loss_pixels": true,
+        "consistency_disp_margin": 0.05,
+        "consistency_patch_size": [
+          32,
+          32
+        ],
+        "consistency_global_ssi": false,
+        "consistency_global_ssi_weight": 1.0,
+        "no_cuda": false,
+        "num_workers": 2,
+        "load_weights_folder": "outs/vitb_head_ablation/vitb_lowres_with_head/models/weights_4",
+        "mono_weights_folder": null,
+        "models_to_load": [
+          "encoder",
+          "depth",
+          "pose_encoder",
+          "pose"
+        ],
+        "log_frequency": 100,
+        "save_frequency": 5,
+        "save_intermediate_models": false,
+        "disable_median_scaling": false,
+        "pred_depth_scale_factor": 1.0,
+        "ext_disp_to_eval": null,
+        "eval_split": "eigen_benchmark",
+        "save_pred_disps": false,
+        "no_eval": false,
+        "eval_eigen_to_benchmark": false,
+        "eval_teacher": false,
+        "eval_after_each_epoch": true,
+        "depth_anything_encoder": "vitb",
+        "depth_anything_checkpoint_dir": "checkpoints",
+        "encoder_lr_coef": 1,
+        "encoder_token_lr_coef": 0.0,
+        "g2s": true,
+        "gps_loss_variant": "robust_log",
+        "gps_filter_low_motion": true,
+        "gps_log_residual_clip": 5.0,
+        "g2s_weight_factor": 4,
+        "data_percent": 100.0,
+        "pose_from_scratch": false,
+        "gradient_accumulation_steps": 1,
+        "lora_encoder_rank": 16,
+        "lora_encoder_alpha": 16,
+        "lora_encoder_targets": [
+          "mlp"
+        ],
+        "lora_decoder_rank": 16,
+        "lora_decoder_alpha": 16,
+        "lora_dropout": 0.1,
+        "use_cls_scale_shift": true,
+        "train_cls_token": true,
+        "isolate_cls_head_rng": true,
+        "dataloader_seed": 1,
+        "cosine_min_lr_factor": 0.01,
+        "pose_encoder_num_layers": 18
+      },
+      "fresh_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.05928919548054506,
+          "sq_rel": 0.2907173819182886,
+          "rmse": 2.9923737340726735,
+          "rmse_log": 0.09496615020318265,
+          "delta1": 0.9616346275664609,
+          "delta2": 0.9932949062678896,
+          "delta3": 0.9980025987712188
+        },
+        "unscaled": {
+          "abs_rel": 0.06652340147804263,
+          "sq_rel": 0.3125232934231864,
+          "rmse": 3.080185245791096,
+          "rmse_log": 0.10154904909089116,
+          "delta1": 0.9563976339343231,
+          "delta2": 0.9931184957701036,
+          "delta3": 0.9980649942867263
+        }
+      },
+      "stored_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.05928927275460739,
+          "sq_rel": 0.2907182170632381,
+          "rmse": 2.992329983029263,
+          "rmse_log": 0.09496557053772767,
+          "delta1": 0.9616361791998019,
+          "delta2": 0.9932951640265035,
+          "delta3": 0.9980019831570979
+        },
+        "unscaled": {
+          "abs_rel": 0.06652273110576842,
+          "sq_rel": 0.3125202399992778,
+          "rmse": 3.080128856323248,
+          "rmse_log": 0.10154778032100822,
+          "delta1": 0.9563945028907404,
+          "delta2": 0.9931200344302504,
+          "delta3": 0.9980646492687352
+        }
+      },
+      "maximum_per_image_metric_difference": {
+        "median_scaled": {
+          "abs_rel": 0.00016835331916809082,
+          "sq_rel": 0.002050161361694336,
+          "rmse": 0.005974769592285156,
+          "rmse_log": 0.0001757591962814331,
+          "delta1": 0.0007477833564789593,
+          "delta2": 0.0002136523875654328,
+          "delta3": 7.703566751404711e-05
+        },
+        "unscaled": {
+          "abs_rel": 1.621246337890625e-05,
+          "sq_rel": 0.00041735172271728516,
+          "rmse": 0.0018820762634277344,
+          "rmse_log": 2.130866050720215e-05,
+          "delta1": 0.0004273047751308656,
+          "delta2": 0.0002136523875654328,
+          "delta3": 9.400263207370863e-05
+        }
+      },
+      "checkpoint_sha256": {
+        "encoder": "18ff09ba3efb660b1fa4e73ac4ee5538e17beea8b17650f017de0142099f95af",
+        "depth": "53d70755b905681350fa6aeb07e35793571861a9161eef35ccfd808c66d011db"
+      },
+      "checkpoint_structure": {
+        "transformer_blocks": 12,
+        "encoder_lora_A_shapes": {
+          "encoder.blocks.0.mlp.fc1.lora_A": [
+            16,
+            768
+          ],
+          "encoder.blocks.0.mlp.fc2.lora_A": [
+            16,
+            3072
+          ]
+        },
+        "head_first_layer_shape": [
+          128,
+          3072
+        ]
+      }
+    },
+    "vitl": {
+      "folder": "released/mdp_518_vitl/weights_4",
+      "resolved_config": {
+        "data_path": "kitti_data",
+        "log_dir": "outs",
+        "model_name": "mdp_518_vitl",
+        "split": "eigen_zhou",
+        "dataset": "kitti",
+        "png": true,
+        "height": 378,
+        "width": 1246,
+        "disparity_smoothness": 0.0001,
+        "scales": [
+          0
+        ],
+        "max_depth": 300.0,
+        "frame_ids": [
+          0,
+          -1,
+          1
+        ],
+        "batch_size": 2,
+        "learning_rate": 0.0001,
+        "num_epochs": 5,
+        "pytorch_random_seed": null,
+        "max_grad_norm": 10,
+        "warmup_steps": 500,
+        "pose_weights_init": "pretrained",
+        "no_lora": false,
+        "no_consistency_loss": false,
+        "no_loss_dynamic_weight": false,
+        "ignore_high_low_loss_pixels": true,
+        "consistency_disp_margin": 0.05,
+        "consistency_patch_size": [
+          32,
+          32
+        ],
+        "consistency_global_ssi": false,
+        "consistency_global_ssi_weight": 1.0,
+        "no_cuda": false,
+        "num_workers": 2,
+        "load_weights_folder": "released/mdp_518_vitl/weights_4",
+        "mono_weights_folder": null,
+        "models_to_load": [
+          "encoder",
+          "depth",
+          "pose_encoder",
+          "pose"
+        ],
+        "log_frequency": 50,
+        "save_frequency": 1,
+        "save_intermediate_models": false,
+        "disable_median_scaling": false,
+        "pred_depth_scale_factor": 1.0,
+        "ext_disp_to_eval": null,
+        "eval_split": "eigen_benchmark",
+        "save_pred_disps": false,
+        "no_eval": false,
+        "eval_eigen_to_benchmark": false,
+        "eval_teacher": false,
+        "eval_after_each_epoch": true,
+        "depth_anything_encoder": "vitl",
+        "depth_anything_checkpoint_dir": "checkpoints",
+        "encoder_lr_coef": 1,
+        "encoder_token_lr_coef": 0.0,
+        "g2s": true,
+        "gps_loss_variant": "robust_log",
+        "gps_filter_low_motion": true,
+        "gps_log_residual_clip": 5.0,
+        "g2s_weight_factor": 4,
+        "data_percent": 100.0,
+        "pose_from_scratch": false,
+        "gradient_accumulation_steps": 6,
+        "lora_encoder_rank": 16,
+        "lora_encoder_alpha": 16,
+        "lora_encoder_targets": [
+          "mlp"
+        ],
+        "lora_decoder_rank": 16,
+        "lora_decoder_alpha": 16,
+        "lora_dropout": 0.1,
+        "use_cls_scale_shift": true,
+        "train_cls_token": null,
+        "isolate_cls_head_rng": false,
+        "dataloader_seed": null,
+        "cosine_min_lr_factor": 0.01,
+        "pose_encoder_num_layers": 18
+      },
+      "fresh_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.054469224611194404,
+          "sq_rel": 0.2437493782147674,
+          "rmse": 2.678857711012378,
+          "rmse_log": 0.08454533436112792,
+          "delta1": 0.9731593156100581,
+          "delta2": 0.9956744866428617,
+          "delta3": 0.9987641695863799
+        },
+        "unscaled": {
+          "abs_rel": 0.06227827447815084,
+          "sq_rel": 0.2696206953370818,
+          "rmse": 2.772162488587429,
+          "rmse_log": 0.09148121218374171,
+          "delta1": 0.9682614749529629,
+          "delta2": 0.9954113003818971,
+          "delta3": 0.9987501539366144
+        }
+      },
+      "stored_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.054770540726011153,
+          "sq_rel": 0.24882721434992972,
+          "rmse": 2.7014400994667978,
+          "rmse_log": 0.0849148697831148,
+          "delta1": 0.9729131952095919,
+          "delta2": 0.9956151121597752,
+          "delta3": 0.9987411852883515
+        },
+        "unscaled": {
+          "abs_rel": 0.06293106838729393,
+          "sq_rel": 0.2770955586160299,
+          "rmse": 2.8031446472084594,
+          "rmse_log": 0.09206967025515309,
+          "delta1": 0.9677953539940389,
+          "delta2": 0.9953295514848677,
+          "delta3": 0.9987234975506561
+        }
+      },
+      "maximum_per_image_metric_difference": {
+        "median_scaled": {
+          "abs_rel": 0.0018758252263069153,
+          "sq_rel": 0.04551863670349121,
+          "rmse": 0.1959223747253418,
+          "rmse_log": 0.002274155616760254,
+          "delta1": 0.008225616921269108,
+          "delta2": 0.0017288699673675412,
+          "delta3": 0.0004809233728759743
+        },
+        "unscaled": {
+          "abs_rel": 0.0048796385526657104,
+          "sq_rel": 0.08273172378540039,
+          "rmse": 0.2676382064819336,
+          "rmse_log": 0.00429140031337738,
+          "delta1": 0.01329332777202219,
+          "delta2": 0.0030309413471890645,
+          "delta3": 0.0012210144144534363
+        }
+      },
+      "checkpoint_sha256": {
+        "encoder": "addc8bdeb248e5e77b59f2663cb35ad95b9bbc80f644df1ade5b81b8e06127a0",
+        "depth": "e2215936263323b128330608dbf7b632393cc3daf773b64cd768580a7930369e"
+      },
+      "checkpoint_structure": {
+        "transformer_blocks": 24,
+        "encoder_lora_A_shapes": {
+          "encoder.blocks.0.mlp.fc1.lora_A": [
+            16,
+            1024
+          ],
+          "encoder.blocks.0.mlp.fc2.lora_A": [
+            16,
+            4096
+          ]
+        },
+        "head_first_layer_shape": [
+          128,
+          4096
+        ]
+      }
+    },
+    "vits_lowres_released": {
+      "folder": "released/mdp/weights_4",
+      "resolved_config": {
+        "data_path": "kitti_data",
+        "log_dir": "outs",
+        "model_name": "mdp",
+        "split": "eigen_zhou",
+        "dataset": "kitti",
+        "png": true,
+        "height": 182,
+        "width": 630,
+        "disparity_smoothness": 0.0001,
+        "scales": [
+          0
+        ],
+        "max_depth": 300.0,
+        "frame_ids": [
+          0,
+          -1,
+          1
+        ],
+        "batch_size": 2,
+        "learning_rate": 0.0001,
+        "num_epochs": 5,
+        "pytorch_random_seed": null,
+        "max_grad_norm": 10,
+        "warmup_steps": 500,
+        "pose_weights_init": "pretrained",
+        "no_lora": false,
+        "no_consistency_loss": false,
+        "no_loss_dynamic_weight": false,
+        "ignore_high_low_loss_pixels": true,
+        "consistency_disp_margin": 0.05,
+        "consistency_patch_size": [
+          32,
+          32
+        ],
+        "consistency_global_ssi": false,
+        "consistency_global_ssi_weight": 1.0,
+        "no_cuda": false,
+        "num_workers": 2,
+        "load_weights_folder": "released/mdp/weights_4",
+        "mono_weights_folder": null,
+        "models_to_load": [
+          "encoder",
+          "depth",
+          "pose_encoder",
+          "pose"
+        ],
+        "log_frequency": 50,
+        "save_frequency": 1,
+        "save_intermediate_models": false,
+        "disable_median_scaling": false,
+        "pred_depth_scale_factor": 1.0,
+        "ext_disp_to_eval": null,
+        "eval_split": "eigen_benchmark",
+        "save_pred_disps": false,
+        "no_eval": false,
+        "eval_eigen_to_benchmark": false,
+        "eval_teacher": false,
+        "eval_after_each_epoch": true,
+        "depth_anything_encoder": "vits",
+        "depth_anything_checkpoint_dir": "checkpoints",
+        "encoder_lr_coef": 1,
+        "encoder_token_lr_coef": 0.0,
+        "g2s": true,
+        "gps_loss_variant": "robust_log",
+        "gps_filter_low_motion": true,
+        "gps_log_residual_clip": 5.0,
+        "g2s_weight_factor": 4,
+        "data_percent": 100.0,
+        "pose_from_scratch": false,
+        "gradient_accumulation_steps": 1,
+        "lora_encoder_rank": 16,
+        "lora_encoder_alpha": 16,
+        "lora_encoder_targets": [
+          "mlp"
+        ],
+        "lora_decoder_rank": 16,
+        "lora_decoder_alpha": 16,
+        "lora_dropout": 0.1,
+        "use_cls_scale_shift": true,
+        "train_cls_token": null,
+        "isolate_cls_head_rng": false,
+        "dataloader_seed": null,
+        "cosine_min_lr_factor": 0.01,
+        "pose_encoder_num_layers": 18
+      },
+      "fresh_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.06494646042905336,
+          "sq_rel": 0.3528925520510761,
+          "rmse": 3.229527176249247,
+          "rmse_log": 0.10358185870744334,
+          "delta1": 0.9516214113477891,
+          "delta2": 0.9908398344977377,
+          "delta3": 0.9975339403972102
+        },
+        "unscaled": {
+          "abs_rel": 0.07217511538976083,
+          "sq_rel": 0.37838557423120994,
+          "rmse": 3.312913930763496,
+          "rmse_log": 0.11051139445758305,
+          "delta1": 0.9436399782566818,
+          "delta2": 0.9903749370830021,
+          "delta3": 0.9974970335801455
+        }
+      },
+      "stored_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.0651683979953405,
+          "sq_rel": 0.35688753441216114,
+          "rmse": 3.265286354839436,
+          "rmse_log": 0.10415236386213383,
+          "delta1": 0.9510392252939637,
+          "delta2": 0.9909602192118612,
+          "delta3": 0.9974971633683807
+        },
+        "unscaled": {
+          "abs_rel": 0.07309531993832599,
+          "sq_rel": 0.3865526090461784,
+          "rmse": 3.366621441819185,
+          "rmse_log": 0.11165402422836222,
+          "delta1": 0.9429386523424537,
+          "delta2": 0.9902399082679982,
+          "delta3": 0.9974706642955601
+        }
+      },
+      "maximum_per_image_metric_difference": {
+        "median_scaled": {
+          "abs_rel": 0.04235538840293884,
+          "sq_rel": 0.6709780693054199,
+          "rmse": 1.4986152648925781,
+          "rmse_log": 0.02956928312778473,
+          "delta1": 0.0992137268572314,
+          "delta2": 0.036075676663750667,
+          "delta3": 0.027085171442729483
+        },
+        "unscaled": {
+          "abs_rel": 0.06573368608951569,
+          "sq_rel": 0.6149688959121704,
+          "rmse": 1.469736099243164,
+          "rmse_log": 0.049072206020355225,
+          "delta1": 0.17911885417539153,
+          "delta2": 0.024248206882937495,
+          "delta3": 0.019507124814174714
+        }
+      },
+      "checkpoint_structure": {
+        "transformer_blocks": 12,
+        "encoder_feature_width": 384,
+        "height": 182,
+        "width": 630
+      }
+    },
+    "vits_highres": {
+      "folder": "outs/mdp_high_res_vits/models/weights_4",
+      "resolved_config": {
+        "data_path": "kitti_data",
+        "log_dir": "outs",
+        "model_name": "mdp_high_res_vits",
+        "split": "eigen_zhou",
+        "dataset": "kitti",
+        "png": true,
+        "height": 378,
+        "width": 1246,
+        "disparity_smoothness": 0.0001,
+        "scales": [
+          0
+        ],
+        "max_depth": 300.0,
+        "frame_ids": [
+          0,
+          -1,
+          1
+        ],
+        "batch_size": 2,
+        "learning_rate": 0.0001,
+        "num_epochs": 5,
+        "pytorch_random_seed": null,
+        "max_grad_norm": 10,
+        "warmup_steps": 500,
+        "pose_weights_init": "pretrained",
+        "no_lora": false,
+        "no_consistency_loss": false,
+        "no_loss_dynamic_weight": false,
+        "ignore_high_low_loss_pixels": true,
+        "consistency_disp_margin": 0.05,
+        "consistency_patch_size": [
+          32,
+          32
+        ],
+        "consistency_global_ssi": false,
+        "consistency_global_ssi_weight": 1.0,
+        "no_cuda": false,
+        "num_workers": 2,
+        "load_weights_folder": "outs/mdp_high_res_vits/models/weights_4",
+        "mono_weights_folder": null,
+        "models_to_load": [
+          "encoder",
+          "depth",
+          "pose_encoder",
+          "pose"
+        ],
+        "log_frequency": 50,
+        "save_frequency": 1,
+        "save_intermediate_models": false,
+        "disable_median_scaling": false,
+        "pred_depth_scale_factor": 1.0,
+        "ext_disp_to_eval": null,
+        "eval_split": "eigen_benchmark",
+        "save_pred_disps": false,
+        "no_eval": false,
+        "eval_eigen_to_benchmark": false,
+        "eval_teacher": false,
+        "eval_after_each_epoch": true,
+        "depth_anything_encoder": "vits",
+        "depth_anything_checkpoint_dir": "checkpoints",
+        "encoder_lr_coef": 1,
+        "encoder_token_lr_coef": 1,
+        "g2s": true,
+        "gps_loss_variant": "robust_log",
+        "gps_filter_low_motion": true,
+        "gps_log_residual_clip": 5.0,
+        "g2s_weight_factor": 4,
+        "data_percent": 100.0,
+        "pose_from_scratch": false,
+        "gradient_accumulation_steps": 2,
+        "lora_encoder_rank": 16,
+        "lora_encoder_alpha": 16,
+        "lora_encoder_targets": [
+          "mlp"
+        ],
+        "lora_decoder_rank": 16,
+        "lora_decoder_alpha": 16,
+        "lora_dropout": 0.1,
+        "use_cls_scale_shift": true,
+        "train_cls_token": null,
+        "isolate_cls_head_rng": false,
+        "dataloader_seed": null,
+        "cosine_min_lr_factor": 0.01,
+        "pose_encoder_num_layers": 18
+      },
+      "fresh_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.059009194696904875,
+          "sq_rel": 0.2927804567274049,
+          "rmse": 2.9559510476384427,
+          "rmse_log": 0.09437371255612813,
+          "delta1": 0.9622911720808666,
+          "delta2": 0.9935358247267412,
+          "delta3": 0.9980273361039035
+        },
+        "unscaled": {
+          "abs_rel": 0.0674561686568145,
+          "sq_rel": 0.3188214727671691,
+          "rmse": 3.0432193935648795,
+          "rmse_log": 0.10189999394872985,
+          "delta1": 0.9539128445784705,
+          "delta2": 0.9931962997812436,
+          "delta3": 0.9980149404316699
+        }
+      },
+      "stored_metrics": {},
+      "maximum_per_image_metric_difference": {},
+      "checkpoint_structure": {
+        "transformer_blocks": 12,
+        "encoder_feature_width": 384,
+        "height": 378,
+        "width": 1246
+      }
+    },
+    "vits_square": {
+      "folder": "outs/mdp_518_vits/models/weights_4",
+      "resolved_config": {
+        "data_path": "kitti_data",
+        "log_dir": "outs",
+        "model_name": "mdp_518_vits",
+        "split": "eigen_zhou",
+        "dataset": "kitti",
+        "png": true,
+        "height": 518,
+        "width": 518,
+        "disparity_smoothness": 0.0001,
+        "scales": [
+          0
+        ],
+        "max_depth": 300.0,
+        "frame_ids": [
+          0,
+          -1,
+          1
+        ],
+        "batch_size": 2,
+        "learning_rate": 0.0001,
+        "num_epochs": 5,
+        "pytorch_random_seed": null,
+        "max_grad_norm": 10,
+        "warmup_steps": 500,
+        "pose_weights_init": "pretrained",
+        "no_lora": false,
+        "no_consistency_loss": false,
+        "no_loss_dynamic_weight": false,
+        "ignore_high_low_loss_pixels": true,
+        "consistency_disp_margin": 0.05,
+        "consistency_patch_size": [
+          32,
+          32
+        ],
+        "consistency_global_ssi": false,
+        "consistency_global_ssi_weight": 1.0,
+        "no_cuda": false,
+        "num_workers": 2,
+        "load_weights_folder": "outs/mdp_518_vits/models/weights_4",
+        "mono_weights_folder": null,
+        "models_to_load": [
+          "encoder",
+          "depth",
+          "pose_encoder",
+          "pose"
+        ],
+        "log_frequency": 50,
+        "save_frequency": 1,
+        "save_intermediate_models": false,
+        "disable_median_scaling": false,
+        "pred_depth_scale_factor": 1.0,
+        "ext_disp_to_eval": null,
+        "eval_split": "eigen_benchmark",
+        "save_pred_disps": false,
+        "no_eval": false,
+        "eval_eigen_to_benchmark": false,
+        "eval_teacher": false,
+        "eval_after_each_epoch": true,
+        "depth_anything_encoder": "vits",
+        "depth_anything_checkpoint_dir": "checkpoints",
+        "encoder_lr_coef": 1,
+        "encoder_token_lr_coef": 1,
+        "g2s": true,
+        "gps_loss_variant": "robust_log",
+        "gps_filter_low_motion": true,
+        "gps_log_residual_clip": 5.0,
+        "g2s_weight_factor": 4,
+        "data_percent": 100.0,
+        "pose_from_scratch": false,
+        "gradient_accumulation_steps": 2,
+        "lora_encoder_rank": 16,
+        "lora_encoder_alpha": 16,
+        "lora_encoder_targets": [
+          "mlp"
+        ],
+        "lora_decoder_rank": 16,
+        "lora_decoder_alpha": 16,
+        "lora_dropout": 0.1,
+        "use_cls_scale_shift": true,
+        "train_cls_token": null,
+        "isolate_cls_head_rng": false,
+        "dataloader_seed": null,
+        "cosine_min_lr_factor": 0.01,
+        "pose_encoder_num_layers": 18
+      },
+      "fresh_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.0625273749815083,
+          "sq_rel": 0.34370320413170236,
+          "rmse": 3.1513905736383485,
+          "rmse_log": 0.10020092353110481,
+          "delta1": 0.9559870873049849,
+          "delta2": 0.9920051468765517,
+          "delta3": 0.9976834328244717
+        },
+        "unscaled": {
+          "abs_rel": 0.07145579021561183,
+          "sq_rel": 0.37324038331334025,
+          "rmse": 3.2425416175938824,
+          "rmse_log": 0.10783563705698296,
+          "delta1": 0.9476692173754574,
+          "delta2": 0.991795617326424,
+          "delta3": 0.9976214823173537
+        }
+      },
+      "stored_metrics": {},
+      "maximum_per_image_metric_difference": {},
+      "checkpoint_structure": {
+        "transformer_blocks": 12,
+        "encoder_feature_width": 384,
+        "height": 518,
+        "width": 518
+      }
+    }
+  },
+  "missing_model": {
+    "name": "Table 2 original high-resolution ViT-B",
+    "config": "configs_514/vitb.yaml",
+    "expected_folder": "outs/mdp_518_vitb",
+    "resolution_height_width": [
+      378,
+      1246
+    ],
+    "checkpoint_found": false,
+    "replacement_checkpoint": "outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4",
+    "replacement_results": "results/vitb_table2/results.json"
+  },
+  "state": "complete",
+  "notes": [
+    "Fresh scores use the same current evaluator and 652-image Eigen benchmark; no historical scores or checkpoints were overwritten.",
+    "Only the representative full-model checkpoints listed here were re-evaluated; component ablations were not all repeated.",
+    "ViT-B and ViT-L reruns are carried forward from the immediately preceding audit with the same evaluator.",
+    "An absent saved-metric entry means no archived benchmark metric arrays were found for that checkpoint.",
+    "The same low- and high-resolution ViT-S checkpoints were additionally checked on the original 697-image Eigen split. Median-scaled AbsRel changes from about 0.06495/0.05901 on the improved 652-image benchmark to about 0.08906/0.08363 on the original protocol; do not mix these tables."
+  ],
+  "protocol_comparison_report": "results/vits_protocol_audit_20261206.json",
+  "additional_completed_models": {
+    "vitb_highres": {
+      "checkpoint": "outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4",
+      "resolution_height_width": [
+        378,
+        1246
+      ],
+      "seed": 1,
+      "epochs": 5,
+      "metrics": {
+        "unscaled": {
+          "abs_rel": 0.061230674286035854,
+          "sq_rel": 0.24696611420485687,
+          "rmse": 2.74045808329904,
+          "rmse_log": 0.09166797849298255,
+          "delta1": 0.9661678365633256,
+          "delta2": 0.995734881767246,
+          "delta3": 0.9987985745472726
+        },
+        "median_scaled": {
+          "abs_rel": 0.05279362995600317,
+          "sq_rel": 0.22543122097735574,
+          "rmse": 2.6569638732203678,
+          "rmse_log": 0.0844450011917967,
+          "delta1": 0.9717140869187263,
+          "delta2": 0.9958231692196362,
+          "delta3": 0.9987275498375333
+        }
+      },
+      "results_report": "results/vitb_table2/results.json",
+      "evaluation_origin": "Completed training run final evaluation; no additional independent reproduction run."
+    }
+  }
+}

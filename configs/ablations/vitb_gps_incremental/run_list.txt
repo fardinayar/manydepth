@@ -1,0 +1,7 @@
+# Log loss first, then low-motion filtering. The final clipped row is already complete.
+configs/ablations/vitb_gps_incremental/log_only_seed_1.yaml
+configs/ablations/vitb_gps_incremental/log_only_seed_2.yaml
+configs/ablations/vitb_gps_incremental/log_only_seed_3.yaml
+configs/ablations/vitb_gps_incremental/log_low_motion_seed_1.yaml
+configs/ablations/vitb_gps_incremental/log_low_motion_seed_2.yaml
+configs/ablations/vitb_gps_incremental/log_low_motion_seed_3.yaml

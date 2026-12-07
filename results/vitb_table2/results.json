@@ -1,0 +1,89 @@
+{
+  "state": "complete",
+  "checkpoint": "outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4",
+  "config": "configs/ablations/vitb_table2/vitb_highres.yaml",
+  "resolution_height_width": [
+    378,
+    1246
+  ],
+  "seed": 1,
+  "epochs": 5,
+  "microbatch": 2,
+  "gradient_accumulation_steps": 6,
+  "effective_batch_size": 12,
+  "evaluation_split": "eigen_benchmark",
+  "images": 652,
+  "metrics": {
+    "unscaled": {
+      "abs_rel": 0.061230674286035854,
+      "sq_rel": 0.24696611420485687,
+      "rmse": 2.74045808329904,
+      "rmse_log": 0.09166797849298255,
+      "delta1": 0.9661678365633256,
+      "delta2": 0.995734881767246,
+      "delta3": 0.9987985745472726
+    },
+    "median_scaled": {
+      "abs_rel": 0.05279362995600317,
+      "sq_rel": 0.22543122097735574,
+      "rmse": 2.6569638732203678,
+      "rmse_log": 0.0844450011917967,
+      "delta1": 0.9717140869187263,
+      "delta2": 0.9958231692196362,
+      "delta3": 0.9987275498375333
+    }
+  },
+  "vitl_fresh_reference": {
+    "checkpoint": "released/mdp_518_vitl/weights_4",
+    "metrics": {
+      "median_scaled": {
+        "abs_rel": 0.054469224611194404,
+        "sq_rel": 0.2437493782147674,
+        "rmse": 2.678857711012378,
+        "rmse_log": 0.08454533436112792,
+        "delta1": 0.9731593156100581,
+        "delta2": 0.9956744866428617,
+        "delta3": 0.9987641695863799
+      },
+      "unscaled": {
+        "abs_rel": 0.06227827447815084,
+        "sq_rel": 0.2696206953370818,
+        "rmse": 2.772162488587429,
+        "rmse_log": 0.09148121218374171,
+        "delta1": 0.9682614749529629,
+        "delta2": 0.9954113003818971,
+        "delta3": 0.9987501539366144
+      }
+    },
+    "audit_report": "results/backbone_audit_20261206.json"
+  },
+  "notes": [
+    "One trained checkpoint per backbone; this does not estimate seed variability.",
+    "Both use 378x1246 inputs and the same current benchmark protocol. ViT-L comparison uses its fresh audit rather than archived scores.",
+    "Median-scaled scores use one ground-truth scale factor per image; direct scores do not use ground-truth alignment."
+  ],
+  "completed_at_utc": "2026-12-06T23:34:30.792943+00:00",
+  "optimizer_updates": 16590,
+  "validation": {
+    "preflight_passed": true,
+    "queue_complete": true,
+    "final_epoch_zero_based": 4,
+    "checkpoint_resolution_verified": true,
+    "encoder_feature_width": 768,
+    "evaluation_shape": [
+      652,
+      7
+    ],
+    "all_metrics_finite": true,
+    "saved_config_matches_manifest": true
+  },
+  "reproducibility_files": [
+    "experiment_manifest.json",
+    "training_config.yaml",
+    "comparison.json",
+    "preflight.json",
+    "training_state.json",
+    "queue_status.json",
+    "reference_evaluation.json"
+  ]
+}

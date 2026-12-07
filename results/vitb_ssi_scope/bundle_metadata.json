@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-04T12:44:19.892391+00:00",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "comparison": "32x32 patch SSI versus one 182x630 window, with completed no-SSI controls",
+  "additional_training_runs": 3,
+  "reused_control_runs": 6,
+  "images_per_depth_evaluation": 652,
+  "boundary_reference": "Frozen Depth Anything V2-Large pseudo-ground truth at matched input resolution",
+  "aggregation": "Mean and sample SD across per-run image means (ddof=1)",
+  "initialization_and_first_batch_matched_in_all_seeds": true,
+  "files_sha256": {
+    "boundary_per_seed.csv": "4b21a912fb900f5a65bd5d2084a245d1fd54f40ec5d4ba079e0bc74d662d5863",
+    "boundary_seed_1.json": "7366fcb3dc1ab11dbca98543b636edec8aa3d87f804584627b03c2901ee062eb",
+    "boundary_seed_2.json": "ce5ac4b5595f894b92e39804d066c83a837102fbe6f499bf5de8b42cf77c32de",
+    "boundary_seed_3.json": "1f2879c3f2211425420f46011b89b9f2bd2db9a63018477f72a11fbb77f28860",
+    "boundary_summary.csv": "5f00ec6fec8b423046f919abddb7f84bca44e007d982a476a411bc6508d49cdb",
+    "depth_per_seed.csv": "aa42b57b1edaf3347268122bd52864107d264e383a454a80bdbfc75a6e34e57c",
+    "depth_summary.csv": "494d7da6c937dd6f396eea0aaf318063712ea0355e016580c83009fdd9c90e82",
+    "experiment_manifest.json": "3f3702b71ea3077cbd1f076fec75ad253cbc8df80b9416ffa6115f0086b82413",
+    "preflight_audits.json": "3c323bd243d65f6b59ae1b351387df4347b04b0828fbc493b1a9d6caeadec64e",
+    "results.json": "0a098cb9b1228a906e69fd1ec65bba403dbfd03a9e2d4f44c38351349f1bfc91"
+  }
+}

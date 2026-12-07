@@ -1,0 +1,20 @@
+{
+  "completed_runs": [
+    "vitb_table2_highres_seed1"
+  ],
+  "completed_boundary_evaluations": [],
+  "state": "complete",
+  "active_model": null,
+  "config": null,
+  "child_pid": null,
+  "physical_gpu": 2,
+  "gpu_uuid": "GPU-3e4277b2-2a3c-6f9b-6a87-273c09bfd49d",
+  "suite": "configs/ablations/vitb_table2/plan.json",
+  "active_boundary_pair": null,
+  "updated_at_unix": 1796600070.7929428,
+  "additional_runs": 1,
+  "total_seeds": [
+    1
+  ],
+  "minimum_free_disk_gib": 15
+}

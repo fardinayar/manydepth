@@ -1,0 +1,7 @@
+extends: ../vitb_multiseed/seed_2/with_head.yaml
+model_name: vitb_gps_log_low_motion_seed2
+log_dir: outs/vitb_gps_incremental
+pytorch_random_seed: 2
+dataloader_seed: 2
+gps_filter_low_motion: true
+gps_log_residual_clip: null

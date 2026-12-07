@@ -1,0 +1,9 @@
+# Same SSI formula on one full-image normalization window.
+extends: ../vitb_head/lowres_with_head.yaml
+model_name: vitb_ssi_global_seed1
+log_dir: outs/vitb_ssi_scope
+pytorch_random_seed: 1
+dataloader_seed: 1
+consistency_patch_size:
+- 182
+- 630

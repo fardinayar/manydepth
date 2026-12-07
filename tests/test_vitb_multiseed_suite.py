@@ -31,7 +31,8 @@ class VitbMultiseedTests(unittest.TestCase):
         names = set()
         for path in paths:
             current = TrainConfig.from_dict(load_yaml_with_extends(path)[0]).to_dict()
-            self.assertEqual(current, self.plan["resolved_configs"][path])
+            historical = TrainConfig.from_dict(self.plan["resolved_configs"][path]).to_dict()
+            self.assertEqual(current, historical)
             counts[current["pytorch_random_seed"]] += 1
             self.assertEqual(current["pytorch_random_seed"], current["dataloader_seed"])
             self.assertEqual((current["depth_anything_encoder"], current["height"], current["width"]),
@@ -49,8 +50,9 @@ class VitbMultiseedTests(unittest.TestCase):
         for experiment in self.plan["experiments"]:
             original = TrainConfig.from_dict(load_yaml_with_extends(experiment["source_config"])[0]).to_dict()
             for seed in self.plan["training_seeds"]:
-                current = next(c for c in self.plan["resolved_configs"].values()
-                               if c["model_name"] == experiment["id"] + f"_seed{seed}")
+                snapshot = next(c for c in self.plan["resolved_configs"].values()
+                                if c["model_name"] == experiment["id"] + f"_seed{seed}")
+                current = TrainConfig.from_dict(snapshot).to_dict()
                 differences = {k for k in original if original[k] != current[k]}
                 self.assertEqual(differences,
                                  {"model_name", "log_dir", "pytorch_random_seed", "dataloader_seed"})

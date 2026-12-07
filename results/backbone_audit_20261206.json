@@ -1,0 +1,438 @@
+{
+  "created_at_unix": 1796546494.1660652,
+  "purpose": "Audit distinct backbones and current evaluation; no training and no checkpoint overwrite.",
+  "evaluation": {
+    "split": "eigen_benchmark",
+    "image_count": 652,
+    "eval_teacher": false,
+    "batch_size": 2,
+    "num_workers": 2,
+    "save_pred_disps": false,
+    "physical_gpu": 0
+  },
+  "source_sha256": {
+    "manydepth/evaluate_depth_mda.py": "70380fd63d7b46bbac923bec2c7d911245774f6a238e1f2e915d482531c6185a",
+    "manydepth/networks/da.py": "f7cea79490b1486d2d73460ae9d49f3972913de0b4247ede9a2e10df9f9ce1d3",
+    "manydepth/config.py": "6b6c5a7b3cab5475b862bbee4ca9c1471b0845431e375edbfb15930c47c81169",
+    "splits/eigen_benchmark/test_files.txt": "d56e5e509e6960a01fb93795f85028ac6e4a82ad40e64b6e968988e4db95b9be"
+  },
+  "models": {
+    "vitl": {
+      "folder": "released/mdp_518_vitl/weights_4",
+      "resolved_config": {
+        "data_path": "kitti_data",
+        "log_dir": "outs",
+        "model_name": "mdp_518_vitl",
+        "split": "eigen_zhou",
+        "dataset": "kitti",
+        "png": true,
+        "height": 378,
+        "width": 1246,
+        "disparity_smoothness": 0.0001,
+        "scales": [
+          0
+        ],
+        "max_depth": 300.0,
+        "frame_ids": [
+          0,
+          -1,
+          1
+        ],
+        "batch_size": 2,
+        "learning_rate": 0.0001,
+        "num_epochs": 5,
+        "pytorch_random_seed": null,
+        "max_grad_norm": 10,
+        "warmup_steps": 500,
+        "pose_weights_init": "pretrained",
+        "no_lora": false,
+        "no_consistency_loss": false,
+        "no_loss_dynamic_weight": false,
+        "ignore_high_low_loss_pixels": true,
+        "consistency_disp_margin": 0.05,
+        "consistency_patch_size": [
+          32,
+          32
+        ],
+        "consistency_global_ssi": false,
+        "consistency_global_ssi_weight": 1.0,
+        "no_cuda": false,
+        "num_workers": 2,
+        "load_weights_folder": "released/mdp_518_vitl/weights_4",
+        "mono_weights_folder": null,
+        "models_to_load": [
+          "encoder",
+          "depth",
+          "pose_encoder",
+          "pose"
+        ],
+        "log_frequency": 50,
+        "save_frequency": 1,
+        "save_intermediate_models": false,
+        "disable_median_scaling": false,
+        "pred_depth_scale_factor": 1.0,
+        "ext_disp_to_eval": null,
+        "eval_split": "eigen_benchmark",
+        "save_pred_disps": false,
+        "no_eval": false,
+        "eval_eigen_to_benchmark": false,
+        "eval_teacher": false,
+        "eval_after_each_epoch": true,
+        "depth_anything_encoder": "vitl",
+        "depth_anything_checkpoint_dir": "checkpoints",
+        "encoder_lr_coef": 1,
+        "encoder_token_lr_coef": 0.0,
+        "g2s": true,
+        "gps_loss_variant": "robust_log",
+        "gps_filter_low_motion": true,
+        "gps_log_residual_clip": 5.0,
+        "g2s_weight_factor": 4,
+        "data_percent": 100.0,
+        "pose_from_scratch": false,
+        "gradient_accumulation_steps": 6,
+        "lora_encoder_rank": 16,
+        "lora_encoder_alpha": 16,
+        "lora_encoder_targets": [
+          "mlp"
+        ],
+        "lora_decoder_rank": 16,
+        "lora_decoder_alpha": 16,
+        "lora_dropout": 0.1,
+        "use_cls_scale_shift": true,
+        "train_cls_token": null,
+        "isolate_cls_head_rng": false,
+        "dataloader_seed": null,
+        "cosine_min_lr_factor": 0.01,
+        "pose_encoder_num_layers": 18
+      },
+      "fresh_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.054469224611194404,
+          "sq_rel": 0.2437493782147674,
+          "rmse": 2.678857711012378,
+          "rmse_log": 0.08454533436112792,
+          "delta1": 0.9731593156100581,
+          "delta2": 0.9956744866428617,
+          "delta3": 0.9987641695863799
+        },
+        "unscaled": {
+          "abs_rel": 0.06227827447815084,
+          "sq_rel": 0.2696206953370818,
+          "rmse": 2.772162488587429,
+          "rmse_log": 0.09148121218374171,
+          "delta1": 0.9682614749529629,
+          "delta2": 0.9954113003818971,
+          "delta3": 0.9987501539366144
+        }
+      },
+      "stored_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.054770540726011153,
+          "sq_rel": 0.24882721434992972,
+          "rmse": 2.7014400994667978,
+          "rmse_log": 0.0849148697831148,
+          "delta1": 0.9729131952095919,
+          "delta2": 0.9956151121597752,
+          "delta3": 0.9987411852883515
+        },
+        "unscaled": {
+          "abs_rel": 0.06293106838729393,
+          "sq_rel": 0.2770955586160299,
+          "rmse": 2.8031446472084594,
+          "rmse_log": 0.09206967025515309,
+          "delta1": 0.9677953539940389,
+          "delta2": 0.9953295514848677,
+          "delta3": 0.9987234975506561
+        }
+      },
+      "maximum_per_image_metric_difference": {
+        "median_scaled": {
+          "abs_rel": 0.0018758252263069153,
+          "sq_rel": 0.04551863670349121,
+          "rmse": 0.1959223747253418,
+          "rmse_log": 0.002274155616760254,
+          "delta1": 0.008225616921269108,
+          "delta2": 0.0017288699673675412,
+          "delta3": 0.0004809233728759743
+        },
+        "unscaled": {
+          "abs_rel": 0.0048796385526657104,
+          "sq_rel": 0.08273172378540039,
+          "rmse": 0.2676382064819336,
+          "rmse_log": 0.00429140031337738,
+          "delta1": 0.01329332777202219,
+          "delta2": 0.0030309413471890645,
+          "delta3": 0.0012210144144534363
+        }
+      },
+      "checkpoint_sha256": {
+        "encoder": "addc8bdeb248e5e77b59f2663cb35ad95b9bbc80f644df1ade5b81b8e06127a0",
+        "depth": "e2215936263323b128330608dbf7b632393cc3daf773b64cd768580a7930369e"
+      },
+      "checkpoint_structure": {
+        "transformer_blocks": 24,
+        "encoder_lora_A_shapes": {
+          "encoder.blocks.0.mlp.fc1.lora_A": [
+            16,
+            1024
+          ],
+          "encoder.blocks.0.mlp.fc2.lora_A": [
+            16,
+            4096
+          ]
+        },
+        "head_first_layer_shape": [
+          128,
+          4096
+        ]
+      }
+    },
+    "vitb": {
+      "folder": "outs/vitb_head_ablation/vitb_lowres_with_head/models/weights_4",
+      "resolved_config": {
+        "data_path": "kitti_data",
+        "log_dir": "outs/vitb_head_ablation",
+        "model_name": "vitb_lowres_with_head",
+        "split": "eigen_zhou",
+        "dataset": "kitti",
+        "png": true,
+        "height": 182,
+        "width": 630,
+        "disparity_smoothness": 0.0001,
+        "scales": [
+          0
+        ],
+        "max_depth": 300.0,
+        "frame_ids": [
+          0,
+          -1,
+          1
+        ],
+        "batch_size": 2,
+        "learning_rate": 0.0001,
+        "num_epochs": 5,
+        "pytorch_random_seed": 1,
+        "max_grad_norm": 10,
+        "warmup_steps": 500,
+        "pose_weights_init": "scratch",
+        "no_lora": false,
+        "no_consistency_loss": false,
+        "no_loss_dynamic_weight": false,
+        "ignore_high_low_loss_pixels": true,
+        "consistency_disp_margin": 0.05,
+        "consistency_patch_size": [
+          32,
+          32
+        ],
+        "consistency_global_ssi": false,
+        "consistency_global_ssi_weight": 1.0,
+        "no_cuda": false,
+        "num_workers": 2,
+        "load_weights_folder": "outs/vitb_head_ablation/vitb_lowres_with_head/models/weights_4",
+        "mono_weights_folder": null,
+        "models_to_load": [
+          "encoder",
+          "depth",
+          "pose_encoder",
+          "pose"
+        ],
+        "log_frequency": 100,
+        "save_frequency": 5,
+        "save_intermediate_models": false,
+        "disable_median_scaling": false,
+        "pred_depth_scale_factor": 1.0,
+        "ext_disp_to_eval": null,
+        "eval_split": "eigen_benchmark",
+        "save_pred_disps": false,
+        "no_eval": false,
+        "eval_eigen_to_benchmark": false,
+        "eval_teacher": false,
+        "eval_after_each_epoch": true,
+        "depth_anything_encoder": "vitb",
+        "depth_anything_checkpoint_dir": "checkpoints",
+        "encoder_lr_coef": 1,
+        "encoder_token_lr_coef": 0.0,
+        "g2s": true,
+        "gps_loss_variant": "robust_log",
+        "gps_filter_low_motion": true,
+        "gps_log_residual_clip": 5.0,
+        "g2s_weight_factor": 4,
+        "data_percent": 100.0,
+        "pose_from_scratch": false,
+        "gradient_accumulation_steps": 1,
+        "lora_encoder_rank": 16,
+        "lora_encoder_alpha": 16,
+        "lora_encoder_targets": [
+          "mlp"
+        ],
+        "lora_decoder_rank": 16,
+        "lora_decoder_alpha": 16,
+        "lora_dropout": 0.1,
+        "use_cls_scale_shift": true,
+        "train_cls_token": true,
+        "isolate_cls_head_rng": true,
+        "dataloader_seed": 1,
+        "cosine_min_lr_factor": 0.01,
+        "pose_encoder_num_layers": 18
+      },
+      "fresh_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.05928919548054506,
+          "sq_rel": 0.2907173819182886,
+          "rmse": 2.9923737340726735,
+          "rmse_log": 0.09496615020318265,
+          "delta1": 0.9616346275664609,
+          "delta2": 0.9932949062678896,
+          "delta3": 0.9980025987712188
+        },
+        "unscaled": {
+          "abs_rel": 0.06652340147804263,
+          "sq_rel": 0.3125232934231864,
+          "rmse": 3.080185245791096,
+          "rmse_log": 0.10154904909089116,
+          "delta1": 0.9563976339343231,
+          "delta2": 0.9931184957701036,
+          "delta3": 0.9980649942867263
+        }
+      },
+      "stored_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.05928927275460739,
+          "sq_rel": 0.2907182170632381,
+          "rmse": 2.992329983029263,
+          "rmse_log": 0.09496557053772767,
+          "delta1": 0.9616361791998019,
+          "delta2": 0.9932951640265035,
+          "delta3": 0.9980019831570979
+        },
+        "unscaled": {
+          "abs_rel": 0.06652273110576842,
+          "sq_rel": 0.3125202399992778,
+          "rmse": 3.080128856323248,
+          "rmse_log": 0.10154778032100822,
+          "delta1": 0.9563945028907404,
+          "delta2": 0.9931200344302504,
+          "delta3": 0.9980646492687352
+        }
+      },
+      "maximum_per_image_metric_difference": {
+        "median_scaled": {
+          "abs_rel": 0.00016835331916809082,
+          "sq_rel": 0.002050161361694336,
+          "rmse": 0.005974769592285156,
+          "rmse_log": 0.0001757591962814331,
+          "delta1": 0.0007477833564789593,
+          "delta2": 0.0002136523875654328,
+          "delta3": 7.703566751404711e-05
+        },
+        "unscaled": {
+          "abs_rel": 1.621246337890625e-05,
+          "sq_rel": 0.00041735172271728516,
+          "rmse": 0.0018820762634277344,
+          "rmse_log": 2.130866050720215e-05,
+          "delta1": 0.0004273047751308656,
+          "delta2": 0.0002136523875654328,
+          "delta3": 9.400263207370863e-05
+        }
+      },
+      "checkpoint_sha256": {
+        "encoder": "18ff09ba3efb660b1fa4e73ac4ee5538e17beea8b17650f017de0142099f95af",
+        "depth": "53d70755b905681350fa6aeb07e35793571861a9161eef35ccfd808c66d011db"
+      },
+      "checkpoint_structure": {
+        "transformer_blocks": 12,
+        "encoder_lora_A_shapes": {
+          "encoder.blocks.0.mlp.fc1.lora_A": [
+            16,
+            768
+          ],
+          "encoder.blocks.0.mlp.fc2.lora_A": [
+            16,
+            3072
+          ]
+        },
+        "head_first_layer_shape": [
+          128,
+          3072
+        ]
+      }
+    }
+  },
+  "interpretation": [
+    "Backbone, input resolution, microbatch/accumulation, seed and initialization controls differ between these historical runs. This is not an isolated model-size ablation.",
+    "Both models were evaluated as students on the same ordered 652-image benchmark; median-scaled and direct errors are kept separate.",
+    "Nonzero differences between fresh and archived scores are recorded rather than overwritten or attributed to a cause without evidence."
+  ],
+  "comparison_summary": {
+    "vitl_relative_absrel_reduction_percent": 6.381403995544302,
+    "vitl_relative_rmse_reduction_percent": 10.000137414610478,
+    "isolates_backbone_size": false,
+    "reason": "ViT-B is 182x630, seed 1; ViT-L is 378x1246 with no recorded fixed seed. Both fresh evaluations use the same 652-image split."
+  },
+  "historical_loading_fix": {
+    "commit": "83d807cf2dcc2e844cd9cb7c42fe291431cbcc10",
+    "description": "Restore pretrained frozen depth-head weights before applying released LoRA-only student checkpoints. This fix is present in the audited evaluator.",
+    "explains_archived_vitl_drift": "Not established; original evaluation environment/provenance has not been reconstructed."
+  },
+  "released_model_labels": {
+    "mdp": {
+      "config": "released/mdp/weights_4/config.yaml",
+      "encoder": "vits",
+      "height": 182,
+      "width": 630
+    },
+    "mdp_no_cls_scale_shift": {
+      "config": "released/mdp_no_cls_scale_shift/weights_4/config.yaml",
+      "encoder": "vits",
+      "height": 182,
+      "width": 630
+    },
+    "mdp_no_consistency_loss": {
+      "config": "released/mdp_no_consistency_loss/weights_4/config.yaml",
+      "encoder": "vits",
+      "height": 182,
+      "width": 630
+    },
+    "mdp_518_vitl": {
+      "config": "released/mdp_518_vitl/weights_4/config.yaml",
+      "encoder": "vitl",
+      "height": 378,
+      "width": 1246
+    }
+  },
+  "scope_correction": {
+    "previous_comparison": "Fresh audit compared the low-resolution ViT-B seed-1 ablation against the released high-resolution ViT-L model. It does not compare the two main Table 2 checkpoints.",
+    "main_table_source": "paper_extracted/experiments.tex:73-84",
+    "table_resolution_width_height": [
+      1246,
+      378
+    ],
+    "vitb_training_config": "configs_514/vitb.yaml",
+    "vitb_config_resolution_height_width": [
+      378,
+      1246
+    ],
+    "vitb_original_checkpoint_found_locally": false,
+    "vitl_training_config": "configs_514/vitl.yaml",
+    "vitl_saved_config": "released/mdp_518_vitl/weights_4/config.yaml",
+    "vitl_checkpoint_resolution_height_width": [
+      378,
+      1246
+    ],
+    "paper_training_paragraph_resolution_height_width": [
+      364,
+      1260
+    ],
+    "paper_paragraph_matches_configs": false
+  },
+  "subsequent_high_resolution_vitb_run": {
+    "state": "complete",
+    "checkpoint": "outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4",
+    "resolution_height_width": [
+      378,
+      1246
+    ],
+    "results_report": "results/vitb_table2/results.json",
+    "note": "The earlier audit used the low-resolution ViT-B checkpoint. The new completed replacement supplies a high-resolution comparison; original audit measurements remain unchanged."
+  }
+}

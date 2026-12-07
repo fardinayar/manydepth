@@ -51,7 +51,7 @@ Ours   & \checkmark  & medium & 0.091  &   0.634  &   4.132  &   0.173  &   0.91
 
 \begin{table*}[t]
 \centering
-\caption{Quantitative comparison with depth foundation models on KITTI.}
+\caption{Quantitative results on KITTI. Our adapted backbones are evaluated on the 652-image improved-ground-truth Eigen benchmark at 1246$\times$378 (width$\times$height), with one checkpoint per backbone. For our rows, ``Metric'' (\checkmark) denotes direct output; unmarked rows use per-image median scaling. Other methods' numbers are quoted from their papers; equivalence of their full evaluation protocols to ours has not been established.}
 \label{tab:foundation}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -70,18 +70,18 @@ DepthAnythingV2 (ViT-S) \cite{yang2024depth} & &  518$\times$518  & 0.078 & - & 
 DepthAnythingV2 (ViT-B) \cite{yang2024depth} & & 518$\times$518 & 0.078 & - & - &  -  & 0.939 & - & -  \\
 DepthAnythingV2 (ViT-L) \cite{yang2024depth} & & 518$\times$518  & 0.074 & - & - &  -  & 0.946 & - & -  \\
 \rowcolor{lightgreen}
-Ours (ViT-B) & & 1246$\times$378 &   0.054  &   0.241  &   2.783  &   0.087  &   0.968  &   0.995  &   0.999  \\
+Ours (ViT-B) & & 1246$\times$378 &   0.053  &   0.225  &   2.657  &   0.084  &   0.972  &   0.996  &   0.999  \\
 \rowcolor{lightgreen}
-Ours (ViT-L) & & 1246$\times$378 &   0.055  &   0.249  &   2.701  &   0.085  &   0.973  &   0.996  &   0.999  \\
+Ours (ViT-L) & & 1246$\times$378 &   0.054  &   0.244  &   2.679  &   0.085  &   0.973  &   0.996  &   0.999  \\
 \midrule
 \rowcolor{lightgreen}
 Metric3D V2 (ViT-L, Zero-Shot)\cite{liu2024metricdepth} & \checkmark & 1064$\times$616 & 0.052 & - &  - & - & 0.974 & 0.995 & 0.999 \\
 
 \rowcolor{lightyellow}
-Ours (ViT-B) & \checkmark & 1246$\times$378 &   0.063  &   0.264  &   2.870  &   0.094  &   0.963  &   0.995  &   0.999  \\
+Ours (ViT-B) & \checkmark & 1246$\times$378 &   0.061  &   0.247  &   2.740  &   0.092  &   0.966  &   0.996  &   0.999  \\
 
 \rowcolor{lightyellow}
-Ours (ViT-L) & \checkmark & 1246$\times$378 &   0.063  &   0.277  &   2.803  &   0.092  &   0.968  &   0.995  &   0.999  \\
+Ours (ViT-L) & \checkmark & 1246$\times$378 &   0.062  &   0.270  &   2.772  &   0.091  &   0.968  &   0.995  &   0.999  \\
 
 \bottomrule
 \end{tabular}
@@ -125,7 +125,7 @@ Ours (ViT-L) & \checkmark & 1246$\times$378 &   0.063  &   0.277  &   2.803  &  
 \end{table*}
 
 \textbf{Training Details.}
-We train for 5 epochs with batch size 12. The base learning rate is \(1\times10^{-4}\) for all components except the scale--shift head, which uses a larger rate to adapt quickly while keeping the foundation model stable. We apply step decay with factor 0.1 after each epoch. Experiments are conducted at both low resolution (\(182\times630\)) and medium resolution (\(364\times1260\)); unless stated otherwise, results use low resolution. Gradient clipping with maximum norm 20 ensures stability.
+We train for 5 epochs with effective batch size 12 and base learning rate \(1\times10^{-4}\). The main-table ViT-B and ViT-L models use \(378\times1246\) inputs (height$\times$width), microbatch size 2, and six gradient-accumulation steps. Both use LoRA rank and alpha 16, a maximum depth parameter of 300 m, and zero learning rate for the encoder class and positional tokens. The learning rate uses 500 warmup updates followed by cosine decay to 1\% of its initial value, and gradients are clipped to maximum norm 10. The low-resolution ViT-B component ablations use \(182\times630\) inputs with microbatch size 12 and no accumulation. The new high-resolution ViT-B model uses seed 1; the saved configuration of the historical ViT-L model does not record an explicit seed. The high-resolution comparison contains one checkpoint per backbone.
 
 \textbf{Evaluation Metrics.}
 Following standard practice~\cite{eigen2015predicting, godard2019digging}, we report four error metrics and three accuracy thresholds. \emph{Absolute Relative Error (AbsRel)} measures mean per-pixel depth error normalized by ground-truth depth. \emph{Squared Relative Error (SqRel)} squares the normalized residual, emphasizing outliers. \emph{Root Mean Squared Error (RMSE)} quantifies error magnitude in absolute depth units. \emph{RMSE in log space (RMSElog)} assesses relative depth ordering. For accuracy, we report the percentage of pixels with predicted/ground-truth depth ratio below 1.25, \(1.25^2\), and \(1.25^3\). Together these assess both metric accuracy and structural fidelity.
@@ -139,7 +139,7 @@ Following standard practice~\cite{eigen2015predicting, godard2019digging}, we re
 
 \subsection{Comparison with Depth Foundation Models}
 
-Since our framework adapts a depth foundation model, Table~\ref{tab:foundation} compares against recent foundation approaches. Using a ViT-B encoder, our non-metric model substantially surpasses DepthAnything\,V2~\cite{yang2024depth}---not only at matched ViT-B capacity but also its larger ViT-L variant (AbsRel \(0.054\) vs.\ \(0.074\), \(\delta{<}1.25\) \(0.968\) vs.\ \(0.946\))---showing that self-supervised adaptation on in-domain video improves accuracy beyond what the frozen foundation model provides, without eroding it. More importantly, our \emph{metric} model---which never sees ground-truth depth---is competitive with the supervised metric foundation model Metric3D\,V2~\cite{liu2024metricdepth} (AbsRel \(0.063\) vs.\ \(0.052\)), narrowing the gap to a model trained on LiDAR with a larger encoder. This is the central result: through scale--shift decoupling and GPS supervision alone, an affine-invariant model is turned into a metric predictor that approaches supervised metric foundation models while retaining its fine-detail fidelity.
+Table~\ref{tab:foundation} reports the completed high-resolution ViT-B run and a fresh evaluation of the released ViT-L model under the same 652-image improved-ground-truth protocol. Our models are adapted without ground-truth depth labels. ViT-B achieves direct metric AbsRel \(0.061\) and RMSE \(2.740\), and median-scaled AbsRel \(0.053\). The corresponding ViT-L values are \(0.062\), \(2.772\), and \(0.054\). On these checkpoints, ViT-B has lower AbsRel and RMSE, whereas ViT-L has higher \(\delta{<}1.25\); this single-run comparison does not establish a general ranking between backbone sizes. The unmarked and metric rows evaluate the same adapted checkpoint with and without per-image ground-truth median scaling. Published DepthAnything\,V2~\cite{yang2024depth} and Metric3D\,V2~\cite{liu2024metricdepth} numbers are retained as references. Their complete ground-truth, masking, resolution, and alignment protocols have not been reconciled with ours, so this table alone does not establish a protocol-matched improvement over those methods.
 
 \subsection{Comparison with Self-Supervised Methods}
 
