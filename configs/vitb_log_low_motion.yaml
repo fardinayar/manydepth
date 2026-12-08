@@ -1,0 +1,5 @@
+# Recommended low-resolution ViT-B recipe, selected by the three-seed GPS study.
+# Use the existing entry point: python manydepth/train.py -c THIS_CONFIG.
+extends: [base_vitb.yaml, gps_log_low_motion.yaml]
+model_name: vitb_log_low_motion_seed1
+log_dir: outs/vitb_log_low_motion

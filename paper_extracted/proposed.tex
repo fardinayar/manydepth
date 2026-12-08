@@ -61,19 +61,19 @@ Two properties make this an effective decoupling. \emph{First}, because \(\mu_t,
 
 \subsection{GPS-Based Metric Scale Recovery}
 
-Scale--shift decoupling provides a \emph{place} for metric scale to live; we now provide the \emph{signal}. Since the photometric loss is scale-invariant, absolute scale must enter from an external metric reference. Following~\cite{chawla2021multimodal}, we use GPS traces---ubiquitous in driving data---to supervise the magnitude of the pose network's predicted translation. GPS positions are converted to a local Cartesian frame (ENU/UTM) yielding \(\mathbf{p}_k \in \mathbb{R}^3\) in meters; for a source--target pair the displacement is \(\mathbf{G}_{s \to t} = \mathbf{p}_t - \mathbf{p}_s\), and the pose network predicts relative translation \(\hat{\mathbf{T}}_{s \to t}\). We align their magnitudes,
+Scale--shift decoupling provides a \emph{place} for metric scale to live; we now provide the \emph{signal}. Since the photometric loss is scale-invariant, absolute scale must enter from an external metric reference. Following~\cite{chawla2021multimodal}, we use GPS traces---ubiquitous in driving data---to supervise the magnitude of the pose network's predicted translation. GPS positions are converted to a local Cartesian frame (ENU/UTM) yielding \(\mathbf{p}_k \in \mathbb{R}^3\) in meters; for a source--target pair the displacement is \(\mathbf{G}_{s \to t} = \mathbf{p}_t - \mathbf{p}_s\), and the pose network predicts relative translation \(\hat{\mathbf{T}}_{s \to t}\). Writing \(p_{st}=\lVert\hat{\mathbf{T}}_{s\to t}\rVert_2\) and \(g_{st}=\lVert\mathbf{G}_{s\to t}\rVert_2\), we align their magnitudes,
 \begin{equation}
 \mathcal{L}_{\mathrm{g2s}}
 =
-\sum_{s,t}
-\Bigg(
-\frac{\lVert \mathbf{G}_{s\!\rightarrow t}\rVert_2}
-     {\lVert \hat{\mathbf{T}}_{s\!\rightarrow t}\rVert_2}
--1
-\Bigg)^{\!2},
+\frac{1}{\max(1, |\mathcal{M}|)}
+\sum_{(s,t)\in\mathcal{M}}
+\left[
+\log\max(p_{st},\epsilon)
+-\log\max(g_{st},\epsilon)
+\right]^2,
 \label{eq:gps_scale_loss}
 \end{equation}
-constraining only the scale, not the direction, which can be noisy under GPS error or changes in heading. To make supervision robust we gate it on frames with sufficient measured motion---skipping near-stationary pairs where the GPS ratio is ill-conditioned---and apply the constraint in log space in practice. GPS acts \emph{solely on the pose network}; the metric scale it fixes then propagates to depth through the shared warping geometry of the photometric loss, which couples depth and translation scale. Concretely, once the translation magnitude is metric, minimizing reprojection error drives the depth scale---and hence the affine \(s_t\) of Eq.~\eqref{eq:scaleshift}---toward the consistent metric value. Unlike LiDAR supervision, GPS is lightweight, widely available, and sensor-free.
+where \(\mathcal{M}=\{(s,t):g_{st}>0.05\,\mathrm{m}\}\) contains the moving source--target pairs in the batch and \(\epsilon=10^{-5}\) ensures finite logarithms. An empty set contributes zero loss. This objective constrains translation magnitude while leaving direction to photometric supervision. The motion gate avoids near-stationary pairs, whose measured displacement can be dominated by GPS noise; the logarithmic residual penalizes relative scale error. GPS acts \emph{solely on the pose network}; the metric scale it fixes then propagates to depth through the shared warping geometry of the photometric loss, which couples depth and translation scale. Concretely, once the translation magnitude is metric, minimizing reprojection error drives the depth scale---and hence the affine \(s_t\) of Eq.~\eqref{eq:scaleshift}---toward the consistent metric value.
 
 \subsection{Teacher-Guided Scale-Shift-Invariant Distillation}
 

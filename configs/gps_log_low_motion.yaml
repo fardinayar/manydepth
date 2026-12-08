@@ -1,0 +1,6 @@
+# Selected GPS objective: log loss + low-motion filtering, with no residual cap.
+# Apply after a complete training config: -c BASE.yaml -c THIS_CONFIG.yaml.
+# Completed experiment configs keep their recorded GPS settings for reproduction.
+gps_loss_variant: robust_log
+gps_filter_low_motion: true
+gps_log_residual_clip: null

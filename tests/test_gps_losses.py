@@ -95,6 +95,52 @@ class GPSLossTests(unittest.TestCase):
         self.assertEqual(float(valid), .5)
         self.assertAlmostEqual(float(loss.detach()), math.log(10)**2)
 
+    def test_selected_recipe_matches_completed_unclipped_model(self):
+        selected = TrainConfig.from_dict(load_yaml_with_extends(
+            'configs/vitb_log_low_motion.yaml')[0]).to_dict()
+        completed = TrainConfig.from_dict(load_yaml_with_extends(
+            'configs/ablations/vitb_gps_incremental/log_low_motion_seed_1.yaml')[0]).to_dict()
+        different = {k for k in selected if selected[k] != completed[k]}
+        self.assertEqual(different, {'model_name', 'log_dir'})
+        self.assertEqual(selected['gps_loss_variant'], 'robust_log')
+        self.assertTrue(selected['gps_filter_low_motion'])
+        self.assertIsNone(selected['gps_log_residual_clip'])
+
+    def test_selected_recipe_keeps_gradients_for_large_log_residuals(self):
+        opt = TrainConfig.from_dict(load_yaml_with_extends('configs/vitb_log_low_motion.yaml')[0])
+        p = torch.tensor([[math.exp(6), 1.]], dtype=torch.float64, requires_grad=True)
+        loss, _, _ = gps_scale_loss(p, torch.ones_like(p), variant=opt.gps_loss_variant,
+                                    filter_low_motion=opt.gps_filter_low_motion,
+                                    log_residual_clip=opt.gps_log_residual_clip)
+        self.assertAlmostEqual(float(loss.detach()), 18.)
+        gradient = torch.autograd.grad(loss, p)[0]
+        self.assertAlmostEqual(float(gradient[0, 0]), 6/math.exp(6))
+
+    def test_selected_gps_overlay_preserves_other_training_settings(self):
+        overlay = load_yaml_with_extends('configs/gps_log_low_motion.yaml')[0]
+        self.assertEqual(set(overlay), {'gps_loss_variant', 'gps_filter_low_motion', 'gps_log_residual_clip'})
+        for path in ('configs/base_vitb.yaml', 'configs/ablations/vitb_table2/vitb_highres.yaml',
+                     'configs_514/vitl.yaml'):
+            raw = load_yaml_with_extends(path)[0]
+            before = TrainConfig.from_dict(raw).to_dict()
+            after = TrainConfig.from_dict({**raw, **overlay}).to_dict()
+            self.assertEqual({k for k in after if after[k] != before[k]}, {'gps_log_residual_clip'})
+            self.assertTrue(after['gps_filter_low_motion'])
+            self.assertIsNone(after['gps_log_residual_clip'])
+
+    def test_clipping_only_still_supervises_small_non_extreme_displacements(self):
+        p = torch.tensor([[.02, 1.]], dtype=torch.float64, requires_grad=True)
+        gps = torch.tensor([[.01, 0.]], dtype=torch.float64)
+        loss, _, valid = gps_scale_loss(p, gps, filter_low_motion=False, log_residual_clip=5.)
+        self.assertEqual(float(valid), 1.)
+        self.assertAlmostEqual(float(loss.detach()), (math.log(2)**2+25)/2)
+        gradient = torch.autograd.grad(loss, p)[0]
+        self.assertAlmostEqual(float(gradient[0, 0]), math.log(2)/.02)
+        self.assertEqual(float(gradient[0, 1]), 0.)
+        gated, _, selected = gps_scale_loss(p, gps, filter_low_motion=True, log_residual_clip=5.)
+        self.assertEqual(float(gated.detach()), 0.)
+        self.assertEqual(float(selected), 0.)
+
     def test_legacy_gps_config_defaults_match_each_original_formulation(self):
         base = load_yaml_with_extends('configs/base_vitb.yaml')[0]
         for variant, filtered, clip in [('robust_log', True, 5.), ('g2s_ratio_matched', True, None),

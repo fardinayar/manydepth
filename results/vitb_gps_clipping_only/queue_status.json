@@ -1,0 +1,25 @@
+{
+  "completed_runs": [
+    "vitb_gps_clipping_only_seed1",
+    "vitb_gps_clipping_only_seed2",
+    "vitb_gps_clipping_only_seed3"
+  ],
+  "completed_boundary_evaluations": [],
+  "state": "complete",
+  "active_model": null,
+  "config": null,
+  "child_pid": null,
+  "physical_gpu": 0,
+  "gpu_uuid": "GPU-3bfe67ee-a8f5-a9a8-0e60-84f440e2c7aa",
+  "suite": "configs/ablations/vitb_gps_clipping_only/plan.json",
+  "active_boundary_pair": null,
+  "updated_at_unix": 1796668410.8757756,
+  "additional_runs": 3,
+  "total_seeds": [
+    1,
+    2,
+    3
+  ],
+  "minimum_free_disk_gib": 15,
+  "stop_reason": "User requested moving the waiting queue to GPU 0 or 1."
+}

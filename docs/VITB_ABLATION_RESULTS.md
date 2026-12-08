@@ -1,5 +1,16 @@
 # ViT-B results and ablations
 
+The selected GPS objective is **log loss + low-motion filtering, without
+residual clipping**. The completed three-seed GPS study gives direct AbsRel
+**0.06642 ± 0.00016** and RMSE **3.090 ± 0.043** at 182×630. New training
+should use `configs/vitb_log_low_motion.yaml`, or apply the
+`configs/gps_log_low_motion.yaml` overlay to another complete recipe.
+
+The main-table and earlier component-ablation checkpoints below were trained
+with GPS log-residual clipping at ±5. Their recorded scores and recipes remain
+unchanged. They need retraining to represent the selected unclipped recipe;
+the low-resolution GPS result cannot replace a high-resolution main-table row.
+
 ## Main Table 2: high-resolution backbones
 
 The new ViT-B model completed five epochs and 16,590 optimizer updates on GPU 2.
@@ -50,7 +61,7 @@ Main metrics use predicted metric scale; MS denotes per-image ground-truth media
 
 | Variant | Epochs | AbsRel ↓ | SqRel ↓ | RMSE ↓ | δ1 ↑ | MS AbsRel ↓ | MS RMSE ↓ |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Full model (ours; rank 16) | 5 | 0.0666 ± 0.0001 | 0.3126 ± 0.0016 | 3.091 ± 0.028 | 0.9560 ± 0.0012 | 0.0594 ± 0.0002 | 3.005 ± 0.020 |
+| Historical full model (rank 16; GPS clip ±5) | 5 | 0.0666 ± 0.0001 | 0.3126 ± 0.0016 | 3.091 ± 0.028 | 0.9560 ± 0.0012 | 0.0594 ± 0.0002 | 3.005 ± 0.020 |
 | Without alignment head | 5 | 0.0672 ± 0.0001 | 0.3190 ± 0.0006 | 3.141 ± 0.020 | 0.9540 ± 0.0006 | 0.0600 ± 0.0001 | 3.054 ± 0.012 |
 | Without SSI consistency | 5 | 0.0672 ± 0.0004 | 0.3164 ± 0.0051 | 3.117 ± 0.045 | 0.9546 ± 0.0017 | 0.0597 ± 0.0004 | 3.032 ± 0.037 |
 | Whole-image SSI (182×630) | 5 | 0.0674 ± 0.0003 | 0.3180 ± 0.0031 | 3.116 ± 0.033 | 0.9544 ± 0.0014 | 0.0599 ± 0.0003 | 3.026 ± 0.023 |
@@ -68,7 +79,8 @@ LoRA ranks 8, 16, and 32 use alpha equal to rank in both encoder and decoder.
 
 ## Incremental GPS loss study
 
-All six new runs are complete. This study uses the same 182×630 ViT-B recipe
+All six incremental runs and three clipping-only follow-up runs are complete.
+This study uses the same 182×630 ViT-B recipe
 and seeds 1–3. The clipped full model and the matched ratio-L2 controls are reused.
 Values are mean ± sample SD across seeds; errors are scored on the 652-image
 improved benchmark. The photometric high-loss pixel mask stays enabled.
@@ -77,19 +89,36 @@ improved benchmark. The photometric high-loss pixel mask stays enabled.
 |---|---:|---:|---:|
 | Log loss only | 0.06752 ± 0.00011 | 3.129 ± 0.026 | 0.05981 ± 0.00015 |
 | + Low-displacement filtering | 0.06642 ± 0.00016 | 3.090 ± 0.043 | 0.05925 ± 0.00028 |
-| + Log-residual clipping | 0.06659 ± 0.00011 | 3.091 ± 0.028 | 0.05935 ± 0.00024 |
 | Matched ratio-L2 + low-displacement filtering | 0.06803 ± 0.00036 | 3.135 ± 0.024 | 0.06035 ± 0.00014 |
 
-The moving-pair gate retains GPS displacement >0.05 m; clipping bounds log
-residuals to ±5 before squaring. The log-versus-ratio comparison uses the
-unclipped, filtered log row so the mask, reduction, and coefficient match.
-The results support log loss and low-motion filtering. Adding clipping raises
-mean direct AbsRel by 0.00017; these runs do not show a clear accuracy benefit
-from that component.
+These are the GPS variants used in the paper's objective ablation. All three
+use uncapped residuals. The moving-pair gate retains GPS displacement >0.05 m.
+The log-versus-ratio comparison uses the filtered log row so the mask,
+reduction, and coefficient match. The results support log loss and low-motion
+filtering, which is the selected recipe.
 
-[Full numerical results](../results/vitb_gps_incremental/results.json) ·
-[Paired component changes](../results/vitb_gps_incremental/component_changes.csv) ·
-[Experiment manifest](../results/vitb_gps_incremental/experiment_manifest.json)
+The completed clipping experiments are retained here as historical evidence
+for removing residual clipping from the selected method:
+
+| Historical GPS variant | Direct AbsRel ↓ | Direct RMSE ↓ | MS AbsRel ↓ |
+|---|---:|---:|---:|
+| Low-motion filtering + log-residual clipping | 0.06659 ± 0.00011 | 3.091 ± 0.028 | 0.05935 ± 0.00024 |
+| Clipping only, no low-motion gate | 0.06738 ± 0.00046 | 3.123 ± 0.043 | 0.05969 ± 0.00038 |
+
+Clipping bounds log residuals to ±5 before squaring. With the low-motion gate
+enabled, adding clipping raises mean direct AbsRel by 0.00017. Clipping alone
+also has higher direct AbsRel than low-motion filtering alone in all three
+seeds: the paired mean increase is 0.00096 ± 0.00031 (sample SD), or 1.44%
+relative to the low-motion-only mean. These runs do not support replacing the
+low-motion gate with clipping. Low-motion-only has the lowest mean direct
+AbsRel among the tested log-loss conditions. The follow-up trained on GPU 0;
+all three initial-weight and first-batch comparisons passed.
+
+[Full five-condition results](../results/vitb_gps_clipping_only/results.json) ·
+[Paired component changes](../results/vitb_gps_clipping_only/component_changes.csv) ·
+[Experiment manifest](../results/vitb_gps_clipping_only/experiment_manifest.json) ·
+[Recipe selection](../results/vitb_gps_clipping_only/recipe_selection.json) ·
+[Original incremental study](../results/vitb_gps_incremental/results.json)
 
 ## Patch versus whole-image SSI
 

@@ -36,6 +36,33 @@ Then a single `-c configs/ablation_lora_rank8.yaml` resolves the inherited recip
 
 ## ViT-B ablations
 
+The selected GPS recipe is **log loss + low-motion filtering, with no GPS
+residual clipping**. Train the recommended low-resolution ViT-B config with
+the existing entry point:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python manydepth/train.py -c configs/vitb_log_low_motion.yaml
+```
+
+This config matches the completed `log_low_motion` study except for output
+paths. Direct AbsRel is **0.06642 ± 0.00016** across seeds 1–3, compared with
+**0.06659 ± 0.00011** when clipping is added and **0.06738 ± 0.00046** with
+clipping alone. Use GPU 0 or 1 as available.
+
+For another backbone or resolution, apply `gps_log_low_motion.yaml` after the
+complete config and give the new run a distinct output name, for example:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python manydepth/train.py \
+  -c configs/ablations/vitb_table2/vitb_highres.yaml -c configs/gps_log_low_motion.yaml \
+  --model_name vitb_highres_log_low_motion_seed1 --log_dir outs/vitb_log_low_motion
+```
+
+The high-resolution example has not been trained. Completed configs, manifests,
+and checkpoints retain their historical settings for reproduction; the existing
+main-table and component-ablation results must not be relabeled as unclipped.
+The optional clipping implementation remains available for those experiments.
+
 `base_vitb.yaml` inherits the completed head experiment's recipe: ViT-B,
 182 × 630, seed 1, batch size 12, five epochs, and the existing local pose
 pretraining. New runs write to `outs/vitb_ablations/`. The completed full model
@@ -168,6 +195,30 @@ The six new runs are complete. The numerical summary, paired component
 changes, manifest, and six matched preflight audits are saved in
 `results/vitb_gps_incremental/`; see the
 [incremental results](../docs/VITB_ABLATION_RESULTS.md#incremental-gps-loss-study).
+
+### Clipping-only GPS follow-up
+
+The separate clipping-only GPS follow-up uses
+`ablations/vitb_gps_clipping_only/plan.json`. Its three configs inherit the
+completed low-resolution log-only runs for seeds 1–3 and change only the output
+paths and `gps_log_residual_clip` to `5.0`; the low-motion gate stays disabled.
+It uses the same five-epoch ViT-B recipe at 182×630 and batch size 12. Run it
+through the existing queue:
+
+```bash
+bash ablation.sh --suite configs/ablations/vitb_gps_clipping_only/plan.json --detach
+```
+
+The queue selects GPU 0 under the updated GPU 0/1 instruction and waits for
+20,000 MiB free. It checks matched preflight initialization and first batches,
+and automatically compares the new models with all completed GPS controls.
+Its outputs are under `outs/vitb_gps_clipping_only/`.
+
+All three runs are complete. Clipping-only direct AbsRel is
+**0.06738 ± 0.00046**, compared with **0.06642 ± 0.00016** for low-motion-only;
+low-motion-only wins in all three seeds. The complete five-condition summary,
+paired changes, manifest, and preflight audits are saved under
+`results/vitb_gps_clipping_only/`.
 
 ### Main Table 2: high-resolution ViT-B
 

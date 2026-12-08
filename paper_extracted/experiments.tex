@@ -197,6 +197,33 @@ Table~\ref{tab:cityscapes_generalization} evaluates zero-shot transfer: trained 
 
 Figure~\ref{fig:viscomp} presents qualitative comparisons. Our method produces sharper depth boundaries and better-preserved thin structures (e.g., traffic barriers, poles) than ProDepth and Metric3D\,V2, substantially reducing the over-smoothing that affects methods without strong pretrained priors. Our predictions match the geometric fidelity of DepthAnything\,V2 while adding metric scale, validating that teacher SSI distillation preserves the foundation model's edge-aware detail during adaptation.
 
+\subsection{GPS Objective Ablation}
+
+We compare the GPS residual formulation and low-motion filtering with ViT-B at \(182\times630\), using seeds 1--3, five training epochs, and effective batch size 12. All other components and the GPS coefficient schedule are fixed. Errors are computed from direct metric predictions on the 652-image improved KITTI Eigen benchmark and summarized as mean \(\pm\) sample standard deviation across training seeds. The ratio-L2 control uses the same moving-pair mask, directional averaging, and coefficient as the log-loss model, isolating the residual formulation. The selected GPS objective is Eq.~\eqref{eq:gps_scale_loss}.
+
+\begin{table}[t]
+\centering
+\caption{GPS objective ablation with matched training settings. All residuals in this table are unbounded. Lower errors are better.}
+\label{tab:gps_objective}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{l c c}
+\toprule
+\textbf{GPS objective} & \textbf{AbsRel} & \textbf{RMSE} \\
+\midrule
+Ratio-L2 + motion gate & \(0.06803\pm0.00036\) & \(3.135\pm0.024\) \\
+Log loss & \(0.06752\pm0.00011\) & \(3.129\pm0.026\) \\
+Log loss + motion gate & \(\mathbf{0.06642\pm0.00016}\) & \(\mathbf{3.090\pm0.043}\) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+With the same motion gate, replacing ratio-L2 by log loss reduces mean AbsRel from \(0.06803\) to \(0.06642\). Within the log formulation, adding the \(0.05\,\mathrm{m}\) gate reduces mean AbsRel from \(0.06752\) to \(0.06642\). These results support log loss with low-motion filtering under this training recipe.
+
+\textbf{Checkpoint scope.} The GPS study evaluates the selected objective. The other tables retain their previously trained checkpoints and recorded recipes; they require retraining before being presented as evaluations of this final GPS recipe.
+
 \subsection{Ablation Study}
 
 Table~\ref{tab:ablation} isolates the contribution of each component, evaluated in the metric, low-resolution configuration at the final training epoch. Starting from the full model, we remove: (i) the scale--shift head, (ii) teacher SSI distillation, and (iii) high-loss pixel rejection. At convergence the differences are modest but consistent. High-loss pixel rejection has the clearest effect, degrading every metric and most strongly the outlier-sensitive ones (AbsRel \(0.096\!\rightarrow\!0.101\), SqRel \(0.679\!\rightarrow\!0.693\), RMSE \(4.300\!\rightarrow\!4.378\)), confirming that discarding unreliable supervision---typically dynamic objects and occlusion boundaries---stabilizes the recovered metric scale. Removing teacher SSI distillation produces a smaller degradation on these same outlier-sensitive metrics (SqRel \(0.679\!\rightarrow\!0.685\), RMSE \(4.300\!\rightarrow\!4.326\)), indicating that it preserves geometric structure the photometric loss alone tends to erode, while leaving the log and threshold metrics essentially unchanged. Figure~\ref{fig:consistency} makes this qualitative: without the consistency loss, depth boundaries soften and thin structures such as tree trunks and poles are eroded, whereas the full model---anchored to the frozen teacher---keeps them sharp. Disabling the CLS-token scale--shift corrector leaves the converged \emph{in-domain} metric error essentially unchanged (AbsRel \(0.096\!\rightarrow\!0.097\), with a marginal SqRel improvement to \(0.671\)), suggesting that on KITTI the remaining scale pathway already absorbs most of the global affine. Its contribution instead surfaces under domain shift: on Cityscapes (Table~\ref{tab:cityscapes_generalization}) the head improves \emph{every} error metric---and never degrades an accuracy threshold---in both the non-metric and metric settings (non-metric RMSE \(6.329\!\rightarrow\!6.291\), \(\delta{<}1.25\) \(0.881\!\rightarrow\!0.884\); metric SqRel \(3.646\!\rightarrow\!3.610\), RMSE \(12.153\!\rightarrow\!12.073\)), indicating that the explicit corrector generalizes the global affine more robustly than the implicit pathway when the input distribution changes---justifying its inclusion. Overall, the full configuration is best or tied on four of the seven metrics, and the components are complementary, with high-loss rejection contributing most to final metric accuracy.

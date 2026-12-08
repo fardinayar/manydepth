@@ -1,0 +1,42 @@
+{
+  "selected_gps_objective": {
+    "gps_loss_variant": "robust_log",
+    "gps_filter_low_motion": true,
+    "gps_log_residual_clip": null
+  },
+  "recommended_low_resolution_config": "configs/vitb_log_low_motion.yaml",
+  "other_recipe_overlay": "configs/gps_log_low_motion.yaml",
+  "source_group": "log_low_motion",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "input_resolution": [
+    182,
+    630
+  ],
+  "evaluation": "652-image improved KITTI Eigen benchmark; direct metric output",
+  "direct_metrics": {
+    "mean": {
+      "abs_rel": 0.06642087160443967,
+      "sq_rel": 0.31396759760419407,
+      "rmse": 3.090366165208914,
+      "rmse_log": 0.10158277051199555,
+      "delta1": 0.9561624895394006,
+      "delta2": 0.9931366699431773,
+      "delta3": 0.9981018559912411
+    },
+    "sample_std": {
+      "abs_rel": 0.00016270468745631684,
+      "sq_rel": 0.0025536004148836414,
+      "rmse": 0.043094258739950916,
+      "rmse_log": 0.000851302572899304,
+      "delta1": 0.0016072913891828156,
+      "delta2": 0.0001300621132214618,
+      "delta3": 4.991266030146439e-05
+    }
+  },
+  "reason": "Log loss with low-motion filtering gives the lowest mean direct AbsRel among the tested log-loss combinations. Adding clipping does not improve this mean; clipping-only is worse than low-motion-only in all three seeds.",
+  "historical_checkpoints": "Main-table and earlier component-ablation results retain their recorded GPS residual clipping. No retraining was performed for this recipe selection; they must not be relabeled as unclipped results."
+}

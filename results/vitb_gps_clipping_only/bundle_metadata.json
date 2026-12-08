@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-12-08T09:42:36.947063+00:00",
+  "completed_at_utc": "2026-12-07T18:33:30.875776+00:00",
+  "new_training_runs": 3,
+  "reused_control_runs": 12,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "training_gpu": 0,
+  "input_height": 182,
+  "input_width": 630,
+  "microbatch": 12,
+  "effective_batch_size": 12,
+  "epochs": 5,
+  "images_per_depth_evaluation": 652,
+  "aggregation": "Mean and sample SD across per-run image means (ddof=1)",
+  "all_preflights_and_control_matches_passed": true,
+  "files_sha256": {
+    "component_changes.csv": "09f24acd94c0e29c11a91e78d7229a89f5403644de1ea6d1c3fc16597a229693",
+    "conclusion.json": "9960f9e9c238dced9268a56ed520e68c93bcf081e90d9124402a128bf225a152",
+    "experiment_manifest.json": "11c77b71360edfa3c7c7b4642b74af409a207a9eabc5bb159b197c41c3e349c5",
+    "gpu_transition.json": "4fecac2054fd250c6ac2ea5566efdc10cd52bc031a0d8361092e7b30f96eed21",
+    "preflight_audits.json": "50be0e16d1e592a6e4e319e70d74746c05c7c7e593c49723987d363cfa5cfc78",
+    "queue_status.json": "be54a8aa9c8900d2f4634da4560b3c2cd8e0389ae07149c62d6de070cba538e7",
+    "results.json": "d5ae9d8e4ab40a0ac880e508e92acd525c9c92dc6cbe9442ab9e08567d75d118",
+    "summary.csv": "a6b62abdd6c222d386c155a623eb73c85c5215a23f66a1f60bcb459d8895fc61",
+    "recipe_selection.json": "a99e7236e36e00b0127ec1e1688660d12f70b792d67f280ab6b037555391e201"
+  }
+}

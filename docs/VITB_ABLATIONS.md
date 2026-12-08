@@ -213,7 +213,7 @@ depth model, head, pose initialization, optimizer, and other losses.
 
 | Config | GPS residual and reduction | GPS coefficient |
 |--------|----------------------------|-----------------|
-| Full model (`robust_log`) | Mean squared clipped `log(p) - log(g)` over pairs with `g > 0.05` | `0.5 * step_curriculum` |
+| Selected recipe (`robust_log`) | Mean squared `log(p) - log(g)` over pairs with `g > 0.05`, without residual clipping | `0.5 * step_curriculum` |
 | `ablation_gps_g2s_original.yaml` | Batch mean of the sum of both squared `(g/p - 1)` residuals, including stationary pairs | `exp(epoch - num_epochs + 1)` |
 | `ablation_gps_ratio_matched.yaml` | Mean squared `(g/p - 1)` over the same moving pairs as ours | `0.5 * step_curriculum` |
 
@@ -224,14 +224,24 @@ is the only numerical safeguard added to that formulation. The original
 coefficient replaces our GPS coefficient; they are not multiplied together.
 SSI retains the full model's schedule in this comparison. The matched ratio
 control separates the residual formulation from the changes in masking,
-normalization, and weighting. Its ratio residual is unbounded, whereas our log
-residual is clipped to [-5, 5]. The fixed-coefficient variant changes both SSI
-and GPS weighting.
+normalization, and weighting. Both the matched ratio residual and the selected
+log residual are unbounded. The fixed-coefficient variant changes both SSI and
+GPS weighting.
 
-The completed full model keeps its previous GPS loss values and gradients.
-Unit tests check that equivalence, the original formula, its exponential
-schedule, and stationary/zero-motion behavior. Effective GPS coefficients are
-logged as `g2s_coefficient`.
+The three-seed study selects log loss with the 0.05 m motion gate and no
+residual cap. Train the new recipe with
+`python manydepth/train.py -c configs/vitb_log_low_motion.yaml`, or apply
+`configs/gps_log_low_motion.yaml` after another complete config. Give new runs
+distinct output names. The low-resolution recipe exactly matches the completed
+`log_low_motion` runs apart from output paths.
+
+Completed main-table, head, and other component-ablation checkpoints retain
+their historical ±5 clipping, configs, scores, and manifests. They are not
+evaluations of the newly selected recipe. The optional clipping code is kept
+for reproduction, and unit tests retain its value/gradient checks alongside
+the original G2S formula, exponential schedule, and stationary-pair behavior.
+Optimizer gradient-norm clipping is a separate setting and stays enabled.
+Effective GPS coefficients are logged as `g2s_coefficient`.
 
 ### Incremental GPS filtering study
 
@@ -267,6 +277,32 @@ reference because it also changes the schedule and reduction. The completed
 results support log loss and low-motion filtering; adding clipping does not
 improve mean AbsRel. See the [incremental result table](VITB_ABLATION_RESULTS.md#incremental-gps-loss-study)
 and the paired per-seed changes in the result bundle.
+
+The completed clipping-only follow-up is defined in
+`configs/ablations/vitb_gps_clipping_only/`: `gps_filter_low_motion: false` and
+`gps_log_residual_clip: 5.0`. It adds three five-epoch runs for seeds 1–3, reusing
+all 12 completed control runs. Each new config differs from its log-only
+control only in residual clipping and output paths, and from its full-model
+control only in the motion gate and output paths. No trainer or loss code is
+changed. Each preflight must reproduce the corresponding log-only model's
+initial weights and first augmented batch. All three runs and matched preflight
+comparisons passed. Clipping-only direct AbsRel is 0.06738 ± 0.00046 versus
+0.06642 ± 0.00016 for low-motion-only. The latter has lower AbsRel in each seed;
+the paired clipping-minus-gate increase is 0.00096 ± 0.00031. Full reports and
+the completed-run manifest are saved under `results/vitb_gps_clipping_only/`.
+
+```bash
+bash ablation.sh --suite configs/ablations/vitb_gps_clipping_only/plan.json --detach
+```
+
+The user moved this follow-up from the occupied GPU 2 to GPU 0, permitting
+GPUs 0 and 1. It selects GPU 0 and waits if less than 20,000 MiB is free. It keeps ViT-B,
+182×630 inputs, microbatch/effective batch 12, rank-16 LoRA, local SSI, and the
+photometric high-loss mask fixed. Status and outputs are under
+`outs/vitb_gps_clipping_only/`, linked to the dedicated storage directory
+`/ehsan/fardin/manydepth_runs/vitb_gps_clipping_only_20261207`. The final summary
+reports all five conditions and paired seed differences for clipping-only
+versus low-motion-only, clipping versus neither, and the gate added to clipping.
 
 The six YAMLs and immutable source/config snapshot are under
 `configs/ablations/vitb_gps_incremental/`. Start the existing queue with:

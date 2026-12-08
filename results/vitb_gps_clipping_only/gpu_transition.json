@@ -1,0 +1,12 @@
+{
+  "at_unix": 1796639998.8183348,
+  "reason": "User requested GPU 1 or 0; GPU 0 has more free memory.",
+  "previous_gpu": 2,
+  "selected_gpu": 0,
+  "allowed_gpus": [
+    0,
+    1
+  ],
+  "training_had_started_on_gpu2": false,
+  "training_recipes_changed": false
+}

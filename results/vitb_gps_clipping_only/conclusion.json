@@ -1,0 +1,23 @@
+{
+  "comparison": "Clipping-only minus low-motion-only; positive error changes favor low-motion filtering.",
+  "primary_metric": "Direct AbsRel",
+  "mean_change": 0.0009588543716094374,
+  "sample_std_change": 0.0003054204337238512,
+  "relative_error_increase_percent": 1.4436040185075827,
+  "per_seed_changes": [
+    {
+      "seed": 1,
+      "abs_rel_change": 0.0006084928340478607
+    },
+    {
+      "seed": 2,
+      "abs_rel_change": 0.0010991533961078465
+    },
+    {
+      "seed": 3,
+      "abs_rel_change": 0.001168916884672605
+    }
+  ],
+  "low_motion_only_has_lower_absrel_in_all_seeds": true,
+  "interpretation": "These three-seed results do not support replacing low-motion filtering with residual clipping. The low-motion-only condition has the lowest mean direct AbsRel among the tested log-loss variants."
+}

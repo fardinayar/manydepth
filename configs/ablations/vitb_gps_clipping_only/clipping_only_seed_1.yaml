@@ -1,0 +1,6 @@
+# Complete the missing GPS filtering condition; train with the existing entry point.
+extends: ../vitb_gps_incremental/log_only_seed_1.yaml
+model_name: vitb_gps_clipping_only_seed1
+log_dir: outs/vitb_gps_clipping_only
+gps_filter_low_motion: false
+gps_log_residual_clip: 5.0

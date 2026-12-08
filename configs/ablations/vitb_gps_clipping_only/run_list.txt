@@ -1,0 +1,4 @@
+# Clipping-only GPS loss, no low-motion gate; seeds 1, 2, 3.
+configs/ablations/vitb_gps_clipping_only/clipping_only_seed_1.yaml
+configs/ablations/vitb_gps_clipping_only/clipping_only_seed_2.yaml
+configs/ablations/vitb_gps_clipping_only/clipping_only_seed_3.yaml
