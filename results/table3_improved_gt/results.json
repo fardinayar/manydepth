@@ -1,0 +1,777 @@
+{
+  "state": "audit_complete",
+  "paper_table_ready": false,
+  "evaluation": {
+    "eval_split": "eigen_benchmark",
+    "image_count": 652,
+    "resolution": [
+      182,
+      630
+    ],
+    "eval_teacher": false,
+    "median_scaling": "one ground-truth median scale per image; no shift fit",
+    "direct_output": "unscaled model depth",
+    "valid_gt_pixels": "gt_depth > 0",
+    "prediction_depth_clip_m": [
+      0.001,
+      80.0
+    ],
+    "physical_gpu": 0,
+    "gpu_uuid": "GPU-3bfe67ee-a8f5-a9a8-0e60-84f440e2c7aa",
+    "batch_size": 2,
+    "num_workers": 2
+  },
+  "aggregation": "Per-image means; one existing checkpoint per saved data-fraction label. No seed variability estimate.",
+  "checkpoint_scope": "Historical checkpoints retain their original GPS clipping and training recipes. This is an evaluation change only.",
+  "compatibility": {
+    "isolated_evaluator": "/data/fardin/tmp/table3_eval_compat_20261208/manydepth/evaluate_depth_mda.py",
+    "evaluator_sha256": "4cc0e630deaf615a5cb093616cc9e8266da9bd29de34e09fd88e5c501e680b62",
+    "decoder_source_sha256": "f7cea79490b1486d2d73460ae9d49f3972913de0b4247ede9a2e10df9f9ce1d3",
+    "patch": "results/table3_improved_gt/legacy_evaluation_compat.patch",
+    "encoder_load": "strict=True; remove only height/width metadata",
+    "decoder_load": "strict=True; head depth matched to checkpoint; remove byte-identical redundant convolution aliases",
+    "forward": "Current raw disparity affine; no ground-truth fitting beyond median scaling for the median-scaled column."
+  },
+  "models": {
+    "1": {
+      "source_checkpoint": "released/mdp_1pct/weights_4",
+      "data_percent_label": 1,
+      "head_hidden_layers": 2,
+      "protocols": {
+        "eigen_benchmark": {
+          "images": 652,
+          "elapsed_seconds": 30.23455442301929,
+          "metrics": {
+            "direct_metric": {
+              "abs_rel": 0.9379430330969805,
+              "sq_rel": 14.35354493951505,
+              "rmse": 17.07374756687258,
+              "rmse_log": 2.5925061923960233,
+              "delta1": 0.01264855963560394,
+              "delta2": 0.03231557748601602,
+              "delta3": 0.05831886215051177
+            },
+            "median_scaled": {
+              "abs_rel": 0.29701191685133915,
+              "sq_rel": 9.51960914179774,
+              "rmse": 15.722827824346858,
+              "rmse_log": 0.3495662821902454,
+              "delta1": 0.7518577333541502,
+              "delta2": 0.8457921976619753,
+              "delta3": 0.8977411736445486
+            }
+          },
+          "per_image_errors": {
+            "direct_metric": {
+              "path": "results/table3_improved_gt/1pct_eigen_benchmark_direct_metric_errors.npy",
+              "shape": [
+                652,
+                7
+              ],
+              "sha256": "f4f1534e75f2d8dc36f6a52e0fbe6628b2a40fb0cf6051936bbfe67f11048e36"
+            },
+            "median_scaled": {
+              "path": "results/table3_improved_gt/1pct_eigen_benchmark_median_scaled_errors.npy",
+              "shape": [
+                652,
+                7
+              ],
+              "sha256": "53bfab881bfabe6e13d5856cdf74e27f04691eae2bcbe4c08da08e18711e6f9b"
+            }
+          },
+          "log": "outs/table3_improved_gt/logs/1pct_audited_eigen_benchmark.log",
+          "command": [
+            "/data/fardin/miniconda3/envs/manydepth/bin/python",
+            "-u",
+            "/data/fardin/tmp/table3_eval_compat_20261208/manydepth/evaluate_depth_mda.py",
+            "--load_weights_folder",
+            "outs/table3_improved_gt/mdp_1pct",
+            "-c",
+            "configs/evaluations/table3_improved_gt.yaml",
+            "--eval_split",
+            "eigen_benchmark"
+          ]
+        },
+        "eigen": {
+          "images": 697,
+          "elapsed_seconds": 29.092683140188456,
+          "metrics": {
+            "direct_metric": {
+              "abs_rel": 0.941559835862224,
+              "sq_rel": 14.89711341659513,
+              "rmse": 17.672210940329553,
+              "rmse_log": 2.637748881084163,
+              "delta1": 0.011642095556728677,
+              "delta2": 0.03013402525331602,
+              "delta3": 0.05620032414333619
+            },
+            "median_scaled": {
+              "abs_rel": 0.329032805228507,
+              "sq_rel": 10.21979619453593,
+              "rmse": 16.327568042740076,
+              "rmse_log": 0.37843182561130745,
+              "delta1": 0.7059569051628195,
+              "delta2": 0.8221450035913154,
+              "delta3": 0.8843788041910702
+            }
+          },
+          "per_image_errors": {
+            "direct_metric": {
+              "path": "results/table3_improved_gt/1pct_eigen_direct_metric_errors.npy",
+              "shape": [
+                697,
+                7
+              ],
+              "sha256": "abf15026f45888bdc5a7a1753b365c60f1db14d99d99d016420ce0335491b29f"
+            },
+            "median_scaled": {
+              "path": "results/table3_improved_gt/1pct_eigen_median_scaled_errors.npy",
+              "shape": [
+                697,
+                7
+              ],
+              "sha256": "f0575fcf296be38377e4faf86a79e4018d08e84a3b71598105f4ab4280f694b9"
+            }
+          },
+          "log": "outs/table3_improved_gt/logs/1pct_audited_eigen.log",
+          "matches_original_table3_rounding": {
+            "direct_metric": false,
+            "median_scaled": false
+          },
+          "command": [
+            "/data/fardin/miniconda3/envs/manydepth/bin/python",
+            "-u",
+            "/data/fardin/tmp/table3_eval_compat_20261208/manydepth/evaluate_depth_mda.py",
+            "--load_weights_folder",
+            "outs/table3_improved_gt/mdp_1pct",
+            "-c",
+            "configs/evaluations/table3_improved_gt.yaml",
+            "--eval_split",
+            "eigen"
+          ]
+        }
+      },
+      "saved_training_state": {
+        "epoch": 4,
+        "step": 16585
+      },
+      "data_fraction_provenance": "Fraction is taken from the saved YAML label; the original training subset is not independently verified."
+    },
+    "5": {
+      "source_checkpoint": "released/mdp_5pct/weights_4",
+      "data_percent_label": 5,
+      "head_hidden_layers": 3,
+      "protocols": {
+        "eigen_benchmark": {
+          "images": 652,
+          "elapsed_seconds": 26.683099143672734,
+          "metrics": {
+            "direct_metric": {
+              "abs_rel": 0.9110329472945512,
+              "sq_rel": 13.424373417544219,
+              "rmse": 18.199075984808566,
+              "rmse_log": 2.454209490422091,
+              "delta1": 5.223095476347723e-05,
+              "delta2": 0.00013929010594696412,
+              "delta3": 0.00029587214785184354
+            },
+            "median_scaled": {
+              "abs_rel": 0.14903879295920303,
+              "sq_rel": 1.412477533310149,
+              "rmse": 7.496671943942462,
+              "rmse_log": 0.240544210639468,
+              "delta1": 0.7842263444205293,
+              "delta2": 0.9156954836256004,
+              "delta3": 0.9647795675867684
+            }
+          },
+          "per_image_errors": {
+            "direct_metric": {
+              "path": "results/table3_improved_gt/5pct_eigen_benchmark_direct_metric_errors.npy",
+              "shape": [
+                652,
+                7
+              ],
+              "sha256": "e9bcc9ed3e72ff7111a279e7203edb09c2baf7768874473298ff1179198cf8d7"
+            },
+            "median_scaled": {
+              "path": "results/table3_improved_gt/5pct_eigen_benchmark_median_scaled_errors.npy",
+              "shape": [
+                652,
+                7
+              ],
+              "sha256": "402ff3e1b2f7795599976bfe94623ef102177915e41e6297039f80b62bc5e49f"
+            }
+          },
+          "log": "outs/table3_improved_gt/logs/5pct_audited_eigen_benchmark.log",
+          "command": [
+            "/data/fardin/miniconda3/envs/manydepth/bin/python",
+            "-u",
+            "/data/fardin/tmp/table3_eval_compat_20261208/manydepth/evaluate_depth_mda.py",
+            "--load_weights_folder",
+            "outs/table3_improved_gt/mdp_5pct",
+            "-c",
+            "configs/evaluations/table3_improved_gt.yaml",
+            "--eval_split",
+            "eigen_benchmark"
+          ]
+        },
+        "eigen": {
+          "images": 697,
+          "elapsed_seconds": 30.87900697812438,
+          "metrics": {
+            "direct_metric": {
+              "abs_rel": 0.9144740394574498,
+              "sq_rel": 13.834057751823874,
+              "rmse": 18.567418084767148,
+              "rmse_log": 2.50002435170424,
+              "delta1": 4.3710136814904905e-05,
+              "delta2": 0.00011927830464207097,
+              "delta3": 0.00023518898132399822
+            },
+            "median_scaled": {
+              "abs_rel": 0.16112738643563118,
+              "sq_rel": 1.4814938447215038,
+              "rmse": 7.5604721790919855,
+              "rmse_log": 0.26177971718172777,
+              "delta1": 0.7660681414076999,
+              "delta2": 0.9066603740750987,
+              "delta3": 0.9595783220692842
+            }
+          },
+          "per_image_errors": {
+            "direct_metric": {
+              "path": "results/table3_improved_gt/5pct_eigen_direct_metric_errors.npy",
+              "shape": [
+                697,
+                7
+              ],
+              "sha256": "3cb2817f6617745e85461c55262319da0f2eb42b0eba1315bbdbe580723d7e1d"
+            },
+            "median_scaled": {
+              "path": "results/table3_improved_gt/5pct_eigen_median_scaled_errors.npy",
+              "shape": [
+                697,
+                7
+              ],
+              "sha256": "4fee5fa029031c9d4e69cacfbd9d6f854cf7a1dbf0fae3f58586acdacd20fe12"
+            }
+          },
+          "log": "outs/table3_improved_gt/logs/5pct_audited_eigen.log",
+          "matches_original_table3_rounding": {
+            "direct_metric": false,
+            "median_scaled": false
+          },
+          "command": [
+            "/data/fardin/miniconda3/envs/manydepth/bin/python",
+            "-u",
+            "/data/fardin/tmp/table3_eval_compat_20261208/manydepth/evaluate_depth_mda.py",
+            "--load_weights_folder",
+            "outs/table3_improved_gt/mdp_5pct",
+            "-c",
+            "configs/evaluations/table3_improved_gt.yaml",
+            "--eval_split",
+            "eigen"
+          ]
+        }
+      },
+      "saved_training_state": {
+        "epoch": 4,
+        "step": 16585
+      },
+      "data_fraction_provenance": "Fraction is taken from the saved YAML label; the original training subset is not independently verified."
+    },
+    "10": {
+      "source_checkpoint": "released/mdp_10pct/weights_4",
+      "data_percent_label": 10,
+      "head_hidden_layers": 2,
+      "protocols": {
+        "eigen_benchmark": {
+          "images": 652,
+          "elapsed_seconds": 26.68327388400212,
+          "metrics": {
+            "direct_metric": {
+              "abs_rel": 0.9494545838218525,
+              "sq_rel": 15.410485233265929,
+              "rmse": 17.791861146505624,
+              "rmse_log": 2.5484664266460513,
+              "delta1": 0.013054066373692911,
+              "delta2": 0.03340687421632903,
+              "delta3": 0.06110551594752172
+            },
+            "median_scaled": {
+              "abs_rel": 0.34233396096966384,
+              "sq_rel": 12.061224596814876,
+              "rmse": 17.559828225728925,
+              "rmse_log": 0.390686659565184,
+              "delta1": 0.7285857114946854,
+              "delta2": 0.8169879771392844,
+              "delta3": 0.8716275327533795
+            }
+          },
+          "per_image_errors": {
+            "direct_metric": {
+              "path": "results/table3_improved_gt/10pct_eigen_benchmark_direct_metric_errors.npy",
+              "shape": [
+                652,
+                7
+              ],
+              "sha256": "c051be61d216b4abdcee31cb5d7fbb9eeff09beb123fb61e2758124c04aa8b9a"
+            },
+            "median_scaled": {
+              "path": "results/table3_improved_gt/10pct_eigen_benchmark_median_scaled_errors.npy",
+              "shape": [
+                652,
+                7
+              ],
+              "sha256": "f650371f0d37fb495ddf9c4fceb6c1764d89f6045447ae679252e4b9c27b852b"
+            }
+          },
+          "log": "outs/table3_improved_gt/logs/10pct_audited_eigen_benchmark.log",
+          "command": [
+            "/data/fardin/miniconda3/envs/manydepth/bin/python",
+            "-u",
+            "/data/fardin/tmp/table3_eval_compat_20261208/manydepth/evaluate_depth_mda.py",
+            "--load_weights_folder",
+            "outs/table3_improved_gt/mdp_10pct",
+            "-c",
+            "configs/evaluations/table3_improved_gt.yaml",
+            "--eval_split",
+            "eigen_benchmark"
+          ]
+        },
+        "eigen": {
+          "images": 697,
+          "elapsed_seconds": 30.33913475787267,
+          "metrics": {
+            "direct_metric": {
+              "abs_rel": 0.9526553365216194,
+              "sq_rel": 15.922407428024488,
+              "rmse": 18.35346628227398,
+              "rmse_log": 2.592779774234832,
+              "delta1": 0.012186203750332148,
+              "delta2": 0.03148046590079131,
+              "delta3": 0.05938157093879932
+            },
+            "median_scaled": {
+              "abs_rel": 0.3729596471299058,
+              "sq_rel": 12.862513482592027,
+              "rmse": 18.20682513491495,
+              "rmse_log": 0.417767196872313,
+              "delta1": 0.6898316073207592,
+              "delta2": 0.7947732841813228,
+              "delta3": 0.8586489424246794
+            }
+          },
+          "per_image_errors": {
+            "direct_metric": {
+              "path": "results/table3_improved_gt/10pct_eigen_direct_metric_errors.npy",
+              "shape": [
+                697,
+                7
+              ],
+              "sha256": "83e6f90811b337c80fada03341d9836c8ebb0f227b8315fe2b9530af0ffc9a3c"
+            },
+            "median_scaled": {
+              "path": "results/table3_improved_gt/10pct_eigen_median_scaled_errors.npy",
+              "shape": [
+                697,
+                7
+              ],
+              "sha256": "3818d5fc30046c4a163e7f242a123ad60859f7b4e1bc55d305b7fde662ce9faa"
+            }
+          },
+          "log": "outs/table3_improved_gt/logs/10pct_audited_eigen.log",
+          "matches_original_table3_rounding": {
+            "direct_metric": false,
+            "median_scaled": false
+          },
+          "command": [
+            "/data/fardin/miniconda3/envs/manydepth/bin/python",
+            "-u",
+            "/data/fardin/tmp/table3_eval_compat_20261208/manydepth/evaluate_depth_mda.py",
+            "--load_weights_folder",
+            "outs/table3_improved_gt/mdp_10pct",
+            "-c",
+            "configs/evaluations/table3_improved_gt.yaml",
+            "--eval_split",
+            "eigen"
+          ]
+        }
+      },
+      "saved_training_state": {
+        "epoch": 4,
+        "step": 16585
+      },
+      "data_fraction_provenance": "Fraction is taken from the saved YAML label; the original training subset is not independently verified."
+    },
+    "20": {
+      "source_checkpoint": "released/mdp_20pct/weights_4",
+      "data_percent_label": 20,
+      "head_hidden_layers": 2,
+      "protocols": {
+        "eigen_benchmark": {
+          "images": 652,
+          "elapsed_seconds": 28.38274127524346,
+          "metrics": {
+            "direct_metric": {
+              "abs_rel": 0.9507554548284027,
+              "sq_rel": 15.470665644282944,
+              "rmse": 17.864204103961313,
+              "rmse_log": 2.557908016662656,
+              "delta1": 0.01299853904459796,
+              "delta2": 0.03332194368332404,
+              "delta3": 0.060965966607457324
+            },
+            "median_scaled": {
+              "abs_rel": 0.3443777849383515,
+              "sq_rel": 12.167146726699968,
+              "rmse": 17.652272926883462,
+              "rmse_log": 0.39351294781624174,
+              "delta1": 0.726917451722826,
+              "delta2": 0.8154224244189888,
+              "delta3": 0.8708648287783006
+            }
+          },
+          "per_image_errors": {
+            "direct_metric": {
+              "path": "results/table3_improved_gt/20pct_eigen_benchmark_direct_metric_errors.npy",
+              "shape": [
+                652,
+                7
+              ],
+              "sha256": "5be05b6be62704e629c1f53465ff1867b55216a65f724135ae408cbb4b849a3f"
+            },
+            "median_scaled": {
+              "path": "results/table3_improved_gt/20pct_eigen_benchmark_median_scaled_errors.npy",
+              "shape": [
+                652,
+                7
+              ],
+              "sha256": "0e0affa55f21c076308d8b127964a59e67491eaa89232e771cbd6469002734a5"
+            }
+          },
+          "log": "outs/table3_improved_gt/logs/20pct_audited_eigen_benchmark.log",
+          "command": [
+            "/data/fardin/miniconda3/envs/manydepth/bin/python",
+            "-u",
+            "/data/fardin/tmp/table3_eval_compat_20261208/manydepth/evaluate_depth_mda.py",
+            "--load_weights_folder",
+            "outs/table3_improved_gt/mdp_20pct",
+            "-c",
+            "configs/evaluations/table3_improved_gt.yaml",
+            "--eval_split",
+            "eigen_benchmark"
+          ]
+        },
+        "eigen": {
+          "images": 697,
+          "elapsed_seconds": 28.12168208975345,
+          "metrics": {
+            "direct_metric": {
+              "abs_rel": 0.9541791547490671,
+              "sq_rel": 16.00573561010265,
+              "rmse": 18.430990057662022,
+              "rmse_log": 2.601711563434628,
+              "delta1": 0.012125568753338698,
+              "delta2": 0.03141928414987983,
+              "delta3": 0.059309744459911024
+            },
+            "median_scaled": {
+              "abs_rel": 0.37513250845298707,
+              "sq_rel": 13.00996805784938,
+              "rmse": 18.311875196534558,
+              "rmse_log": 0.4195006976019019,
+              "delta1": 0.6896440231594302,
+              "delta2": 0.7932833852128653,
+              "delta3": 0.8573694771413737
+            }
+          },
+          "per_image_errors": {
+            "direct_metric": {
+              "path": "results/table3_improved_gt/20pct_eigen_direct_metric_errors.npy",
+              "shape": [
+                697,
+                7
+              ],
+              "sha256": "3367e5514d2ed6cd21b135b70dcebe885471a431fe7e7cd9b6f6af3cd3b854a4"
+            },
+            "median_scaled": {
+              "path": "results/table3_improved_gt/20pct_eigen_median_scaled_errors.npy",
+              "shape": [
+                697,
+                7
+              ],
+              "sha256": "e2736e168c107cd69e9db5f1dc3b7dae631573940b4c977de7f19c11ad663d78"
+            }
+          },
+          "log": "outs/table3_improved_gt/logs/20pct_audited_eigen.log",
+          "matches_original_table3_rounding": {
+            "direct_metric": false,
+            "median_scaled": false
+          },
+          "command": [
+            "/data/fardin/miniconda3/envs/manydepth/bin/python",
+            "-u",
+            "/data/fardin/tmp/table3_eval_compat_20261208/manydepth/evaluate_depth_mda.py",
+            "--load_weights_folder",
+            "outs/table3_improved_gt/mdp_20pct",
+            "-c",
+            "configs/evaluations/table3_improved_gt.yaml",
+            "--eval_split",
+            "eigen"
+          ]
+        }
+      },
+      "saved_training_state": {
+        "epoch": 4,
+        "step": 16585
+      },
+      "data_fraction_provenance": "Fraction is taken from the saved YAML label; the original training subset is not independently verified."
+    },
+    "50": {
+      "source_checkpoint": "released/mdp_50pct/weights_4",
+      "data_percent_label": 50,
+      "head_hidden_layers": 2,
+      "protocols": {
+        "eigen_benchmark": {
+          "images": 652,
+          "elapsed_seconds": 25.780228713992983,
+          "metrics": {
+            "direct_metric": {
+              "abs_rel": 0.9443469748723726,
+              "sq_rel": 14.51712651486777,
+              "rmse": 17.15952251586446,
+              "rmse_log": 2.6917287281320137,
+              "delta1": 0.01259452980503208,
+              "delta2": 0.03235432396025144,
+              "delta3": 0.05885314762600463
+            },
+            "median_scaled": {
+              "abs_rel": 0.30467332730446856,
+              "sq_rel": 10.041292761229665,
+              "rmse": 16.26822062220676,
+              "rmse_log": 0.3601370013770333,
+              "delta1": 0.7504143804486658,
+              "delta2": 0.8370195649839924,
+              "delta3": 0.8904810923481742
+            }
+          },
+          "per_image_errors": {
+            "direct_metric": {
+              "path": "results/table3_improved_gt/50pct_eigen_benchmark_direct_metric_errors.npy",
+              "shape": [
+                652,
+                7
+              ],
+              "sha256": "b52e2f35083bf3c83587e899fb6692570206c509916e49d7bbe9c4395a1924be"
+            },
+            "median_scaled": {
+              "path": "results/table3_improved_gt/50pct_eigen_benchmark_median_scaled_errors.npy",
+              "shape": [
+                652,
+                7
+              ],
+              "sha256": "aad866fd9c6200f80bc39e9feb501631ad3ee40858d218c77d5f1a4935df44dc"
+            }
+          },
+          "log": "outs/table3_improved_gt/logs/50pct_audited_eigen_benchmark.log",
+          "command": [
+            "/data/fardin/miniconda3/envs/manydepth/bin/python",
+            "-u",
+            "/data/fardin/tmp/table3_eval_compat_20261208/manydepth/evaluate_depth_mda.py",
+            "--load_weights_folder",
+            "outs/table3_improved_gt/mdp_50pct",
+            "-c",
+            "configs/evaluations/table3_improved_gt.yaml",
+            "--eval_split",
+            "eigen_benchmark"
+          ]
+        },
+        "eigen": {
+          "images": 697,
+          "elapsed_seconds": 26.356699730735272,
+          "metrics": {
+            "direct_metric": {
+              "abs_rel": 0.9469426091295404,
+              "sq_rel": 15.00494146004982,
+              "rmse": 17.726348479474805,
+              "rmse_log": 2.737097810296451,
+              "delta1": 0.011668429885436612,
+              "delta2": 0.030329994745307603,
+              "delta3": 0.05679277154328009
+            },
+            "median_scaled": {
+              "abs_rel": 0.33460252322630696,
+              "sq_rel": 10.73409025517788,
+              "rmse": 16.881115075462688,
+              "rmse_log": 0.3869111925320783,
+              "delta1": 0.7087949971693795,
+              "delta2": 0.8155060978795725,
+              "delta3": 0.8780625852283378
+            }
+          },
+          "per_image_errors": {
+            "direct_metric": {
+              "path": "results/table3_improved_gt/50pct_eigen_direct_metric_errors.npy",
+              "shape": [
+                697,
+                7
+              ],
+              "sha256": "4c3b7b5509b673cc1ceab6267870c5921327c9a0725f5934f05116fb2809c834"
+            },
+            "median_scaled": {
+              "path": "results/table3_improved_gt/50pct_eigen_median_scaled_errors.npy",
+              "shape": [
+                697,
+                7
+              ],
+              "sha256": "f41a158ce441a51eb2c2cde7b4611e62ab8b114d7b0d26f9f5d192e152cdfbe1"
+            }
+          },
+          "log": "outs/table3_improved_gt/logs/50pct_audited_eigen.log",
+          "matches_original_table3_rounding": {
+            "direct_metric": false,
+            "median_scaled": false
+          },
+          "command": [
+            "/data/fardin/miniconda3/envs/manydepth/bin/python",
+            "-u",
+            "/data/fardin/tmp/table3_eval_compat_20261208/manydepth/evaluate_depth_mda.py",
+            "--load_weights_folder",
+            "outs/table3_improved_gt/mdp_50pct",
+            "-c",
+            "configs/evaluations/table3_improved_gt.yaml",
+            "--eval_split",
+            "eigen"
+          ]
+        }
+      },
+      "saved_training_state": {
+        "epoch": 4,
+        "step": 16585
+      },
+      "data_fraction_provenance": "Fraction is taken from the saved YAML label; the original training subset is not independently verified."
+    }
+  },
+  "original_table3": {
+    "1": {
+      "median_scaled": {
+        "abs_rel": 0.096,
+        "sq_rel": 0.735,
+        "rmse": 4.451,
+        "rmse_log": 0.173,
+        "delta1": 0.907,
+        "delta2": 0.968,
+        "delta3": 0.984
+      },
+      "direct_metric": {
+        "abs_rel": 0.101,
+        "sq_rel": 0.75,
+        "rmse": 4.553,
+        "rmse_log": 0.185,
+        "delta1": 0.892,
+        "delta2": 0.963,
+        "delta3": 0.982
+      }
+    },
+    "5": {
+      "median_scaled": {
+        "abs_rel": 0.093,
+        "sq_rel": 0.709,
+        "rmse": 4.324,
+        "rmse_log": 0.17,
+        "delta1": 0.913,
+        "delta2": 0.969,
+        "delta3": 0.984
+      },
+      "direct_metric": {
+        "abs_rel": 0.097,
+        "sq_rel": 0.709,
+        "rmse": 4.379,
+        "rmse_log": 0.18,
+        "delta1": 0.898,
+        "delta2": 0.966,
+        "delta3": 0.983
+      }
+    },
+    "10": {
+      "median_scaled": {
+        "abs_rel": 0.091,
+        "sq_rel": 0.692,
+        "rmse": 4.262,
+        "rmse_log": 0.168,
+        "delta1": 0.915,
+        "delta2": 0.97,
+        "delta3": 0.985
+      },
+      "direct_metric": {
+        "abs_rel": 0.098,
+        "sq_rel": 0.699,
+        "rmse": 4.354,
+        "rmse_log": 0.18,
+        "delta1": 0.899,
+        "delta2": 0.966,
+        "delta3": 0.983
+      }
+    },
+    "20": {
+      "median_scaled": {
+        "abs_rel": 0.09,
+        "sq_rel": 0.678,
+        "rmse": 4.23,
+        "rmse_log": 0.167,
+        "delta1": 0.916,
+        "delta2": 0.97,
+        "delta3": 0.985
+      },
+      "direct_metric": {
+        "abs_rel": 0.097,
+        "sq_rel": 0.688,
+        "rmse": 4.333,
+        "rmse_log": 0.179,
+        "delta1": 0.902,
+        "delta2": 0.967,
+        "delta3": 0.984
+      }
+    },
+    "50": {
+      "median_scaled": {
+        "abs_rel": 0.089,
+        "sq_rel": 0.66,
+        "rmse": 4.19,
+        "rmse_log": 0.166,
+        "delta1": 0.917,
+        "delta2": 0.97,
+        "delta3": 0.985
+      },
+      "direct_metric": {
+        "abs_rel": 0.096,
+        "sq_rel": 0.674,
+        "rmse": 4.304,
+        "rmse_log": 0.178,
+        "delta1": 0.903,
+        "delta2": 0.967,
+        "delta3": 0.984
+      }
+    }
+  },
+  "completed_utc": "2026-12-08T10:50:46.880323+00:00",
+  "interpretation": "These scores audit the available released checkpoints. Do not replace Table 3 until the original scores and training provenance are verified.",
+  "replacement_training": {
+    "suite": "configs/ablations/vits_low_data/plan.json",
+    "fractions": [
+      1,
+      5,
+      10,
+      20,
+      50
+    ],
+    "seed": 1,
+    "backbone": "vits",
+    "gps_log_residual_clip": null,
+    "output": "outs/vits_low_data",
+    "status": "complete",
+    "verified_results": "results/vits_low_data/table3.json"
+  }
+}

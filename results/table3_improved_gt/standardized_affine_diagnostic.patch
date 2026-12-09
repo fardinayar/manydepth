@@ -1,0 +1,9 @@
+--- manydepth/networks/da.py
++++ manydepth/networks/da.py
+@@ -273,5 +273,5 @@
+             dn = (depth - mu) / std
+             stacked = torch.stack(cls_token_list, dim=1).to(dtype=depth.dtype)  # [B, num_layers, embed_dim]
+             scale, shift = self.cls_scale_shift(stacked)
+-            depth = depth * scale + shift
++            depth = dn * scale + shift
+         return depth, out_

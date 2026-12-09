@@ -1,0 +1,92 @@
+{
+  "state": "unresolved_checkpoint_code_mismatch",
+  "paper_table_ready": false,
+  "reason": "None of the five released checkpoints reproduces its Table 3 original-Eigen metrics after strict architecture-matched weight loading.",
+  "default_loader_issue": "Four checkpoints have only two hidden CLS layers; the current evaluator constructs three, leaving an extra layer randomly initialized. Full checkpoints also have 60 redundant convolution weight/bias aliases.",
+  "strict_loader": "Match the saved head tensor/module depth, verify redundant aliases are identical, and require zero missing/unexpected encoder and decoder keys.",
+  "head_hidden_layers": {
+    "1": 2,
+    "5": 3,
+    "10": 2,
+    "20": 2,
+    "50": 2
+  },
+  "forward_scope": "Audit metrics use the current raw-disparity affine definition. The exact original nonparametric forward operations cannot be verified from state_dict tensors alone.",
+  "other_forward_diagnostics": {
+    "historical_standardize_affine_destandardize": {
+      "original_eigen_1pct_rounded_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.666,
+          "sq_rel": 27.733,
+          "rmse": 23.805,
+          "rmse_log": 0.616,
+          "delta1": 0.488,
+          "delta2": 0.645,
+          "delta3": 0.737
+        },
+        "direct_metric": {
+          "abs_rel": 1.082,
+          "sq_rel": 27.782,
+          "rmse": 23.33,
+          "rmse_log": 2.184,
+          "delta1": 0.015,
+          "delta2": 0.037,
+          "delta3": 0.07
+        }
+      },
+      "log": "outs/table3_improved_gt/logs/1pct_legacy_affine_eigen.log",
+      "matches_original_table3": false,
+      "note": "Diagnostic only; metrics here have only the three-decimal precision printed by the evaluator."
+    },
+    "standardized_disparity_affine": {
+      "original_eigen_1pct_rounded_metrics": {
+        "median_scaled": {
+          "abs_rel": 0.441,
+          "sq_rel": 4.733,
+          "rmse": 12.081,
+          "rmse_log": 0.594,
+          "delta1": 0.303,
+          "delta2": 0.561,
+          "delta3": 0.766
+        },
+        "direct_metric": {
+          "abs_rel": 6.154,
+          "sq_rel": 428.217,
+          "rmse": 64.913,
+          "rmse_log": 1.897,
+          "delta1": 0.01,
+          "delta2": 0.027,
+          "delta3": 0.054
+        }
+      },
+      "log": "outs/table3_improved_gt/logs/1pct_standardized_diagnostic_eigen.log",
+      "matches_original_table3": false,
+      "note": "Diagnostic only; metrics here have only the three-decimal precision printed by the evaluator."
+    }
+  },
+  "example": {
+    "fraction_label": 1,
+    "original_table3_direct_absrel": 0.101,
+    "strict_loaded_original_protocol_direct_absrel": 0.941559835862224
+  },
+  "data_fraction_scope": "Saved YAML labels say 1/5/10/20/50 percent. All saved states record step 16585, which is consistent with the current trainer deliberately repeating each selected subset to the original epoch length. Equal step counts are not themselves a fraction mismatch. Historical subset identities remain unverified.",
+  "required_for_paper_update": "Resolved through the completed fresh retraining; the original source was unavailable.",
+  "paper_handling": "Historical rows are archived. Paper Table 3 now uses verified fresh current-code ViT-S retraining. The historical checkpoint scores themselves remain unverified.",
+  "training_isolation": "The active ViT-S clipping study source files and model configs were not changed.",
+  "replacement_training": {
+    "suite": "configs/ablations/vits_low_data/plan.json",
+    "fractions": [
+      1,
+      5,
+      10,
+      20,
+      50
+    ],
+    "seed": 1,
+    "backbone": "vits",
+    "gps_log_residual_clip": null,
+    "output": "outs/vits_low_data",
+    "status": "complete",
+    "verified_results": "results/vits_low_data/table3.json"
+  }
+}

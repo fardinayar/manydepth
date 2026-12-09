@@ -1,0 +1,42 @@
+{
+  "state": "complete",
+  "snapshot_utc": "2026-12-09T07:13:42.757752+00:00",
+  "active_model": null,
+  "physical_gpu": 0,
+  "fractions": [
+    1,
+    5,
+    10,
+    20,
+    50
+  ],
+  "seed": 1,
+  "results_available": true,
+  "live_queue_status": "outs/vits_low_data/queue_status.json",
+  "all_five_preflight_audits_passed": true,
+  "all_shared_initial_weights_match_fresh_100pct": true,
+  "all_cls_head_initial_weights_match_across_fractions": true,
+  "actual_subsets_match_recorded_lists": true,
+  "train_test_target_and_context_overlap": 0,
+  "budget": {
+    "epochs": 5,
+    "microbatch": 12,
+    "gradient_accumulation_steps": 1,
+    "dataset_entries_per_epoch": 39810,
+    "drop_last_samples_per_epoch": 6,
+    "images_processed_per_epoch": 39804,
+    "optimizer_updates_per_epoch": 3317,
+    "total_optimizer_updates": 16585
+  },
+  "existing_clipping_study": "complete on GPU 1",
+  "completed_data_percent": [
+    1,
+    5,
+    10,
+    20,
+    50
+  ],
+  "pending_data_percent": [],
+  "paper_table_ready": true,
+  "final_results": "results/vits_low_data/table3.json"
+}

@@ -1,0 +1,8 @@
+# Fresh replacement for Table 3. Same recipe as the fresh 100% ViT-S control.
+extends: ../vits_gps_clipping/without_clipping_seed_1.yaml
+log_dir: outs/vits_low_data
+pytorch_random_seed: 1
+dataloader_seed: 1
+gps_loss_variant: robust_log
+gps_filter_low_motion: true
+gps_log_residual_clip: null

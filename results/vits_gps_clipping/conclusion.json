@@ -1,0 +1,17 @@
+{
+  "training_seeds": [
+    1
+  ],
+  "input_resolution": [
+    182,
+    630
+  ],
+  "physical_gpu": 1,
+  "direct_absrel_without_clipping": 0.07244477263920329,
+  "direct_absrel_with_clipping": 0.07246537196044267,
+  "clipping_minus_unclipped_absrel": 2.0599321239378465e-05,
+  "direct_rmse_without_clipping": 3.3032108243623393,
+  "direct_rmse_with_clipping": 3.321446039193978,
+  "interpretation": "The two direct AbsRel values are essentially unchanged in this one-seed experiment. Clipping has slightly higher AbsRel and RMSE; this result does not support adding clipping to the selected recipe.",
+  "limitation": "One training seed does not estimate seed variability or establish statistical significance."
+}

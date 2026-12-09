@@ -1,0 +1,8 @@
+# Reuse the controlled low-resolution recipe, changing only the depth backbone.
+extends: ../vitb_head/lowres_with_head.yaml
+depth_anything_encoder: vits
+log_dir: outs/vits_gps_clipping
+pytorch_random_seed: 1
+dataloader_seed: 1
+gps_loss_variant: robust_log
+gps_filter_low_motion: true

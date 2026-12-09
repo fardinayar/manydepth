@@ -220,6 +220,97 @@ low-motion-only wins in all three seeds. The complete five-condition summary,
 paired changes, manifest, and preflight audits are saved under
 `results/vitb_gps_clipping_only/`.
 
+### One-seed ViT-S GPS clipping check
+
+`ablations/vits_gps_clipping/plan.json` compares two fresh ViT-S runs with
+GPS log-residual clipping disabled or set to ±5. Both keep low-motion filtering
+enabled and use seed 1 for initialization and sampling, 182×630 inputs, batch
+size 12, five epochs, rank-16 LoRA, the alignment head, and 32×32 SSI. They run
+sequentially on GPU 1 through the existing entry point and shared queue:
+
+```bash
+bash ablation.sh --gpu 1 --suite configs/ablations/vits_gps_clipping/plan.json --detach
+```
+
+The suite permits GPUs 0 and 1 and requires at least 20,000 MiB free. Its
+preflights verify identical initial weights and the first batch before the
+clipped run trains. Status, logs, checkpoints, and the final 652-image depth
+comparison are written to `outs/vits_gps_clipping/`, linked to
+`/ehsan/fardin/manydepth_runs/vits_gps_clipping_20261208`.
+This one-seed check cannot estimate training-seed variability; sample SD is
+reported as unavailable (`null`) rather than zero. Both runs are complete.
+Direct AbsRel is **0.07244 without clipping** and **0.07247 with clipping**;
+RMSE is **3.30321** and **3.32145**, respectively. This one-seed check shows
+essentially unchanged AbsRel and does not support adding clipping. The matched
+initial weights and first batch passed verification. Reports are saved under
+`results/vits_gps_clipping/`.
+
+### Table 3 improved-GT evaluation audit
+
+`evaluations/table3_improved_gt.yaml` provides evaluation overrides for the five
+existing low-data ViT-S checkpoints: 652-image improved GT, batch 2, two workers,
+student inference, direct metric output plus per-image median scaling. No
+training is needed to run this evaluation.
+
+The completed audit found a checkpoint/code mismatch. Four saved heads have
+two hidden layers while the current evaluator constructs three. Matching the
+head depth and requiring strict complete weight loading still does not reproduce
+the original Table 3 numbers. The report includes both the improved benchmark
+and the original 697-image Eigen check. These scores are **not accepted as a
+verified historical low-data ablation**. The old source is unavailable; the
+completed fresh retraining below replaces the paper rows.
+
+Use the source snapshot and compatibility patch in `results/table3_improved_gt/`
+to reproduce this audit. The original checkpoints and old table were archived; the paper now uses fresh retraining results.
+See the [audit results](../docs/VITB_ABLATION_RESULTS.md#table-3-low-data-vit-s-checkpoint-audit--not-verified)
+and [loading diagnosis](../results/table3_improved_gt/loading_audit.json).
+
+### Fresh Table 3 training: one-seed ViT-S
+
+The original low-data checkpoint/code source is unavailable, so
+`ablations/vits_low_data/plan.json` retrains the five fractions using the current
+recipe. All runs use ViT-S at 182×630, batch 12, seed 1 for model initialization
+and sampling, five epochs, rank-16 LoRA, the alignment head, 32×32 SSI, and
+unclipped GPS log loss with low-motion filtering. No weights are resumed from
+the historical low-data models.
+
+| Training-data fraction | Unique target frames | Dataset entries per epoch | Optimizer updates |
+|---|---:|---:|---:|
+| 1% | 398 | 39,810 | 16,585 |
+| 5% | 1,990 | 39,810 | 16,585 |
+| 10% | 3,981 | 39,810 | 16,585 |
+| 20% | 7,962 | 39,810 | 16,585 |
+| 50% | 19,905 | 39,810 | 16,585 |
+
+The target-frame subsets are nested prefixes of one seed-1 shuffle. The normal
+trainer repeats each subset to a full-length epoch (six entries are dropped
+for complete batches), keeping the warmup,
+curriculum, scheduler, and optimizer budget matched. Adjacent source frames
+and GPS remain available for every selected target as usual. The fresh
+100% unclipped run in `outs/vits_gps_clipping/` is reused as a matching reference.
+
+```bash
+bash ablation.sh --gpu 0 --suite configs/ablations/vits_low_data/plan.json --detach
+```
+
+The five runs execute sequentially through `manydepth/train.py -c CONFIG` on
+GPU 0; the independent GPU 1 clipping study is complete. Only GPUs 0/1 are allowed. All model
+outputs, exact selected/repeated frame lists, source snapshots, and preflight
+audits are saved under `outs/vits_low_data/`, linked to
+`/ehsan/fardin/manydepth_runs/vits_low_data_20261208`. All five runs and evaluations are complete. The summary scores the 652-image
+improved Eigen benchmark, reporting direct metric and median-scaled output.
+With one seed, sample SD is unavailable.
+
+All five actual-subset and optimizer preflights passed, including matched shared
+initial weights, identical CLS-head initialization across fractions, and zero
+overlap between selected train targets/context and improved-GT test frames.
+All five checkpoints passed final config, tensor-finiteness, resolution, epoch,
+and update-count checks. Full metrics, including the matching 100% reference,
+are saved in `results/vits_low_data/table3.json` and `table3.csv`. Table 3 in the
+paper now uses these fresh improved-GT results. The historical partial report is
+superseded. The code/config snapshot, exact subset lists, and audit reports are
+preserved with the new checkpoints.
+
 ### Main Table 2: high-resolution ViT-B
 
 `ablations/vitb_table2/vitb_highres.yaml` trains one ViT-B full model at

@@ -1,0 +1,6 @@
+# Fresh one-seed ViT-S Table 3 replacements; sequential runs on GPU 0.
+configs/ablations/vits_low_data/1pct_seed_1.yaml
+configs/ablations/vits_low_data/5pct_seed_1.yaml
+configs/ablations/vits_low_data/10pct_seed_1.yaml
+configs/ablations/vits_low_data/20pct_seed_1.yaml
+configs/ablations/vits_low_data/50pct_seed_1.yaml

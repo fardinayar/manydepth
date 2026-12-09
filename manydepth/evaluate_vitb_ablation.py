@@ -29,6 +29,8 @@ def summarize_suite(plan_path):
     metrics = ['abs_rel', 'sq_rel', 'rmse', 'rmse_log', 'delta1', 'delta2', 'delta3']
     result = {'seeds': plan['total_seeds'], 'aggregation': 'Mean and sample SD across per-run image means (ddof=1)',
               'groups': {}, 'boundary_runs': [], 'boundary_summary': {}}
+    if len(plan['total_seeds']) == 1:
+        result['aggregation'] = 'Single training seed; per-run image means; training-seed sample SD unavailable'
     rows = []
     for name, paths in plan['summary_groups'].items():
         runs = []
@@ -48,8 +50,9 @@ def summarize_suite(plan_path):
         row = {'variant': name, 'seeds': len(runs)}
         for mode in ('unscaled', 'median_scaled'):
             values = np.array([[r[mode][m] for m in metrics] for r in runs])
+            std = list(map(float, values.std(0, ddof=1))) if len(runs) > 1 else [None]*len(metrics)
             group[mode] = {'mean': dict(zip(metrics, map(float, values.mean(0)))),
-                           'sample_std': dict(zip(metrics, map(float, values.std(0, ddof=1))))}
+                           'sample_std': dict(zip(metrics, std))}
             for statistic in ('mean', 'sample_std'):
                 row.update({f'{mode}_{m}_{statistic}': v for m, v in group[mode][statistic].items()})
         result['groups'][name] = group
@@ -63,7 +66,7 @@ def summarize_suite(plan_path):
         for metric in result['boundary_runs'][0]['differences']:
             values = np.array([r['differences'][metric]['mean'] for r in result['boundary_runs']])*100
             result['boundary_summary'][metric] = {'mean_gain_pp': float(values.mean()),
-                                                   'sample_std_gain_pp': float(values.std(ddof=1))}
+                                                   'sample_std_gain_pp': float(values.std(ddof=1)) if len(values) > 1 else None}
     component_rows = []
     for comparison in plan.get('component_comparisons', []):
         before = result['groups'][comparison['before']]['runs']
@@ -74,13 +77,13 @@ def summarize_suite(plan_path):
                 component_rows.append({'component': comparison['component'], 'before': comparison['before'],
                                        'after': comparison['after'], 'mode': mode, 'metric': metric,
                                        'mean_change': float(changes.mean()),
-                                       'sample_std_change': float(changes.std(ddof=1))})
+                                       'sample_std_change': float(changes.std(ddof=1)) if len(changes) > 1 else None})
     if component_rows:
         result['component_changes'] = component_rows
         result['incremental_order'] = plan.get('incremental_order')
     out = Path(plan['output_dir'])
     out.mkdir(parents=True, exist_ok=True)
-    (out/'results.json').write_text(json.dumps(result, indent=2)+'\n')
+    (out/'results.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
     with (out/'summary.csv').open('w', newline='') as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()

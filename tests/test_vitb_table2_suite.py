@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 from manydepth.config import TrainConfig, load_yaml_with_extends
@@ -49,8 +50,15 @@ class Table2SuiteTests(unittest.TestCase):
             self.assertIn(path, plan['source_sha256'])
 
     def test_queue_allows_high_resolution_only_with_an_explicit_suite(self):
-        accepted = subprocess.run(['bash', 'ablation.sh', '--suite', str(FOLDER/'plan.json'),
-                                   '--validate-only'], capture_output=True, text=True, timeout=30)
+        # Test resolution validation against the current queue. Historical source
+        # hashes remain frozen and deliberately reject later source changes.
+        plan = json.loads((FOLDER/'plan.json').read_text())
+        plan['source_sha256'] = {}
+        with tempfile.TemporaryDirectory() as temporary:
+            current_plan = Path(temporary)/'plan.json'
+            current_plan.write_text(json.dumps(plan))
+            accepted = subprocess.run(['bash', 'ablation.sh', '--suite', str(current_plan),
+                                       '--validate-only'], capture_output=True, text=True, timeout=30)
         self.assertEqual(accepted.returncode, 0, accepted.stderr)
         self.assertIn('vitb_table2_highres_seed1', accepted.stdout)
         rejected = subprocess.run(['bash', 'ablation.sh', '--validate-only', CONFIG],

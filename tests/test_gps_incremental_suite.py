@@ -115,6 +115,32 @@ class GPSIncrementalSuiteTests(unittest.TestCase):
             self.assertAlmostEqual(delta['mean_change'], .002)
             self.assertAlmostEqual(delta['sample_std_change'], .001)
 
+    def test_one_seed_summary_has_no_invented_seed_variability(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            plan = {'total_seeds': [1], 'output_dir': str(root/'summary'), 'resolved_configs': {},
+                    'summary_groups': {}, 'boundary_pairs': [],
+                    'component_comparisons': [{'component': 'clipping', 'before': 'before', 'after': 'after'}]}
+            for group, value in [('before', .067), ('after', .066)]:
+                output = root/group/'models/weights_4'
+                output.mkdir(parents=True)
+                for suffix in ['errors', 'metric_errors']:
+                    np.save(output/f'multi_eigen_benchmark_{suffix}.npy', np.full((652, 7), value))
+                plan['resolved_configs'][group] = {'log_dir': str(root), 'model_name': group,
+                                                  'num_epochs': 5, 'pytorch_random_seed': 1}
+                plan['summary_groups'][group] = [group]
+            filename = root/'plan.json'
+            filename.write_text(json.dumps(plan))
+            result = summarize_suite(filename)
+            for group in result['groups'].values():
+                for mode in ('unscaled', 'median_scaled'):
+                    self.assertTrue(all(v is None for v in group[mode]['sample_std'].values()))
+            self.assertTrue(all(r['sample_std_change'] is None for r in result['component_changes']))
+            delta = next(r for r in result['component_changes'] if r['mode']=='unscaled' and r['metric']=='abs_rel')
+            self.assertAlmostEqual(delta['mean_change'], -.001)
+            json.dumps(result, allow_nan=False)
+            self.assertEqual(json.loads((root/'summary/results.json').read_text()), result)
+
     def test_disk_check_uses_the_actual_run_output_path(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

@@ -1,0 +1,22 @@
+{
+  "state": "complete",
+  "created_utc": "2026-12-08T15:09:50.764889+00:00",
+  "runs": 2,
+  "training_seeds": [
+    1
+  ],
+  "images_per_evaluation": 652,
+  "all_preflights_passed": true,
+  "initial_weights_and_first_batch_matched": true,
+  "files_sha256": {
+    "comparison_preflight.json": "7a5abb59d27332270b3dd7a4f9980de06a1c4d0d80c70dbd1fe8dd553a65fd78",
+    "component_changes.csv": "89317a08db6978937649766ab43c6e29686d5938ef51b964369d3a1ebb2843e5",
+    "conclusion.json": "3780b3e07a96f3c3b3bda927b4b34598cdb96135b11f27e81163fda4a654fc5a",
+    "experiment_manifest.json": "08727df6abfd3d5f755f09f8d5b0e23a8e7cdd1327599223580b800fb6417434",
+    "queue_status.json": "500b853f100cb6347743c8e5cc147a2dea2103b20ce442fc2001aa407b423a31",
+    "results.json": "8185b6d99af3a1cfed191e127e72ab04488f54beedb4b17dd72804f6d731eaa4",
+    "summary.csv": "ed362e6c8e2c0d86a2d772b8b98e4a53b9daf0e81e6d9ece4028566c98d08f13",
+    "vits_gps_with_clipping_seed1.preflight.json": "4095dd8f75cc72b03f4fb780f848636b838dbc1865dc04eb25056e4832162699",
+    "vits_gps_without_clipping_seed1.preflight.json": "ff1ee4cda01bd317b34986aaf0027e911c80644d13744cb48682052a89b37548"
+  }
+}

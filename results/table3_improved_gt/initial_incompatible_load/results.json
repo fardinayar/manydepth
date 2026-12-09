@@ -1,0 +1,141 @@
+{
+  "evaluation": {
+    "eval_split": "eigen_benchmark",
+    "image_count": 652,
+    "resolution": [
+      182,
+      630
+    ],
+    "eval_teacher": false,
+    "median_scaling": "one ground-truth median scale per image; no shift fit",
+    "direct_output": "unscaled model depth",
+    "valid_gt_pixels": "gt_depth > 0",
+    "prediction_depth_clip_m": [
+      0.001,
+      80.0
+    ],
+    "physical_gpu": 0,
+    "gpu_uuid": "GPU-3bfe67ee-a8f5-a9a8-0e60-84f440e2c7aa",
+    "batch_size": 2,
+    "num_workers": 2
+  },
+  "aggregation": "Per-image metric means over 652 images; one checkpoint per data fraction.",
+  "checkpoint_scope": "Historical checkpoints retain their original GPS clipping and training recipes. This is an evaluation change only.",
+  "seed_scope": "One existing checkpoint per data fraction; no seed variability estimate.",
+  "models": {
+    "1": {
+      "source_checkpoint": "released/mdp_1pct/weights_4",
+      "data_percent": 1,
+      "elapsed_seconds": 30.3019329700619,
+      "checkpoint_resolution": [
+        182,
+        630
+      ],
+      "metrics": {
+        "direct_metric": {
+          "abs_rel": 0.9658639576354641,
+          "sq_rel": 14.669679030318933,
+          "rmse": 18.583107164301023,
+          "rmse_log": 3.4842128534258507,
+          "delta1": 0.0015766176431379038,
+          "delta2": 0.0026787824603396893,
+          "delta3": 0.0034455539593567725
+        },
+        "median_scaled": {
+          "abs_rel": 0.20496286500953823,
+          "sq_rel": 1.2235720273381545,
+          "rmse": 5.776154899798288,
+          "rmse_log": 0.24819771274695732,
+          "delta1": 0.6251161875557952,
+          "delta2": 0.9352830826334508,
+          "delta3": 0.988886859754597
+        }
+      },
+      "per_image_errors": {
+        "direct_metric": {
+          "path": "results/table3_improved_gt/1pct_direct_metric_errors.npy",
+          "shape": [
+            652,
+            7
+          ],
+          "sha256": "c4d04009eb1b24f3a47053956f3889997b57c3f11d7554aa4c850f93b1f27a22"
+        },
+        "median_scaled": {
+          "path": "results/table3_improved_gt/1pct_median_scaled_errors.npy",
+          "shape": [
+            652,
+            7
+          ],
+          "sha256": "948d928c234400dd4a0ff5d162c17952c06ca3bcb74af0bd496a6196b608c3e7"
+        }
+      },
+      "log": "outs/table3_improved_gt/logs/1pct.log",
+      "saved_disparities": {
+        "path": "outs/table3_improved_gt/mdp_1pct/multi_eigen_benchmark_split.npy",
+        "shape": [
+          652,
+          182,
+          630
+        ],
+        "all_finite_positive": true
+      }
+    },
+    "5": {
+      "source_checkpoint": "released/mdp_5pct/weights_4",
+      "data_percent": 5,
+      "elapsed_seconds": 28.00027221115306,
+      "checkpoint_resolution": [
+        182,
+        630
+      ],
+      "metrics": {
+        "direct_metric": {
+          "abs_rel": 0.9110329472945512,
+          "sq_rel": 13.424373417544219,
+          "rmse": 18.199075984808566,
+          "rmse_log": 2.454209490422091,
+          "delta1": 5.223095476347723e-05,
+          "delta2": 0.00013929010594696412,
+          "delta3": 0.00029587214785184354
+        },
+        "median_scaled": {
+          "abs_rel": 0.14903879295920303,
+          "sq_rel": 1.412477533310149,
+          "rmse": 7.496671943942462,
+          "rmse_log": 0.240544210639468,
+          "delta1": 0.7842263444205293,
+          "delta2": 0.9156954836256004,
+          "delta3": 0.9647795675867684
+        }
+      },
+      "per_image_errors": {
+        "direct_metric": {
+          "path": "results/table3_improved_gt/5pct_direct_metric_errors.npy",
+          "shape": [
+            652,
+            7
+          ],
+          "sha256": "e9bcc9ed3e72ff7111a279e7203edb09c2baf7768874473298ff1179198cf8d7"
+        },
+        "median_scaled": {
+          "path": "results/table3_improved_gt/5pct_median_scaled_errors.npy",
+          "shape": [
+            652,
+            7
+          ],
+          "sha256": "402ff3e1b2f7795599976bfe94623ef102177915e41e6297039f80b62bc5e49f"
+        }
+      },
+      "log": "outs/table3_improved_gt/logs/5pct.log",
+      "saved_disparities": {
+        "path": "outs/table3_improved_gt/mdp_5pct/multi_eigen_benchmark_split.npy",
+        "shape": [
+          652,
+          182,
+          630
+        ],
+        "all_finite_positive": true
+      }
+    }
+  }
+}

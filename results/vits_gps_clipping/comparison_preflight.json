@@ -1,0 +1,12 @@
+{
+  "reference": "outs/vits_gps_clipping/vits_gps_without_clipping_seed1/preflight.json",
+  "initial_weights_match": true,
+  "first_batch_matches": true,
+  "ssi_patch_size": [
+    32,
+    32
+  ],
+  "ssi_coefficient": 0.009999999776482582,
+  "gps_filter_low_motion": true,
+  "gps_log_residual_clip": 5.0
+}

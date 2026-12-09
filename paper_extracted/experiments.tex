@@ -94,7 +94,7 @@ Ours (ViT-L) & \checkmark & 1246$\times$378 &   0.062  &   0.270  &   2.772  &  
 
 \begin{table*}[t]
 \centering
-\caption{Robustness against training dataset ratio.}
+\caption{Data efficiency on the 652-image improved KITTI Eigen benchmark using ViT-S at \(182\times630\) (height$\times$width). All conditions use seed 1 and 16,585 optimizer updates, with nested target-frame subsets repeated to keep the training budget fixed. Unmarked rows use per-image median scaling; checked rows use direct metric output. The 100\% row reuses the matched full-data control.}
 \label{tab:training_ratio}
 % \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -107,17 +107,19 @@ Ours (ViT-L) & \checkmark & 1246$\times$378 &   0.062  &   0.270  &   2.772  &  
 \textbf{AbsRel} & \textbf{SqRel} & \textbf{RMSE} & \textbf{RMSElog} &
 \(\boldsymbol{\delta<1.25}\) & \(\boldsymbol{\delta<1.25^2}\) & \(\boldsymbol{\delta<1.25^3}\) \\
 \midrule
-1\% &   &   0.096  &   0.735  &   4.451  &   0.173  &   0.907  &   0.968  &   0.984  \\
-5\% &   &   0.093  &   0.709  &   4.324  &   0.170  &   0.913  &   0.969  &   0.984  \\
-10\% &   &   0.091  &   0.692  &   4.262  &   0.168  &   0.915  &   0.970  &   0.985  \\
-20\% &   &   0.090  &   0.678  &   4.230  &   0.167  &   0.916  &   0.970  &   0.985  \\
-50\% &   &   0.089  &   0.660  &   4.190  &   0.166  &   0.917  &   0.970  &   0.985  \\
+1\% &   & 0.072 & 0.426 & 3.535 & 0.113 & 0.943 & 0.988 & 0.997 \\
+5\% &   & 0.068 & 0.383 & 3.342 & 0.107 & 0.948 & 0.990 & 0.997 \\
+10\% &   & 0.067 & 0.379 & 3.319 & 0.106 & 0.949 & 0.990 & 0.997 \\
+20\% &   & 0.066 & 0.364 & 3.265 & 0.105 & 0.950 & 0.991 & 0.997 \\
+50\% &   & 0.065 & 0.355 & 3.232 & 0.104 & 0.952 & 0.991 & 0.998 \\
+100\% &   & 0.065 & 0.353 & 3.219 & 0.103 & 0.952 & 0.991 & 0.998 \\
 \midrule
-1\% & \checkmark &   0.101  &   0.750  &   4.553  &   0.185  &   0.892  &   0.963  &   0.982  \\
-5\% & \checkmark &   0.097  &   0.709  &   4.379  &   0.180  &   0.898  &   0.966  &   0.983  \\
-10\% & \checkmark &   0.098  &   0.699  &   4.354  &   0.180  &   0.899  &   0.966  &   0.983  \\
-20\% & \checkmark &   0.097  &   0.688  &   4.333  &   0.179  &   0.902  &   0.967  &   0.984  \\
-50\% & \checkmark &   0.096  &   0.674  &   4.304  &   0.178  &   0.903  &   0.967  &   0.984  \\
+1\% & \checkmark & 0.080 & 0.461 & 3.627 & 0.121 & 0.932 & 0.987 & 0.997 \\
+5\% & \checkmark & 0.074 & 0.406 & 3.409 & 0.114 & 0.940 & 0.989 & 0.997 \\
+10\% & \checkmark & 0.074 & 0.401 & 3.383 & 0.112 & 0.943 & 0.990 & 0.997 \\
+20\% & \checkmark & 0.073 & 0.389 & 3.340 & 0.112 & 0.943 & 0.990 & 0.997 \\
+50\% & \checkmark & 0.072 & 0.383 & 3.314 & 0.110 & 0.945 & 0.990 & 0.997 \\
+100\% & \checkmark & 0.072 & 0.381 & 3.303 & 0.110 & 0.945 & 0.990 & 0.998 \\
 \bottomrule
 \end{tabular}%
 % \end{adjustbox}
@@ -125,7 +127,7 @@ Ours (ViT-L) & \checkmark & 1246$\times$378 &   0.062  &   0.270  &   2.772  &  
 \end{table*}
 
 \textbf{Training Details.}
-We train for 5 epochs with effective batch size 12 and base learning rate \(1\times10^{-4}\). The main-table ViT-B and ViT-L models use \(378\times1246\) inputs (height$\times$width), microbatch size 2, and six gradient-accumulation steps. Both use LoRA rank and alpha 16, a maximum depth parameter of 300 m, and zero learning rate for the encoder class and positional tokens. The learning rate uses 500 warmup updates followed by cosine decay to 1\% of its initial value, and gradients are clipped to maximum norm 10. The low-resolution ViT-B component ablations use \(182\times630\) inputs with microbatch size 12 and no accumulation. The new high-resolution ViT-B model uses seed 1; the saved configuration of the historical ViT-L model does not record an explicit seed. The high-resolution comparison contains one checkpoint per backbone.
+We train for 5 epochs with effective batch size 12 and base learning rate \(1\times10^{-4}\). The main-table ViT-B and ViT-L models use \(378\times1246\) inputs (height$\times$width), microbatch size 2, and six gradient-accumulation steps. Both use LoRA rank and alpha 16, a maximum depth parameter of 300 m, and zero learning rate for the encoder class and positional tokens. The learning rate uses 500 warmup updates followed by cosine decay to 1\% of its initial value, and gradients are clipped to maximum norm 10. The low-resolution ViT-B component ablations use \(182\times630\) inputs with microbatch size 12 and no accumulation. The fresh ViT-S data-efficiency study uses the same resolution and batch size, seed 1, and 16,585 optimizer updates per fraction. The new high-resolution ViT-B model uses seed 1; the saved configuration of the historical ViT-L model does not record an explicit seed. The high-resolution comparison contains one checkpoint per backbone.
 
 \textbf{Evaluation Metrics.}
 Following standard practice~\cite{eigen2015predicting, godard2019digging}, we report four error metrics and three accuracy thresholds. \emph{Absolute Relative Error (AbsRel)} measures mean per-pixel depth error normalized by ground-truth depth. \emph{Squared Relative Error (SqRel)} squares the normalized residual, emphasizing outliers. \emph{Root Mean Squared Error (RMSE)} quantifies error magnitude in absolute depth units. \emph{RMSE in log space (RMSElog)} assesses relative depth ordering. For accuracy, we report the percentage of pixels with predicted/ground-truth depth ratio below 1.25, \(1.25^2\), and \(1.25^3\). Together these assess both metric accuracy and structural fidelity.
@@ -183,7 +185,7 @@ Ours Zero-shot& \checkmark &   \textbf{0.326}  &   \textbf{3.610}  &  \textbf{12
 
 \subsection{Data Efficiency Analysis}
 
-Table~\ref{tab:training_ratio} evaluates data efficiency by training on progressively smaller subsets of KITTI, from 1\% to 50\%. Accuracy improves monotonically yet only marginally with more data, saturating almost immediately: shrinking the training set 50-fold (from 50\% to 1\%) raises AbsRel by just $0.007$ in the non-metric setting ($0.089\!\rightarrow\!0.096$) and $0.005$ in the metric setting ($0.096\!\rightarrow\!0.101$), while the accuracy thresholds stay essentially unchanged. Training on just 1\% of the data thus recovers nearly all of the accuracy obtained with 50\%. This stems from two factors: the strong pretrained representation of the frozen foundation model provides a robust starting point that requires minimal adaptation, and our parameter-efficient LoRA scheme prevents overfitting while learning effectively from few samples. Practically, this means the method is viable in data-scarce settings where collecting large GPS-annotated video is impractical---adaptation needs only enough data to fix the global scale and lightly tune the backbone, not to learn depth from scratch.
+Table~\ref{tab:training_ratio} reports freshly trained ViT-S checkpoints on the 652-image improved-ground-truth benchmark. We use nested seed-1 subsets of target frames, retaining the usual adjacent source frames and GPS. Each subset is repeated to keep the optimization budget at 16,585 updates; this compares data availability at matched training compute. Across the 1\%--50\% conditions, direct AbsRel decreases from \(0.07960\) to \(0.07236\), and median-scaled AbsRel from \(0.07222\) to \(0.06515\). With 5\% of the target frames, direct AbsRel is \(0.07376\), compared with \(0.07244\) for the full-data reference. The 50\% and 100\% direct AbsRel values are close in this seed; the small reversal does not establish that less data is better. There is one checkpoint per fraction, so these results do not estimate training-seed variability. They show that useful metric adaptation is possible with limited target-frame data under a fixed optimization budget.
 
 
 
@@ -222,7 +224,7 @@ Log loss + motion gate & \(\mathbf{0.06642\pm0.00016}\) & \(\mathbf{3.090\pm0.04
 
 With the same motion gate, replacing ratio-L2 by log loss reduces mean AbsRel from \(0.06803\) to \(0.06642\). Within the log formulation, adding the \(0.05\,\mathrm{m}\) gate reduces mean AbsRel from \(0.06752\) to \(0.06642\). These results support log loss with low-motion filtering under this training recipe.
 
-\textbf{Checkpoint scope.} The GPS study evaluates the selected objective. The other tables retain their previously trained checkpoints and recorded recipes; they require retraining before being presented as evaluations of this final GPS recipe.
+\textbf{Checkpoint scope.} The GPS and data-efficiency studies evaluate the selected objective. The remaining tables retain their previously trained checkpoints and recorded recipes; they require retraining before being presented as evaluations of this final GPS recipe.
 
 \subsection{Ablation Study}
 

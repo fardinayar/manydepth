@@ -1,0 +1,340 @@
+{
+  "seeds": [
+    1
+  ],
+  "aggregation": "Single training seed; per-run image means; training-seed sample SD unavailable",
+  "groups": {
+    "data_1pct": {
+      "runs": [
+        {
+          "seed": 1,
+          "checkpoint": "outs/vits_low_data/vits_low_data_1pct_seed1/models/weights_4",
+          "unscaled": {
+            "abs_rel": 0.07960338794563446,
+            "sq_rel": 0.4613484335389057,
+            "rmse": 3.627218518886098,
+            "rmse_log": 0.12067669730610643,
+            "delta1": 0.9324593836681354,
+            "delta2": 0.9867617179529735,
+            "delta3": 0.9966577673992618
+          },
+          "median_scaled": {
+            "abs_rel": 0.072222917589239,
+            "sq_rel": 0.4256100955882047,
+            "rmse": 3.5352718886787904,
+            "rmse_log": 0.11305428798556146,
+            "delta1": 0.942986682329079,
+            "delta2": 0.9883703079133566,
+            "delta3": 0.9968929787594489
+          }
+        }
+      ],
+      "unscaled": {
+        "mean": {
+          "abs_rel": 0.07960338794563446,
+          "sq_rel": 0.4613484335389057,
+          "rmse": 3.627218518886098,
+          "rmse_log": 0.12067669730610643,
+          "delta1": 0.9324593836681354,
+          "delta2": 0.9867617179529735,
+          "delta3": 0.9966577673992618
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      },
+      "median_scaled": {
+        "mean": {
+          "abs_rel": 0.072222917589239,
+          "sq_rel": 0.4256100955882047,
+          "rmse": 3.5352718886787904,
+          "rmse_log": 0.11305428798556146,
+          "delta1": 0.942986682329079,
+          "delta2": 0.9883703079133566,
+          "delta3": 0.9968929787594489
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      }
+    },
+    "data_5pct": {
+      "runs": [
+        {
+          "seed": 1,
+          "checkpoint": "outs/vits_low_data/vits_low_data_5pct_seed1/models/weights_4",
+          "unscaled": {
+            "abs_rel": 0.0737613395279262,
+            "sq_rel": 0.40629469162778803,
+            "rmse": 3.408783552471114,
+            "rmse_log": 0.11379348892330027,
+            "delta1": 0.9402123055953706,
+            "delta2": 0.9890886504769796,
+            "delta3": 0.9971363714232033
+          },
+          "median_scaled": {
+            "abs_rel": 0.06796254551872337,
+            "sq_rel": 0.3829418282578785,
+            "rmse": 3.3424453083540033,
+            "rmse_log": 0.10744959622781518,
+            "delta1": 0.9482746767094536,
+            "delta2": 0.990063543364184,
+            "delta3": 0.9971322057850956
+          }
+        }
+      ],
+      "unscaled": {
+        "mean": {
+          "abs_rel": 0.0737613395279262,
+          "sq_rel": 0.40629469162778803,
+          "rmse": 3.408783552471114,
+          "rmse_log": 0.11379348892330027,
+          "delta1": 0.9402123055953706,
+          "delta2": 0.9890886504769796,
+          "delta3": 0.9971363714232033
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      },
+      "median_scaled": {
+        "mean": {
+          "abs_rel": 0.06796254551872337,
+          "sq_rel": 0.3829418282578785,
+          "rmse": 3.3424453083540033,
+          "rmse_log": 0.10744959622781518,
+          "delta1": 0.9482746767094536,
+          "delta2": 0.990063543364184,
+          "delta3": 0.9971322057850956
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      }
+    },
+    "data_10pct": {
+      "runs": [
+        {
+          "seed": 1,
+          "checkpoint": "outs/vits_low_data/vits_low_data_10pct_seed1/models/weights_4",
+          "unscaled": {
+            "abs_rel": 0.07354227147505053,
+            "sq_rel": 0.40099313666621234,
+            "rmse": 3.382733481336225,
+            "rmse_log": 0.11242796361812053,
+            "delta1": 0.9426480929740146,
+            "delta2": 0.9895832811988663,
+            "delta3": 0.9973611913139124
+          },
+          "median_scaled": {
+            "abs_rel": 0.06698468537784062,
+            "sq_rel": 0.378584232301297,
+            "rmse": 3.3187017806468564,
+            "rmse_log": 0.10615881568997916,
+            "delta1": 0.9487624463842534,
+            "delta2": 0.9902023831011231,
+            "delta3": 0.9973461957224034
+          }
+        }
+      ],
+      "unscaled": {
+        "mean": {
+          "abs_rel": 0.07354227147505053,
+          "sq_rel": 0.40099313666621234,
+          "rmse": 3.382733481336225,
+          "rmse_log": 0.11242796361812053,
+          "delta1": 0.9426480929740146,
+          "delta2": 0.9895832811988663,
+          "delta3": 0.9973611913139124
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      },
+      "median_scaled": {
+        "mean": {
+          "abs_rel": 0.06698468537784062,
+          "sq_rel": 0.378584232301297,
+          "rmse": 3.3187017806468564,
+          "rmse_log": 0.10615881568997916,
+          "delta1": 0.9487624463842534,
+          "delta2": 0.9902023831011231,
+          "delta3": 0.9973461957224034
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      }
+    },
+    "data_20pct": {
+      "runs": [
+        {
+          "seed": 1,
+          "checkpoint": "outs/vits_low_data/vits_low_data_20pct_seed1/models/weights_4",
+          "unscaled": {
+            "abs_rel": 0.07285992059273863,
+            "sq_rel": 0.38889658051697207,
+            "rmse": 3.3401460891669514,
+            "rmse_log": 0.11162109853574104,
+            "delta1": 0.9433322589073618,
+            "delta2": 0.989933325282642,
+            "delta3": 0.9973736366343475
+          },
+          "median_scaled": {
+            "abs_rel": 0.06605772814924823,
+            "sq_rel": 0.3636304544844876,
+            "rmse": 3.265175735109423,
+            "rmse_log": 0.10512898108162032,
+            "delta1": 0.9503644757688111,
+            "delta2": 0.9905186981784956,
+            "delta3": 0.9973957784478751
+          }
+        }
+      ],
+      "unscaled": {
+        "mean": {
+          "abs_rel": 0.07285992059273863,
+          "sq_rel": 0.38889658051697207,
+          "rmse": 3.3401460891669514,
+          "rmse_log": 0.11162109853574104,
+          "delta1": 0.9433322589073618,
+          "delta2": 0.989933325282642,
+          "delta3": 0.9973736366343475
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      },
+      "median_scaled": {
+        "mean": {
+          "abs_rel": 0.06605772814924823,
+          "sq_rel": 0.3636304544844876,
+          "rmse": 3.265175735109423,
+          "rmse_log": 0.10512898108162032,
+          "delta1": 0.9503644757688111,
+          "delta2": 0.9905186981784956,
+          "delta3": 0.9973957784478751
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      }
+    },
+    "data_50pct": {
+      "runs": [
+        {
+          "seed": 1,
+          "checkpoint": "outs/vits_low_data/vits_low_data_50pct_seed1/models/weights_4",
+          "unscaled": {
+            "abs_rel": 0.07236043646634539,
+            "sq_rel": 0.3827294668045603,
+            "rmse": 3.314127417246988,
+            "rmse_log": 0.11034659388835079,
+            "delta1": 0.944782881222028,
+            "delta2": 0.9901498239425802,
+            "delta3": 0.9974165656015934
+          },
+          "median_scaled": {
+            "abs_rel": 0.06514542933233494,
+            "sq_rel": 0.35540542466440267,
+            "rmse": 3.2315891216869,
+            "rmse_log": 0.10360136544731863,
+            "delta1": 0.9517442118805634,
+            "delta2": 0.9907781526907734,
+            "delta3": 0.9975316706491856
+          }
+        }
+      ],
+      "unscaled": {
+        "mean": {
+          "abs_rel": 0.07236043646634539,
+          "sq_rel": 0.3827294668045603,
+          "rmse": 3.314127417246988,
+          "rmse_log": 0.11034659388835079,
+          "delta1": 0.944782881222028,
+          "delta2": 0.9901498239425802,
+          "delta3": 0.9974165656015934
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      },
+      "median_scaled": {
+        "mean": {
+          "abs_rel": 0.06514542933233494,
+          "sq_rel": 0.35540542466440267,
+          "rmse": 3.2315891216869,
+          "rmse_log": 0.10360136544731863,
+          "delta1": 0.9517442118805634,
+          "delta2": 0.9907781526907734,
+          "delta3": 0.9975316706491856
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      }
+    }
+  },
+  "boundary_runs": [],
+  "boundary_summary": {}
+}

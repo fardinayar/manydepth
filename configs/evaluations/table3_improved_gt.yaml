@@ -1,0 +1,14 @@
+# Evaluation overlay for the existing 1/5/10/20/50-percent ViT-S checkpoints.
+# python manydepth/evaluate_depth_mda.py --load_weights_folder CHECKPOINT -c THIS_CONFIG
+data_path: kitti_data
+eval_split: eigen_benchmark
+batch_size: 2
+num_workers: 2
+eval_teacher: false
+disable_median_scaling: false
+pred_depth_scale_factor: 1.0
+ext_disp_to_eval: null
+eval_eigen_to_benchmark: false
+save_pred_disps: true
+no_cuda: false
+no_eval: false

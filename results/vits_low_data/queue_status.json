@@ -1,0 +1,24 @@
+{
+  "completed_runs": [
+    "vits_low_data_1pct_seed1",
+    "vits_low_data_5pct_seed1",
+    "vits_low_data_10pct_seed1",
+    "vits_low_data_20pct_seed1",
+    "vits_low_data_50pct_seed1"
+  ],
+  "completed_boundary_evaluations": [],
+  "state": "complete",
+  "active_model": null,
+  "config": null,
+  "child_pid": null,
+  "physical_gpu": 0,
+  "gpu_uuid": "GPU-3bfe67ee-a8f5-a9a8-0e60-84f440e2c7aa",
+  "suite": "configs/ablations/vits_low_data/plan.json",
+  "active_boundary_pair": null,
+  "updated_at_unix": 1796761901.0558527,
+  "additional_runs": 5,
+  "total_seeds": [
+    1
+  ],
+  "minimum_free_disk_gib": 15
+}

@@ -1,0 +1,3 @@
+# One seed, two fresh matched runs, executed sequentially by ablation.sh.
+configs/ablations/vits_gps_clipping/without_clipping_seed_1.yaml
+configs/ablations/vits_gps_clipping/with_clipping_seed_1.yaml

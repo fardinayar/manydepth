@@ -1,0 +1,14 @@
+{
+  "seed": 1,
+  "training_seed_variability_estimated": false,
+  "direct_metric": {
+    "absrel_1pct_minus_50pct": 0.007242951479289064,
+    "absrel_5pct_minus_100pct": 0.001316566888722906,
+    "absrel_50pct_minus_100pct": -8.433617285789896e-05
+  },
+  "median_scaled": {
+    "absrel_1pct_minus_50pct": 0.00707748825690406,
+    "absrel_5pct_minus_100pct": 0.003227473596579461,
+    "absrel_50pct_minus_100pct": 0.000410357410191034
+  }
+}

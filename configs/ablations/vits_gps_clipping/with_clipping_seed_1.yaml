@@ -1,0 +1,3 @@
+extends: common.yaml
+model_name: vits_gps_with_clipping_seed1
+gps_log_residual_clip: 5.0

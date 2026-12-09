@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering
+\caption{Robustness against training dataset ratio.}
+\label{tab:training_ratio}
+% \footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.1}
+\resizebox{0.7\linewidth}{!}{%
+\begin{tabular}{c|c|c c c c|c c c}
+\toprule
+\textbf{Ratio} &
+\textbf{Metric} &
+\textbf{AbsRel} & \textbf{SqRel} & \textbf{RMSE} & \textbf{RMSElog} &
+\(\boldsymbol{\delta<1.25}\) & \(\boldsymbol{\delta<1.25^2}\) & \(\boldsymbol{\delta<1.25^3}\) \\
+\midrule
+1\% &   &   0.096  &   0.735  &   4.451  &   0.173  &   0.907  &   0.968  &   0.984  \\
+5\% &   &   0.093  &   0.709  &   4.324  &   0.170  &   0.913  &   0.969  &   0.984  \\
+10\% &   &   0.091  &   0.692  &   4.262  &   0.168  &   0.915  &   0.970  &   0.985  \\
+20\% &   &   0.090  &   0.678  &   4.230  &   0.167  &   0.916  &   0.970  &   0.985  \\
+50\% &   &   0.089  &   0.660  &   4.190  &   0.166  &   0.917  &   0.970  &   0.985  \\
+\midrule
+1\% & \checkmark &   0.101  &   0.750  &   4.553  &   0.185  &   0.892  &   0.963  &   0.982  \\
+5\% & \checkmark &   0.097  &   0.709  &   4.379  &   0.180  &   0.898  &   0.966  &   0.983  \\
+10\% & \checkmark &   0.098  &   0.699  &   4.354  &   0.180  &   0.899  &   0.966  &   0.983  \\
+20\% & \checkmark &   0.097  &   0.688  &   4.333  &   0.179  &   0.902  &   0.967  &   0.984  \\
+50\% & \checkmark &   0.096  &   0.674  &   4.304  &   0.178  &   0.903  &   0.967  &   0.984  \\
+\bottomrule
+\end{tabular}%
+% \end{adjustbox}
+}
+\end{table*}

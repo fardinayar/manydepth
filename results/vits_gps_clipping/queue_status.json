@@ -1,0 +1,21 @@
+{
+  "completed_runs": [
+    "vits_gps_without_clipping_seed1",
+    "vits_gps_with_clipping_seed1"
+  ],
+  "completed_boundary_evaluations": [],
+  "state": "complete",
+  "active_model": null,
+  "config": null,
+  "child_pid": null,
+  "physical_gpu": 1,
+  "gpu_uuid": "GPU-5d3fe86d-9463-aba5-95e5-f338c6acdbb3",
+  "suite": "configs/ablations/vits_gps_clipping/plan.json",
+  "active_boundary_pair": null,
+  "updated_at_unix": 1796736027.121577,
+  "additional_runs": 2,
+  "total_seeds": [
+    1
+  ],
+  "minimum_free_disk_gib": 15
+}

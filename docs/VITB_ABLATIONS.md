@@ -245,6 +245,23 @@ Effective GPS coefficients are logged as `g2s_coefficient`.
 
 ### Incremental GPS filtering study
 
+The subsequent **one-seed ViT-S** clipping check is defined in
+`configs/ablations/vits_gps_clipping/plan.json`. It uses two new matched runs
+at 182×630, batch size 12, and five epochs, retaining low-motion filtering in
+both. The only training difference is `gps_log_residual_clip: null` versus
+`5.0`. The existing `ablation.sh` queue accepts ViT-S only when explicitly
+declared by the suite; its default remains ViT-B. The new suite permits GPUs
+0/1, selects GPU 1, runs sequentially, and checks initialization and first-batch
+hashes before training the clipped model. Follow progress in
+`outs/vits_gps_clipping/queue_status.json`. Its final summary reports depth
+metrics and the clipping-minus-no-clipping change; with one seed, sample SD is
+unavailable. Both runs are complete: direct AbsRel is 0.07244 without clipping
+and 0.07247 with clipping; direct RMSE is 3.30321 and 3.32145. AbsRel is
+essentially unchanged on this seed, so the result does not support adding
+clipping. Both preflights and their shared initialization/first-batch comparison
+passed. Full reports are under `results/vits_gps_clipping/`; the selected recipe
+remains unclipped GPS log loss with low-motion filtering.
+
 The completed study starts with unclipped log loss, then adds the two GPS
 components one at a time. It does not change the photometric high-loss pixel mask.
 The six new models and all reused controls have been evaluated; numerical

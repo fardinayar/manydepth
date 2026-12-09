@@ -1,0 +1,4 @@
+{
+  "state": "rejected_diagnostic_only",
+  "reason": "Default current evaluator left additional head parameters unloaded for legacy two-layer checkpoints. Do not use these initial scores as results."
+}

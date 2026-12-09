@@ -102,8 +102,12 @@ from pathlib import Path
 c=json.load(sys.stdin)
 plan=json.loads(Path(sys.argv[1]).read_text()) if sys.argv[1] else {}
 resolution=plan.get("input_resolution",[182,630])
-if c["depth_anything_encoder"]!="vitb" or [c["height"],c["width"]]!=resolution:
-    raise SystemExit("Config does not match the requested ViT-B resolution; ask the user")
+encoder=plan.get("depth_anything_encoder","vitb")
+if encoder not in {"vits","vitb"}:
+    raise SystemExit("Unsupported suite backbone; ask the user")
+backbone_name={"vits":"ViT-S","vitb":"ViT-B"}[encoder]
+if c["depth_anything_encoder"]!=encoder or [c["height"],c["width"]]!=resolution:
+    raise SystemExit("Config does not match the requested "+backbone_name+" resolution; ask the user")
 seed=c["pytorch_random_seed"]
 if not isinstance(seed,int) or seed<1 or c["dataloader_seed"]!=seed:
     raise SystemExit("Training and data-loader seeds must be the same positive integer")
@@ -135,7 +139,7 @@ if $detach; then
     arguments+=("${explicit_configs[@]}")
     tmux -L codex_vitb_ablations -f /dev/null new-session -d -s "$tmux_session" \
         -c "$repo_root" bash "$repo_root/ablation.sh" "${arguments[@]}"
-    echo "Started sequential ViT-B queue. Status: $queue_dir/queue_status.json"
+    echo "Started sequential ablation queue. Status: $queue_dir/queue_status.json"
     exit 0
 fi
 mkdir -p "$queue_dir/logs"
@@ -290,7 +294,7 @@ if ! flock -n 8; then
         echo "Waiting for the current queue on physical GPU $gpu to finish."
         flock 8
     else
-        echo "Another ViT-B queue already owns physical GPU $gpu." >&2
+        echo "Another ablation queue already owns physical GPU $gpu." >&2
         exit 1
     fi
 fi
@@ -430,4 +434,4 @@ PY
     fi
 fi
 if $preflight_only; then update_status preflight_complete; else update_status complete; fi
-echo "ViT-B ablation queue complete."
+echo "Ablation queue complete."

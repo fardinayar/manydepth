@@ -1,0 +1,574 @@
+{
+  "created_utc": "2026-12-08T10:33:16.828993+00:00",
+  "state": "audit_complete",
+  "purpose": "Reevaluate the five existing Table 3 low-data ViT-S checkpoints on improved ground truth; no retraining.",
+  "evaluation": {
+    "eval_split": "eigen_benchmark",
+    "image_count": 652,
+    "resolution": [
+      182,
+      630
+    ],
+    "eval_teacher": false,
+    "median_scaling": "one ground-truth median scale per image; no shift fit",
+    "direct_output": "unscaled model depth",
+    "valid_gt_pixels": "gt_depth > 0",
+    "prediction_depth_clip_m": [
+      0.001,
+      80.0
+    ],
+    "physical_gpu": 0,
+    "gpu_uuid": "GPU-3bfe67ee-a8f5-a9a8-0e60-84f440e2c7aa",
+    "batch_size": 2,
+    "num_workers": 2
+  },
+  "models": {
+    "1": {
+      "training_data_percent": 1,
+      "source_checkpoint": "released/mdp_1pct/weights_4",
+      "staging_folder": "outs/table3_improved_gt/mdp_1pct",
+      "training_config": {
+        "data_path": "/work/gn21/share/datasets/kitti_data/",
+        "log_dir": "outs",
+        "model_name": "mdp_1pct",
+        "split": "eigen_zhou",
+        "dataset": "kitti",
+        "png": true,
+        "height": 182,
+        "width": 630,
+        "disparity_smoothness": 0.0001,
+        "scales": [
+          0
+        ],
+        "max_depth": 300.0,
+        "frame_ids": [
+          0,
+          -1,
+          1
+        ],
+        "batch_size": 12,
+        "learning_rate": 0.0001,
+        "num_epochs": 5,
+        "pytorch_random_seed": null,
+        "max_grad_norm": 10,
+        "warmup_steps": 500,
+        "pose_weights_init": "pretrained",
+        "no_lora": false,
+        "no_consistency_loss": false,
+        "no_loss_dynamic_weight": false,
+        "ignore_high_low_loss_pixels": true,
+        "consistency_disp_margin": 0.05,
+        "consistency_patch_size": [
+          32,
+          32
+        ],
+        "consistency_global_ssi": false,
+        "consistency_global_ssi_weight": 1.0,
+        "no_cuda": false,
+        "num_workers": 12,
+        "load_weights_folder": null,
+        "mono_weights_folder": null,
+        "models_to_load": [
+          "encoder",
+          "depth",
+          "pose_encoder",
+          "pose"
+        ],
+        "log_frequency": 50,
+        "save_frequency": 1,
+        "save_intermediate_models": false,
+        "disable_median_scaling": false,
+        "pred_depth_scale_factor": 1.0,
+        "ext_disp_to_eval": null,
+        "eval_split": "eigen",
+        "save_pred_disps": false,
+        "no_eval": false,
+        "eval_eigen_to_benchmark": false,
+        "eval_teacher": false,
+        "eval_after_each_epoch": true,
+        "depth_anything_encoder": "vits",
+        "depth_anything_checkpoint_dir": "checkpoints",
+        "encoder_lr_coef": 1,
+        "encoder_token_lr_coef": 0.1,
+        "g2s": true,
+        "gps_loss_variant": "robust_log",
+        "gps_filter_low_motion": true,
+        "gps_log_residual_clip": 5.0,
+        "g2s_weight_factor": 4,
+        "data_percent": 1.0,
+        "pose_from_scratch": false,
+        "gradient_accumulation_steps": 1,
+        "lora_encoder_rank": 16,
+        "lora_encoder_alpha": 16,
+        "lora_encoder_targets": [
+          "mlp"
+        ],
+        "lora_decoder_rank": 16,
+        "lora_decoder_alpha": 16,
+        "lora_dropout": 0.1,
+        "use_cls_scale_shift": true,
+        "train_cls_token": null,
+        "isolate_cls_head_rng": false,
+        "dataloader_seed": null,
+        "cosine_min_lr_factor": 0.01,
+        "pose_encoder_num_layers": 18
+      },
+      "checkpoint_resolution": [
+        182,
+        630
+      ],
+      "checkpoint_tensor_widths": [
+        384
+      ],
+      "source_files_sha256": {
+        "encoder.pth": "adbfc1725431642ab3ff7d196d44c114daf718c3a003b4756583c12cc4b5b447",
+        "depth.pth": "a5f9c3c075ab5aff91e6c722695388fb37ed92d12413cb2a47b6cb848cab053c",
+        "config.yaml": "55f4f5ac7ec403ff3eca257f245ae5de8183a1a17bbcd2fd236ccf0fdc3f416f"
+      },
+      "evaluation_config": "results/table3_improved_gt/config_1pct.json"
+    },
+    "5": {
+      "training_data_percent": 5,
+      "source_checkpoint": "released/mdp_5pct/weights_4",
+      "staging_folder": "outs/table3_improved_gt/mdp_5pct",
+      "training_config": {
+        "data_path": "/work/gn21/share/datasets/kitti_data/",
+        "log_dir": "outs",
+        "model_name": "mdp_5pct",
+        "split": "eigen_zhou",
+        "dataset": "kitti",
+        "png": true,
+        "height": 182,
+        "width": 630,
+        "disparity_smoothness": 0.0001,
+        "scales": [
+          0
+        ],
+        "max_depth": 300.0,
+        "frame_ids": [
+          0,
+          -1,
+          1
+        ],
+        "batch_size": 12,
+        "learning_rate": 0.0001,
+        "num_epochs": 5,
+        "pytorch_random_seed": null,
+        "max_grad_norm": 10,
+        "warmup_steps": 500,
+        "pose_weights_init": "pretrained",
+        "no_lora": false,
+        "no_consistency_loss": false,
+        "no_loss_dynamic_weight": false,
+        "ignore_high_low_loss_pixels": true,
+        "consistency_disp_margin": 0.05,
+        "consistency_patch_size": [
+          32,
+          32
+        ],
+        "consistency_global_ssi": false,
+        "consistency_global_ssi_weight": 1.0,
+        "no_cuda": false,
+        "num_workers": 12,
+        "load_weights_folder": null,
+        "mono_weights_folder": null,
+        "models_to_load": [
+          "encoder",
+          "depth",
+          "pose_encoder",
+          "pose"
+        ],
+        "log_frequency": 50,
+        "save_frequency": 1,
+        "save_intermediate_models": false,
+        "disable_median_scaling": false,
+        "pred_depth_scale_factor": 1.0,
+        "ext_disp_to_eval": null,
+        "eval_split": "eigen",
+        "save_pred_disps": false,
+        "no_eval": false,
+        "eval_eigen_to_benchmark": false,
+        "eval_teacher": false,
+        "eval_after_each_epoch": true,
+        "depth_anything_encoder": "vits",
+        "depth_anything_checkpoint_dir": "checkpoints",
+        "encoder_lr_coef": 1,
+        "encoder_token_lr_coef": 0.1,
+        "g2s": true,
+        "gps_loss_variant": "robust_log",
+        "gps_filter_low_motion": true,
+        "gps_log_residual_clip": 5.0,
+        "g2s_weight_factor": 4,
+        "data_percent": 5.0,
+        "pose_from_scratch": false,
+        "gradient_accumulation_steps": 1,
+        "lora_encoder_rank": 16,
+        "lora_encoder_alpha": 16,
+        "lora_encoder_targets": [
+          "mlp"
+        ],
+        "lora_decoder_rank": 16,
+        "lora_decoder_alpha": 16,
+        "lora_dropout": 0.1,
+        "use_cls_scale_shift": true,
+        "train_cls_token": null,
+        "isolate_cls_head_rng": false,
+        "dataloader_seed": null,
+        "cosine_min_lr_factor": 0.01,
+        "pose_encoder_num_layers": 18
+      },
+      "checkpoint_resolution": [
+        182,
+        630
+      ],
+      "checkpoint_tensor_widths": [
+        384
+      ],
+      "source_files_sha256": {
+        "encoder.pth": "5c42fe4151f3d9193e748b79650c9e02b0ac0e3f16e3e1e7be409bdf8da43711",
+        "depth.pth": "60c8a8787e464c59afd83239aa405cf7012b9e115f64382e6b85ef17bf3896df",
+        "config.yaml": "7345ac4363a6086b6d88314c2ce8a23eefdb483e525fbc7d10b75f505c15a7f7"
+      },
+      "evaluation_config": "results/table3_improved_gt/config_5pct.json"
+    },
+    "10": {
+      "training_data_percent": 10,
+      "source_checkpoint": "released/mdp_10pct/weights_4",
+      "staging_folder": "outs/table3_improved_gt/mdp_10pct",
+      "training_config": {
+        "data_path": "/work/gn21/share/datasets/kitti_data/",
+        "log_dir": "outs",
+        "model_name": "mdp_10pct",
+        "split": "eigen_zhou",
+        "dataset": "kitti",
+        "png": true,
+        "height": 182,
+        "width": 630,
+        "disparity_smoothness": 0.0001,
+        "scales": [
+          0
+        ],
+        "max_depth": 300.0,
+        "frame_ids": [
+          0,
+          -1,
+          1
+        ],
+        "batch_size": 12,
+        "learning_rate": 0.0001,
+        "num_epochs": 5,
+        "pytorch_random_seed": null,
+        "max_grad_norm": 10,
+        "warmup_steps": 500,
+        "pose_weights_init": "pretrained",
+        "no_lora": false,
+        "no_consistency_loss": false,
+        "no_loss_dynamic_weight": false,
+        "ignore_high_low_loss_pixels": true,
+        "consistency_disp_margin": 0.05,
+        "consistency_patch_size": [
+          32,
+          32
+        ],
+        "consistency_global_ssi": false,
+        "consistency_global_ssi_weight": 1.0,
+        "no_cuda": false,
+        "num_workers": 12,
+        "load_weights_folder": null,
+        "mono_weights_folder": null,
+        "models_to_load": [
+          "encoder",
+          "depth",
+          "pose_encoder",
+          "pose"
+        ],
+        "log_frequency": 50,
+        "save_frequency": 1,
+        "save_intermediate_models": false,
+        "disable_median_scaling": false,
+        "pred_depth_scale_factor": 1.0,
+        "ext_disp_to_eval": null,
+        "eval_split": "eigen",
+        "save_pred_disps": false,
+        "no_eval": false,
+        "eval_eigen_to_benchmark": false,
+        "eval_teacher": false,
+        "eval_after_each_epoch": true,
+        "depth_anything_encoder": "vits",
+        "depth_anything_checkpoint_dir": "checkpoints",
+        "encoder_lr_coef": 1,
+        "encoder_token_lr_coef": 0.1,
+        "g2s": true,
+        "gps_loss_variant": "robust_log",
+        "gps_filter_low_motion": true,
+        "gps_log_residual_clip": 5.0,
+        "g2s_weight_factor": 4,
+        "data_percent": 10.0,
+        "pose_from_scratch": false,
+        "gradient_accumulation_steps": 1,
+        "lora_encoder_rank": 16,
+        "lora_encoder_alpha": 16,
+        "lora_encoder_targets": [
+          "mlp"
+        ],
+        "lora_decoder_rank": 16,
+        "lora_decoder_alpha": 16,
+        "lora_dropout": 0.1,
+        "use_cls_scale_shift": true,
+        "train_cls_token": null,
+        "isolate_cls_head_rng": false,
+        "dataloader_seed": null,
+        "cosine_min_lr_factor": 0.01,
+        "pose_encoder_num_layers": 18
+      },
+      "checkpoint_resolution": [
+        182,
+        630
+      ],
+      "checkpoint_tensor_widths": [
+        384
+      ],
+      "source_files_sha256": {
+        "encoder.pth": "8587a5d63a66d406ef1200eece3f826a44f6e017093ccb07b36da97d4f868869",
+        "depth.pth": "bc8b5f964aba915dab58343b7db060dc9c9f450ea4ddffc49918da346b1e06b2",
+        "config.yaml": "c86e0f3b3138199717c713a8fb08bf31111db004d6801567e1632d88f84cc0f4"
+      },
+      "evaluation_config": "results/table3_improved_gt/config_10pct.json"
+    },
+    "20": {
+      "training_data_percent": 20,
+      "source_checkpoint": "released/mdp_20pct/weights_4",
+      "staging_folder": "outs/table3_improved_gt/mdp_20pct",
+      "training_config": {
+        "data_path": "/work/gn21/share/datasets/kitti_data/",
+        "log_dir": "outs",
+        "model_name": "mdp_20pct",
+        "split": "eigen_zhou",
+        "dataset": "kitti",
+        "png": true,
+        "height": 182,
+        "width": 630,
+        "disparity_smoothness": 0.0001,
+        "scales": [
+          0
+        ],
+        "max_depth": 300.0,
+        "frame_ids": [
+          0,
+          -1,
+          1
+        ],
+        "batch_size": 12,
+        "learning_rate": 0.0001,
+        "num_epochs": 5,
+        "pytorch_random_seed": null,
+        "max_grad_norm": 10,
+        "warmup_steps": 500,
+        "pose_weights_init": "pretrained",
+        "no_lora": false,
+        "no_consistency_loss": false,
+        "no_loss_dynamic_weight": false,
+        "ignore_high_low_loss_pixels": true,
+        "consistency_disp_margin": 0.05,
+        "consistency_patch_size": [
+          32,
+          32
+        ],
+        "consistency_global_ssi": false,
+        "consistency_global_ssi_weight": 1.0,
+        "no_cuda": false,
+        "num_workers": 12,
+        "load_weights_folder": null,
+        "mono_weights_folder": null,
+        "models_to_load": [
+          "encoder",
+          "depth",
+          "pose_encoder",
+          "pose"
+        ],
+        "log_frequency": 50,
+        "save_frequency": 1,
+        "save_intermediate_models": false,
+        "disable_median_scaling": false,
+        "pred_depth_scale_factor": 1.0,
+        "ext_disp_to_eval": null,
+        "eval_split": "eigen",
+        "save_pred_disps": false,
+        "no_eval": false,
+        "eval_eigen_to_benchmark": false,
+        "eval_teacher": false,
+        "eval_after_each_epoch": true,
+        "depth_anything_encoder": "vits",
+        "depth_anything_checkpoint_dir": "checkpoints",
+        "encoder_lr_coef": 1,
+        "encoder_token_lr_coef": 0.1,
+        "g2s": true,
+        "gps_loss_variant": "robust_log",
+        "gps_filter_low_motion": true,
+        "gps_log_residual_clip": 5.0,
+        "g2s_weight_factor": 4,
+        "data_percent": 20.0,
+        "pose_from_scratch": false,
+        "gradient_accumulation_steps": 1,
+        "lora_encoder_rank": 16,
+        "lora_encoder_alpha": 16,
+        "lora_encoder_targets": [
+          "mlp"
+        ],
+        "lora_decoder_rank": 16,
+        "lora_decoder_alpha": 16,
+        "lora_dropout": 0.1,
+        "use_cls_scale_shift": true,
+        "train_cls_token": null,
+        "isolate_cls_head_rng": false,
+        "dataloader_seed": null,
+        "cosine_min_lr_factor": 0.01,
+        "pose_encoder_num_layers": 18
+      },
+      "checkpoint_resolution": [
+        182,
+        630
+      ],
+      "checkpoint_tensor_widths": [
+        384
+      ],
+      "source_files_sha256": {
+        "encoder.pth": "8a06cf2b4fec9b19a0f7f199ef4ffeee18cebdda9b6bb0b68face207ba56ff77",
+        "depth.pth": "79d428f053c49f08c725f013a9873417ebb4aec53c182eff768005f70cba0212",
+        "config.yaml": "bafe5b9eecc1055e223222b241a94c1178509868f2c25f122aedb6025cf5408b"
+      },
+      "evaluation_config": "results/table3_improved_gt/config_20pct.json"
+    },
+    "50": {
+      "training_data_percent": 50,
+      "source_checkpoint": "released/mdp_50pct/weights_4",
+      "staging_folder": "outs/table3_improved_gt/mdp_50pct",
+      "training_config": {
+        "data_path": "/work/gn21/share/datasets/kitti_data/",
+        "log_dir": "outs",
+        "model_name": "mdp_50pct",
+        "split": "eigen_zhou",
+        "dataset": "kitti",
+        "png": true,
+        "height": 182,
+        "width": 630,
+        "disparity_smoothness": 0.0001,
+        "scales": [
+          0
+        ],
+        "max_depth": 300.0,
+        "frame_ids": [
+          0,
+          -1,
+          1
+        ],
+        "batch_size": 12,
+        "learning_rate": 0.0001,
+        "num_epochs": 5,
+        "pytorch_random_seed": null,
+        "max_grad_norm": 10,
+        "warmup_steps": 500,
+        "pose_weights_init": "pretrained",
+        "no_lora": false,
+        "no_consistency_loss": false,
+        "no_loss_dynamic_weight": false,
+        "ignore_high_low_loss_pixels": true,
+        "consistency_disp_margin": 0.05,
+        "consistency_patch_size": [
+          32,
+          32
+        ],
+        "consistency_global_ssi": false,
+        "consistency_global_ssi_weight": 1.0,
+        "no_cuda": false,
+        "num_workers": 12,
+        "load_weights_folder": null,
+        "mono_weights_folder": null,
+        "models_to_load": [
+          "encoder",
+          "depth",
+          "pose_encoder",
+          "pose"
+        ],
+        "log_frequency": 50,
+        "save_frequency": 1,
+        "save_intermediate_models": false,
+        "disable_median_scaling": false,
+        "pred_depth_scale_factor": 1.0,
+        "ext_disp_to_eval": null,
+        "eval_split": "eigen",
+        "save_pred_disps": false,
+        "no_eval": false,
+        "eval_eigen_to_benchmark": false,
+        "eval_teacher": false,
+        "eval_after_each_epoch": true,
+        "depth_anything_encoder": "vits",
+        "depth_anything_checkpoint_dir": "checkpoints",
+        "encoder_lr_coef": 1,
+        "encoder_token_lr_coef": 0.1,
+        "g2s": true,
+        "gps_loss_variant": "robust_log",
+        "gps_filter_low_motion": true,
+        "gps_log_residual_clip": 5.0,
+        "g2s_weight_factor": 4,
+        "data_percent": 50.0,
+        "pose_from_scratch": false,
+        "gradient_accumulation_steps": 1,
+        "lora_encoder_rank": 16,
+        "lora_encoder_alpha": 16,
+        "lora_encoder_targets": [
+          "mlp"
+        ],
+        "lora_decoder_rank": 16,
+        "lora_decoder_alpha": 16,
+        "lora_dropout": 0.1,
+        "use_cls_scale_shift": true,
+        "train_cls_token": null,
+        "isolate_cls_head_rng": false,
+        "dataloader_seed": null,
+        "cosine_min_lr_factor": 0.01,
+        "pose_encoder_num_layers": 18
+      },
+      "checkpoint_resolution": [
+        182,
+        630
+      ],
+      "checkpoint_tensor_widths": [
+        384
+      ],
+      "source_files_sha256": {
+        "encoder.pth": "41bbc1c3bd998d4bf796a201b272d2e8555849eed994526ed69153a121b0c831",
+        "depth.pth": "9000d4360e1b6e48715c218b8041f4180024ed3d9fc3375525c38c60f3b64203",
+        "config.yaml": "eb8dbf6a67263767e37e53911dfa42b2671f77c9bce01a291fca9c2d1f550e0d"
+      },
+      "evaluation_config": "results/table3_improved_gt/config_50pct.json"
+    }
+  },
+  "source_files_sha256": {
+    "manydepth/evaluate_depth_mda.py": "70380fd63d7b46bbac923bec2c7d911245774f6a238e1f2e915d482531c6185a",
+    "manydepth/networks/da.py": "f7cea79490b1486d2d73460ae9d49f3972913de0b4247ede9a2e10df9f9ce1d3",
+    "manydepth/config.py": "6b6c5a7b3cab5475b862bbee4ca9c1471b0845431e375edbfb15930c47c81169",
+    "manydepth/options.py": "19ab6000351af878ae7c09fa10ced2921df879b1e93ce4cbcfb1cb2086b64f75",
+    "checkpoints/depth_anything_v2_vits.pth": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+    "configs/evaluations/table3_improved_gt.yaml": "e3fde8cc3acd82f00ec0d100315daf4b227560f027295b9383262edfe3f3b8a9",
+    "splits/eigen_benchmark/test_files.txt": "d56e5e509e6960a01fb93795f85028ac6e4a82ad40e64b6e968988e4db95b9be",
+    "splits/eigen_benchmark/gt_depths_part0.npz": "e1d731e9949928bbf282c53490775a23e71d1a775cb93b51b765a0d2bacc07a6",
+    "splits/eigen_benchmark/gt_depths_part1.npz": "7b883848b666b011e5234fe36285f4c89c4dcdb2ba93825738e647a9bc416142",
+    "splits/eigen/test_files.txt": "e226d4ca16e0e6e9695435014347dcf973588531330536fd8a68d298ef091a6b",
+    "splits/eigen/gt_depths.npz": "72a2b14176eb60eee243ee3971cec0ba59311f6c8519b0c9770c6899d4699466"
+  },
+  "checkpoint_scope": "Historical checkpoints retain their original GPS clipping and training recipes. This is an evaluation change only.",
+  "seed_scope": "One existing checkpoint per data fraction; no seed variability estimate.",
+  "staging": "Byte-identical checkpoint copies on the output volume; original checkpoints are not modified.",
+  "compatibility": {
+    "isolated_evaluator": "/data/fardin/tmp/table3_eval_compat_20261208/manydepth/evaluate_depth_mda.py",
+    "evaluator_sha256": "4cc0e630deaf615a5cb093616cc9e8266da9bd29de34e09fd88e5c501e680b62",
+    "decoder_source_sha256": "f7cea79490b1486d2d73460ae9d49f3972913de0b4247ede9a2e10df9f9ce1d3",
+    "patch": "results/table3_improved_gt/legacy_evaluation_compat.patch",
+    "encoder_load": "strict=True; remove only height/width metadata",
+    "decoder_load": "strict=True; head depth matched to checkpoint; remove byte-identical redundant convolution aliases",
+    "forward": "Current raw disparity affine; no ground-truth fitting beyond median scaling for the median-scaled column."
+  },
+  "paper_table_ready": false,
+  "completed_utc": "2026-12-08T10:50:46.880323+00:00"
+}

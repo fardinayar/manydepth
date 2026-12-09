@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-12-08T11:02:54.102134+00:00",
+  "archive_sha256": "4bb7c8bd9ff04e60ef7c6520ee848ad3c7355af8be410a82440f1f68976a678c",
+  "included_source_files": 58,
+  "pretrained_weights_and_gt": "Original paths and SHA256 recorded in plan.json; excluded from the source archive.",
+  "all_five_subset_and_optimizer_audits_passed": true,
+  "initial_shared_weights_match_100pct": true,
+  "cls_head_initialization_matches_across_fractions": true,
+  "train_test_target_or_context_overlap": 0
+}

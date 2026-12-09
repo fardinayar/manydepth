@@ -48,6 +48,96 @@ Checkpoint: `outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4`.
 [Fresh ViT-L evaluation](../results/vitb_table2/reference_evaluation.json) ·
 [Bundle checksums](../results/vitb_table2/bundle_metadata.json)
 
+## Table 3: fresh low-data ViT-S, improved GT
+
+All five fresh runs and final evaluations are complete. This replaces the
+historical low-data rows in the paper. The matched 100% unclipped ViT-S control
+is reused as a reference. Every checkpoint is ViT-S with 12 encoder blocks,
+width 384, a three-layer CLS head, 182×630 inputs, and seed 1. All use batch 12,
+five epochs, 16,585 optimizer updates, rank-16 LoRA, local SSI, and GPS log loss
+with low-motion filtering and no residual clipping.
+
+The subsets contain 398 / 1,990 / 3,981 / 7,962 / 19,905 unique target frames
+for 1 / 5 / 10 / 20 / 50 percent. They are nested prefixes of one shuffle and
+are repeated to 39,810 entries per epoch; six entries are dropped for complete
+batches. This compares data availability with a fixed optimization budget.
+Standard adjacent source frames and GPS are retained. Preflights verified the
+actual frame lists, matched initialization, and zero train/test context overlap.
+
+All scores use the same 652-image improved Eigen benchmark. Direct metric
+output uses no ground-truth scale. MS applies one median ratio per image,
+without a fitted shift. Values are per-image means from one checkpoint per
+fraction; training-seed variability is not estimated.
+
+| Training data | Direct AbsRel ↓ | Direct RMSE ↓ | MS AbsRel ↓ | MS RMSE ↓ |
+|---|---:|---:|---:|---:|
+| 1% | 0.07960 | 3.62722 | 0.07222 | 3.53527 |
+| 5% | 0.07376 | 3.40878 | 0.06796 | 3.34245 |
+| 10% | 0.07354 | 3.38273 | 0.06698 | 3.31870 |
+| 20% | 0.07286 | 3.34015 | 0.06606 | 3.26518 |
+| 50% | 0.07236 | 3.31413 | 0.06515 | 3.23159 |
+| 100% reference | 0.07244 | 3.30321 | 0.06474 | 3.21869 |
+
+From 1% to 50%, direct AbsRel improves from 0.07960 to 0.07236. At 5% it is
+0.07376, compared with 0.07244 for the full-data reference. The small direct
+AbsRel reversal between 50% and 100% does not establish that less data is better.
+All checkpoint tensors and saved resolutions were checked; the final epoch is
+4 and optimizer step is 16,585 for every condition. Saved configs match the
+frozen manifest, and every reported metric matches its finite 652×7 error array.
+
+[Full Table 3 metrics](../results/vits_low_data/table3.json) ·
+[CSV table](../results/vits_low_data/table3.csv) ·
+[Checkpoint audits](../results/vits_low_data/checkpoint_audits.json) ·
+[Training manifest](../results/vits_low_data/experiment_manifest.json) ·
+[Subset preflights](../results/vits_low_data/preflight_audits.json) ·
+[Frozen source](../results/vits_low_data/source_snapshot.tar.gz)
+
+## Table 3: low-data ViT-S checkpoint audit — not verified
+
+All five available `released/mdp_{1,5,10,20,50}pct/weights_4` checkpoints
+were evaluated at 182×630 on the 652-image improved Eigen benchmark and
+checked on the original 697-image Eigen protocol. **None reproduces its
+archived Table 3 scores. These are checkpoint audit results, not verified
+low-data ablation results, and must not replace the paper table.**
+
+| Saved data-fraction label | Hidden CLS-head layers | Improved-GT direct AbsRel ↓ | Improved-GT MS AbsRel ↓ | Original Table 3 reproduced? |
+|---|---:|---:|---:|---|
+| 1% | 2 | 0.93794 | 0.29701 | No |
+| 5% | 3 | 0.91103 | 0.14904 | No |
+| 10% | 2 | 0.94945 | 0.34233 | No |
+| 20% | 2 | 0.95076 | 0.34438 | No |
+| 50% | 2 | 0.94435 | 0.30467 | No |
+
+The current evaluator constructs a three-layer CLS head. Four saved heads
+have two layers, so the initial evaluation left an extra layer randomly
+initialized. An isolated evaluation copy matches the saved head depth,
+verifies that duplicated convolution aliases are identical, and requires
+zero missing or unexpected encoder and decoder keys. Even after this strict
+loading, the original scores do not reproduce: the 1% checkpoint gives
+original-Eigen direct AbsRel 0.94156 versus the paper's 0.101. Checks of the
+historical standardized-field affine also fail to recover that row. The
+original nonparametric forward operations cannot be established from the
+saved tensors alone.
+
+The data fractions above come from saved YAML labels; the original training
+subsets and sampling strategy are not independently verified. The saved
+training-state files all record step 16,585; this is consistent with the current
+trainer's deliberate repetition of each subset to keep the update budget fixed,
+and is not itself evidence of an incorrect fraction. There is one checkpoint per label,
+so no training-seed standard deviation is reported for the historical audit.
+Those scores remain unverified. The original source is unavailable, and the
+completed fresh study above now replaces Table 3 in the paper. This does not
+retroactively validate the old checkpoints. The original table is preserved
+in the historical audit bundle.
+
+[Full audit metrics](../results/table3_improved_gt/results.json) ·
+[CSV: both protocols and output modes](../results/table3_improved_gt/summary.csv) ·
+[Loading diagnosis](../results/table3_improved_gt/loading_audit.json) ·
+[Checkpoint/config manifest](../results/table3_improved_gt/experiment_manifest.json) ·
+[Compatibility patch](../results/table3_improved_gt/legacy_evaluation_compat.patch) ·
+[Evaluation source snapshot](../results/table3_improved_gt/evaluation_source.tar.gz) ·
+[Archived original table](../results/table3_improved_gt/original_table3.tex)
+
 ## Three-seed depth results
 
 The original 22 follow-up training runs and both new head/no-head boundary evaluations are complete.
@@ -76,6 +166,28 @@ Main metrics use predicted metric scale; MS denotes per-image ground-truth media
 
 The ten-epoch pose run is a higher-budget control; the five-epoch pose row is the equal-budget comparison.
 LoRA ranks 8, 16, and 32 use alpha equal to rank in both encoder and decoder.
+
+## One-seed ViT-S GPS clipping result
+
+Both fresh matched runs are complete on the 652-image improved Eigen benchmark.
+They use ViT-S, seed 1, 182×630, batch 12, five epochs, and low-motion filtering.
+Initial weights and first augmented batch matched; only the GPS residual cap
+and model name differ.
+
+| GPS log-loss setup | Direct AbsRel ↓ | Direct RMSE ↓ | MS AbsRel ↓ | MS RMSE ↓ |
+|---|---:|---:|---:|---:|
+| No residual clipping | 0.07244 | 3.30321 | 0.06474 | 3.21869 |
+| Residual clipping at ±5 | 0.07247 | 3.32145 | 0.06491 | 3.23313 |
+
+Clipping raises direct AbsRel by 0.0000206 on this seed. The values are
+essentially unchanged; this one-seed check does not support adding clipping.
+It cannot estimate training-seed variability or establish statistical
+significance. The selected recipe remains log loss with low-motion filtering
+and no residual clipping.
+
+[Full metrics](../results/vits_gps_clipping/results.json) ·
+[Conclusion](../results/vits_gps_clipping/conclusion.json) ·
+[Matched preflight](../results/vits_gps_clipping/comparison_preflight.json)
 
 ## Incremental GPS loss study
 

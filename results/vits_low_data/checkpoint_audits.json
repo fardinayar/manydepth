@@ -1,0 +1,128 @@
+{
+  "1": {
+    "saved_config_matches_frozen_plan": true,
+    "checkpoint_resolution": [
+      182,
+      630
+    ],
+    "checkpoint_encoder_width": 384,
+    "encoder_blocks": 12,
+    "cls_hidden_layers": 3,
+    "all_encoder_and_depth_tensors_finite": true,
+    "final_epoch": 4,
+    "optimizer_updates": 16585,
+    "shared_initial_weights_match_100pct": true,
+    "normal_queue_first_batch_matches_subset_audit": true,
+    "checkpoint_files_sha256": {
+      "encoder.pth": "570d69b3e61f9de11fbb7371350f5f4b58a0c3877423323cf03bec3ac8be916d",
+      "depth.pth": "1fe84a14f9b720384327a7c969faf380455a865a552ad6ec58f434e46c5fdba7",
+      "training_state.pth": "1efaeff00458962a4c4f30941a5ef1b4a0839090e3f48a18eec50390707dfddb"
+    },
+    "saved_config_sha256": "aa09c23a3c067637a7ce28ed397a1120cbce55e484ffaffb904eac76f13b42c9"
+  },
+  "5": {
+    "saved_config_matches_frozen_plan": true,
+    "checkpoint_resolution": [
+      182,
+      630
+    ],
+    "checkpoint_encoder_width": 384,
+    "encoder_blocks": 12,
+    "cls_hidden_layers": 3,
+    "all_encoder_and_depth_tensors_finite": true,
+    "final_epoch": 4,
+    "optimizer_updates": 16585,
+    "shared_initial_weights_match_100pct": true,
+    "normal_queue_first_batch_matches_subset_audit": true,
+    "checkpoint_files_sha256": {
+      "encoder.pth": "e2c24ba7a4d37dcb003e7a8561363349692a74ff7d2392d256de8cbb5dcda77e",
+      "depth.pth": "ce39ff69e47b864edb3b970697dd564f6436f69319b33dff4f2a9e9f7b02047c",
+      "training_state.pth": "1efaeff00458962a4c4f30941a5ef1b4a0839090e3f48a18eec50390707dfddb"
+    },
+    "saved_config_sha256": "0f42c1476dcdc1a461077794bbfbf248482d3dc40fee8f5df2435226aa0d865a"
+  },
+  "10": {
+    "saved_config_matches_frozen_plan": true,
+    "checkpoint_resolution": [
+      182,
+      630
+    ],
+    "checkpoint_encoder_width": 384,
+    "encoder_blocks": 12,
+    "cls_hidden_layers": 3,
+    "all_encoder_and_depth_tensors_finite": true,
+    "final_epoch": 4,
+    "optimizer_updates": 16585,
+    "shared_initial_weights_match_100pct": true,
+    "normal_queue_first_batch_matches_subset_audit": true,
+    "checkpoint_files_sha256": {
+      "encoder.pth": "480c919062e88fb98d78e20307f7a962814e05e7a6b5d4fb9b291dd777e300b2",
+      "depth.pth": "9f3cd013829cae16dcf79b6c1bfd9a41cc5730ddecf254a68c751701fce86bcb",
+      "training_state.pth": "1efaeff00458962a4c4f30941a5ef1b4a0839090e3f48a18eec50390707dfddb"
+    },
+    "saved_config_sha256": "9e293a7b7a876c8256e327ed74cfdbafa5e670b5c90889161c295d8996ef2df0"
+  },
+  "20": {
+    "saved_config_matches_frozen_plan": true,
+    "checkpoint_resolution": [
+      182,
+      630
+    ],
+    "checkpoint_encoder_width": 384,
+    "encoder_blocks": 12,
+    "cls_hidden_layers": 3,
+    "all_encoder_and_depth_tensors_finite": true,
+    "final_epoch": 4,
+    "optimizer_updates": 16585,
+    "shared_initial_weights_match_100pct": true,
+    "normal_queue_first_batch_matches_subset_audit": true,
+    "checkpoint_files_sha256": {
+      "encoder.pth": "38f37dbd0a17461a56b54bc32fd65cc42aa3d3a36cc96832f0f82d1c6366b410",
+      "depth.pth": "37e7e753d477d4a4114d4c0f67c424d0942d9eaa622d25afd87a14b8f6da5699",
+      "training_state.pth": "1efaeff00458962a4c4f30941a5ef1b4a0839090e3f48a18eec50390707dfddb"
+    },
+    "saved_config_sha256": "c61c08896f54b14baf49d239087721ea60862a2effa2af059ad59f7066a404aa"
+  },
+  "50": {
+    "saved_config_matches_frozen_plan": true,
+    "checkpoint_resolution": [
+      182,
+      630
+    ],
+    "checkpoint_encoder_width": 384,
+    "encoder_blocks": 12,
+    "cls_hidden_layers": 3,
+    "all_encoder_and_depth_tensors_finite": true,
+    "final_epoch": 4,
+    "optimizer_updates": 16585,
+    "shared_initial_weights_match_100pct": true,
+    "normal_queue_first_batch_matches_subset_audit": true,
+    "checkpoint_files_sha256": {
+      "encoder.pth": "4c8144dbfc56b007f3842afdf671f51ccc991e63af2a8d59413ca20f1dc2adf0",
+      "depth.pth": "26f5798dd0a8e073ce213cffc2a906d8e48fd0d5b70cc3e5f8b15b3973354780",
+      "training_state.pth": "1efaeff00458962a4c4f30941a5ef1b4a0839090e3f48a18eec50390707dfddb"
+    },
+    "saved_config_sha256": "514ebb922687d3e6ec71dd5223f9dde56d48736cce642f727a272e03cf461c94"
+  },
+  "100": {
+    "saved_config_matches_frozen_plan": true,
+    "checkpoint_resolution": [
+      182,
+      630
+    ],
+    "checkpoint_encoder_width": 384,
+    "encoder_blocks": 12,
+    "cls_hidden_layers": 3,
+    "all_encoder_and_depth_tensors_finite": true,
+    "final_epoch": 4,
+    "optimizer_updates": 16585,
+    "shared_initial_weights_match_100pct": true,
+    "normal_queue_first_batch_matches_subset_audit": null,
+    "checkpoint_files_sha256": {
+      "encoder.pth": "cbbfa8abd69f17154bf01c31daf5634bf0a849de0ace2d83f24334a8287ec563",
+      "depth.pth": "608bf754bd401afcca5ead298d446e87e76b573bc0ccbd51d035c88d4398ecca",
+      "training_state.pth": "1efaeff00458962a4c4f30941a5ef1b4a0839090e3f48a18eec50390707dfddb"
+    },
+    "saved_config_sha256": "829f25ee1bc201542f23001fa18548f4cf4ccd20c78ba78562182ff2595e6ece"
+  }
+}

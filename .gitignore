@@ -13,6 +13,8 @@ outs_edited
 Grounded-SAM-2/
 *.zip
 *.npy
+# Keep small per-image error arrays with their result bundles.
+!results/**/*_errors.npy
 *.mp4
 *.ply
 *.bash

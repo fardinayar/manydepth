@@ -1,0 +1,271 @@
+{
+  "seeds": [
+    1
+  ],
+  "aggregation": "Single training seed; per-run image means; training-seed sample SD unavailable",
+  "groups": {
+    "log_low_motion": {
+      "runs": [
+        {
+          "seed": 1,
+          "checkpoint": "outs/vits_gps_clipping/vits_gps_without_clipping_seed1/models/weights_4",
+          "unscaled": {
+            "abs_rel": 0.07244477263920329,
+            "sq_rel": 0.3807252352668738,
+            "rmse": 3.3032108243623393,
+            "rmse_log": 0.11021228527158865,
+            "delta1": 0.9446017324202713,
+            "delta2": 0.9901805486303096,
+            "delta3": 0.9975051485195298
+          },
+          "median_scaled": {
+            "abs_rel": 0.06473507192214391,
+            "sq_rel": 0.3530452003234003,
+            "rmse": 3.218686443850672,
+            "rmse_log": 0.10322291099472097,
+            "delta1": 0.952290780158955,
+            "delta2": 0.9907985441392436,
+            "delta3": 0.9975554664002008
+          }
+        }
+      ],
+      "unscaled": {
+        "mean": {
+          "abs_rel": 0.07244477263920329,
+          "sq_rel": 0.3807252352668738,
+          "rmse": 3.3032108243623393,
+          "rmse_log": 0.11021228527158865,
+          "delta1": 0.9446017324202713,
+          "delta2": 0.9901805486303096,
+          "delta3": 0.9975051485195298
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      },
+      "median_scaled": {
+        "mean": {
+          "abs_rel": 0.06473507192214391,
+          "sq_rel": 0.3530452003234003,
+          "rmse": 3.218686443850672,
+          "rmse_log": 0.10322291099472097,
+          "delta1": 0.952290780158955,
+          "delta2": 0.9907985441392436,
+          "delta3": 0.9975554664002008
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      }
+    },
+    "log_low_motion_clipped": {
+      "runs": [
+        {
+          "seed": 1,
+          "checkpoint": "outs/vits_gps_clipping/vits_gps_with_clipping_seed1/models/weights_4",
+          "unscaled": {
+            "abs_rel": 0.07246537196044267,
+            "sq_rel": 0.3829340488975582,
+            "rmse": 3.321446039193978,
+            "rmse_log": 0.11054504731315777,
+            "delta1": 0.9437846999922863,
+            "delta2": 0.990117007309421,
+            "delta3": 0.9974567354928345
+          },
+          "median_scaled": {
+            "abs_rel": 0.06490867069573855,
+            "sq_rel": 0.3548972271782763,
+            "rmse": 3.2331267187109023,
+            "rmse_log": 0.10353407835119341,
+            "delta1": 0.9515552681105738,
+            "delta2": 0.9907859567766528,
+            "delta3": 0.9975453917976111
+          }
+        }
+      ],
+      "unscaled": {
+        "mean": {
+          "abs_rel": 0.07246537196044267,
+          "sq_rel": 0.3829340488975582,
+          "rmse": 3.321446039193978,
+          "rmse_log": 0.11054504731315777,
+          "delta1": 0.9437846999922863,
+          "delta2": 0.990117007309421,
+          "delta3": 0.9974567354928345
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      },
+      "median_scaled": {
+        "mean": {
+          "abs_rel": 0.06490867069573855,
+          "sq_rel": 0.3548972271782763,
+          "rmse": 3.2331267187109023,
+          "rmse_log": 0.10353407835119341,
+          "delta1": 0.9515552681105738,
+          "delta2": 0.9907859567766528,
+          "delta3": 0.9975453917976111
+        },
+        "sample_std": {
+          "abs_rel": null,
+          "sq_rel": null,
+          "rmse": null,
+          "rmse_log": null,
+          "delta1": null,
+          "delta2": null,
+          "delta3": null
+        }
+      }
+    }
+  },
+  "boundary_runs": [],
+  "boundary_summary": {},
+  "component_changes": [
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "unscaled",
+      "metric": "abs_rel",
+      "mean_change": 2.0599321239378465e-05,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "unscaled",
+      "metric": "sq_rel",
+      "mean_change": 0.0022088136306844253,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "unscaled",
+      "metric": "rmse",
+      "mean_change": 0.018235214831638924,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "unscaled",
+      "metric": "rmse_log",
+      "mean_change": 0.0003327620415691235,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "unscaled",
+      "metric": "delta1",
+      "mean_change": -0.0008170324279850316,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "unscaled",
+      "metric": "delta2",
+      "mean_change": -6.354132088859377e-05,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "unscaled",
+      "metric": "delta3",
+      "mean_change": -4.841302669522651e-05,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "median_scaled",
+      "metric": "abs_rel",
+      "mean_change": 0.0001735987735946437,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "median_scaled",
+      "metric": "sq_rel",
+      "mean_change": 0.00185202685487601,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "median_scaled",
+      "metric": "rmse",
+      "mean_change": 0.01444027486023014,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "median_scaled",
+      "metric": "rmse_log",
+      "mean_change": 0.000311167356472436,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "median_scaled",
+      "metric": "delta1",
+      "mean_change": -0.0007355120483811817,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "median_scaled",
+      "metric": "delta2",
+      "mean_change": -1.2587362590799067e-05,
+      "sample_std_change": null
+    },
+    {
+      "component": "gps_residual_clipping",
+      "before": "log_low_motion",
+      "after": "log_low_motion_clipped",
+      "mode": "median_scaled",
+      "metric": "delta3",
+      "mean_change": -1.00746025896159e-05,
+      "sample_std_change": null
+    }
+  ],
+  "incremental_order": null
+}

@@ -1,0 +1,305 @@
+{
+  "state": "complete",
+  "paper_table_ready": true,
+  "created_utc": "2026-12-09T07:13:42.757752+00:00",
+  "backbone": "vits",
+  "resolution_height_width": [
+    182,
+    630
+  ],
+  "training_seed": 1,
+  "evaluation": {
+    "eval_split": "eigen_benchmark",
+    "image_count": 652,
+    "valid_gt_pixels": "gt_depth > 0",
+    "prediction_depth_clip_m": [
+      0.001,
+      80.0
+    ],
+    "direct_metric": "Unscaled student depth",
+    "median_scaled": "One ground-truth median ratio per image; no fitted shift"
+  },
+  "training": {
+    "epochs": 5,
+    "batch_size": 12,
+    "gradient_accumulation_steps": 1,
+    "optimizer_updates": 16585,
+    "subset_policy": "Seed-1 nested target-frame subsets, repeated to 39810 dataset entries per epoch; drop_last removes 6 entries.",
+    "gps_loss": "Squared log residual, GPS displacement > 0.05 m, no residual clipping"
+  },
+  "aggregation": "Per-image metric means; one training seed per condition; no estimate of training-seed variation.",
+  "reference_note": "100% reuses the matching fresh unclipped ViT-S control from the completed clipping study; no additional full-data training.",
+  "models": {
+    "1": {
+      "data_percent": 1,
+      "seed": 1,
+      "checkpoint": "outs/vits_low_data/vits_low_data_1pct_seed1/models/weights_4",
+      "is_reference": false,
+      "unique_training_targets": 398,
+      "metrics": {
+        "direct_metric": {
+          "abs_rel": 0.07960338794563446,
+          "sq_rel": 0.4613484335389057,
+          "rmse": 3.627218518886098,
+          "rmse_log": 0.12067669730610643,
+          "delta1": 0.9324593836681354,
+          "delta2": 0.9867617179529735,
+          "delta3": 0.9966577673992618
+        },
+        "median_scaled": {
+          "abs_rel": 0.072222917589239,
+          "sq_rel": 0.4256100955882047,
+          "rmse": 3.5352718886787904,
+          "rmse_log": 0.11305428798556146,
+          "delta1": 0.942986682329079,
+          "delta2": 0.9883703079133566,
+          "delta3": 0.9968929787594489
+        }
+      },
+      "per_image_errors": {
+        "direct_metric": {
+          "path": "results/vits_low_data/1pct_direct_metric_errors.npy",
+          "sha256": "e38147b20f26842f28af122b0c09542cab722359d7ae397d46fe2d8a682edf97",
+          "shape": [
+            652,
+            7
+          ]
+        },
+        "median_scaled": {
+          "path": "results/vits_low_data/1pct_median_scaled_errors.npy",
+          "sha256": "bba89e14f633c371c868e01a9861deaf8cd09073bed6557661f4f776c4cb65ed",
+          "shape": [
+            652,
+            7
+          ]
+        }
+      }
+    },
+    "5": {
+      "data_percent": 5,
+      "seed": 1,
+      "checkpoint": "outs/vits_low_data/vits_low_data_5pct_seed1/models/weights_4",
+      "is_reference": false,
+      "unique_training_targets": 1990,
+      "metrics": {
+        "direct_metric": {
+          "abs_rel": 0.0737613395279262,
+          "sq_rel": 0.40629469162778803,
+          "rmse": 3.408783552471114,
+          "rmse_log": 0.11379348892330027,
+          "delta1": 0.9402123055953706,
+          "delta2": 0.9890886504769796,
+          "delta3": 0.9971363714232033
+        },
+        "median_scaled": {
+          "abs_rel": 0.06796254551872337,
+          "sq_rel": 0.3829418282578785,
+          "rmse": 3.3424453083540033,
+          "rmse_log": 0.10744959622781518,
+          "delta1": 0.9482746767094536,
+          "delta2": 0.990063543364184,
+          "delta3": 0.9971322057850956
+        }
+      },
+      "per_image_errors": {
+        "direct_metric": {
+          "path": "results/vits_low_data/5pct_direct_metric_errors.npy",
+          "sha256": "70620be759adb73fd906edcd3bd330a521da382b6e6949aad51846746528aca6",
+          "shape": [
+            652,
+            7
+          ]
+        },
+        "median_scaled": {
+          "path": "results/vits_low_data/5pct_median_scaled_errors.npy",
+          "sha256": "4689b5826b1bec7179762d0b939d558e731e301d5fcb7d070cbe180ff2bbfbfb",
+          "shape": [
+            652,
+            7
+          ]
+        }
+      }
+    },
+    "10": {
+      "data_percent": 10,
+      "seed": 1,
+      "checkpoint": "outs/vits_low_data/vits_low_data_10pct_seed1/models/weights_4",
+      "is_reference": false,
+      "unique_training_targets": 3981,
+      "metrics": {
+        "direct_metric": {
+          "abs_rel": 0.07354227147505053,
+          "sq_rel": 0.40099313666621234,
+          "rmse": 3.382733481336225,
+          "rmse_log": 0.11242796361812053,
+          "delta1": 0.9426480929740146,
+          "delta2": 0.9895832811988663,
+          "delta3": 0.9973611913139124
+        },
+        "median_scaled": {
+          "abs_rel": 0.06698468537784062,
+          "sq_rel": 0.378584232301297,
+          "rmse": 3.3187017806468564,
+          "rmse_log": 0.10615881568997916,
+          "delta1": 0.9487624463842534,
+          "delta2": 0.9902023831011231,
+          "delta3": 0.9973461957224034
+        }
+      },
+      "per_image_errors": {
+        "direct_metric": {
+          "path": "results/vits_low_data/10pct_direct_metric_errors.npy",
+          "sha256": "f3ce450061f05042d9bbebbc2c43073d3a15a82d983793ca1a1249b46c1fd21d",
+          "shape": [
+            652,
+            7
+          ]
+        },
+        "median_scaled": {
+          "path": "results/vits_low_data/10pct_median_scaled_errors.npy",
+          "sha256": "828315d1b510263774192f04075f512d1922b554eb1e60f71e3ce98ae8eaad62",
+          "shape": [
+            652,
+            7
+          ]
+        }
+      }
+    },
+    "20": {
+      "data_percent": 20,
+      "seed": 1,
+      "checkpoint": "outs/vits_low_data/vits_low_data_20pct_seed1/models/weights_4",
+      "is_reference": false,
+      "unique_training_targets": 7962,
+      "metrics": {
+        "direct_metric": {
+          "abs_rel": 0.07285992059273863,
+          "sq_rel": 0.38889658051697207,
+          "rmse": 3.3401460891669514,
+          "rmse_log": 0.11162109853574104,
+          "delta1": 0.9433322589073618,
+          "delta2": 0.989933325282642,
+          "delta3": 0.9973736366343475
+        },
+        "median_scaled": {
+          "abs_rel": 0.06605772814924823,
+          "sq_rel": 0.3636304544844876,
+          "rmse": 3.265175735109423,
+          "rmse_log": 0.10512898108162032,
+          "delta1": 0.9503644757688111,
+          "delta2": 0.9905186981784956,
+          "delta3": 0.9973957784478751
+        }
+      },
+      "per_image_errors": {
+        "direct_metric": {
+          "path": "results/vits_low_data/20pct_direct_metric_errors.npy",
+          "sha256": "9e23383de31970578370d45eaa4337c63c77cd1ffa8b38b7f1d8072c4a50dfdd",
+          "shape": [
+            652,
+            7
+          ]
+        },
+        "median_scaled": {
+          "path": "results/vits_low_data/20pct_median_scaled_errors.npy",
+          "sha256": "bf4bf5d9063bf8aaeecc3eeedfa4674ee5924709ff53e6877cb66c8d656b31f4",
+          "shape": [
+            652,
+            7
+          ]
+        }
+      }
+    },
+    "50": {
+      "data_percent": 50,
+      "seed": 1,
+      "checkpoint": "outs/vits_low_data/vits_low_data_50pct_seed1/models/weights_4",
+      "is_reference": false,
+      "unique_training_targets": 19905,
+      "metrics": {
+        "direct_metric": {
+          "abs_rel": 0.07236043646634539,
+          "sq_rel": 0.3827294668045603,
+          "rmse": 3.314127417246988,
+          "rmse_log": 0.11034659388835079,
+          "delta1": 0.944782881222028,
+          "delta2": 0.9901498239425802,
+          "delta3": 0.9974165656015934
+        },
+        "median_scaled": {
+          "abs_rel": 0.06514542933233494,
+          "sq_rel": 0.35540542466440267,
+          "rmse": 3.2315891216869,
+          "rmse_log": 0.10360136544731863,
+          "delta1": 0.9517442118805634,
+          "delta2": 0.9907781526907734,
+          "delta3": 0.9975316706491856
+        }
+      },
+      "per_image_errors": {
+        "direct_metric": {
+          "path": "results/vits_low_data/50pct_direct_metric_errors.npy",
+          "sha256": "fe32eab0294180a5afe6ccb9e3e4ff6dcedf81451bdcb97b7194daf65874c6ce",
+          "shape": [
+            652,
+            7
+          ]
+        },
+        "median_scaled": {
+          "path": "results/vits_low_data/50pct_median_scaled_errors.npy",
+          "sha256": "ad6e8c88990bf365ee776ffac5a1f4e7ba598a314882848c09d20e5833151b66",
+          "shape": [
+            652,
+            7
+          ]
+        }
+      }
+    },
+    "100": {
+      "data_percent": 100,
+      "seed": 1,
+      "checkpoint": "outs/vits_gps_clipping/vits_gps_without_clipping_seed1/models/weights_4",
+      "is_reference": true,
+      "unique_training_targets": 39810,
+      "metrics": {
+        "direct_metric": {
+          "abs_rel": 0.07244477263920329,
+          "sq_rel": 0.3807252352668738,
+          "rmse": 3.3032108243623393,
+          "rmse_log": 0.11021228527158865,
+          "delta1": 0.9446017324202713,
+          "delta2": 0.9901805486303096,
+          "delta3": 0.9975051485195298
+        },
+        "median_scaled": {
+          "abs_rel": 0.06473507192214391,
+          "sq_rel": 0.3530452003234003,
+          "rmse": 3.218686443850672,
+          "rmse_log": 0.10322291099472097,
+          "delta1": 0.952290780158955,
+          "delta2": 0.9907985441392436,
+          "delta3": 0.9975554664002008
+        }
+      },
+      "per_image_errors": {
+        "direct_metric": {
+          "path": "results/vits_low_data/100pct_direct_metric_errors.npy",
+          "sha256": "cdd4b2de53f07e8799f2eb743737b25a0ef2d18d53b18140f5fb17f15e921516",
+          "shape": [
+            652,
+            7
+          ]
+        },
+        "median_scaled": {
+          "path": "results/vits_low_data/100pct_median_scaled_errors.npy",
+          "sha256": "0913df1d9e210355f499999491d4670ec101213be5d61b2a841844d31c7ed501",
+          "shape": [
+            652,
+            7
+          ]
+        }
+      }
+    }
+  },
+  "checkpoint_audits": "results/vits_low_data/checkpoint_audits.json"
+}

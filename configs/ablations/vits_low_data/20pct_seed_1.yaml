@@ -1,0 +1,3 @@
+extends: common.yaml
+model_name: vits_low_data_20pct_seed1
+data_percent: 20.0

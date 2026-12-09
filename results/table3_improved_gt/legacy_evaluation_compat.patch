@@ -1,0 +1,52 @@
+--- manydepth/evaluate_depth_mda.py
++++ manydepth/evaluate_depth_mda.py
+@@ -98,6 +98,7 @@
+             decoder_path = os.path.join(opt.load_weights_folder, "depth.pth")
+ 
+         encoder_dict = torch.load(encoder_path, map_location='cpu')
++        decoder_state = torch.load(decoder_path, map_location='cpu')
+         try:
+             HEIGHT, WIDTH = encoder_dict['height'], encoder_dict['width']
+             opt.height, opt.width = HEIGHT, WIDTH
+@@ -140,6 +141,13 @@
+                 features=config['features'], in_channels=config['in_channels'], out_channels=config['out_channels'],
+                 use_cls_scale_shift=getattr(opt, "use_cls_scale_shift", False),
+             )
++            if opt.use_cls_scale_shift and 'cls_scale_shift.shared_mlp.6.weight' not in decoder_state:
++                assert 'cls_scale_shift.shared_mlp.0.weight' in decoder_state
++                assert 'cls_scale_shift.shared_mlp.3.weight' in decoder_state
++                depth_decoder.cls_scale_shift.shared_mlp = depth_decoder.cls_scale_shift.shared_mlp[:6]
++                print('Checkpoint architecture: two-hidden-layer CLS head; no random extra layer')
++            else:
++                print('Checkpoint architecture: three-hidden-layer CLS head')
+             networks.load_depth_head_weights(
+                 depth_decoder,
+                 encoder_name=opt.depth_anything_encoder,
+@@ -154,11 +162,24 @@
+                     depth_decoder, r=opt.lora_decoder_rank, lora_alpha=opt.lora_decoder_alpha, lora_dropout=0.0
+                 )
+ 
+-        m, u = encoder.load_state_dict(encoder_dict, strict=False)
++        encoder_state = {k:v for k,v in encoder_dict.items() if k not in {'height','width'}}
++        m, u = encoder.load_state_dict(encoder_state, strict=True)
+         print("ENCODER missing:", len(m), "unexpected:", len(u))
+         
+-        decoder_state = torch.load(decoder_path, map_location='cpu')
+-        missing, unexpected = depth_decoder.load_state_dict(decoder_state, strict=False)
++        decoder_state = dict(decoder_state)
++        duplicate_aliases = []
++        for key in list(decoder_state):
++            if key.endswith(('.weight', '.bias')):
++                prefix, suffix = key.rsplit('.', 1)
++                wrapped = prefix + '.conv.' + suffix
++                if wrapped in decoder_state:
++                    if not torch.equal(decoder_state[key], decoder_state[wrapped]):
++                        raise ValueError('Non-identical legacy convolution aliases: ' + key)
++                    duplicate_aliases.append(key)
++                    del decoder_state[key]
++        print('Verified identical legacy convolution aliases:', len(duplicate_aliases))
++        missing, unexpected = depth_decoder.load_state_dict(decoder_state, strict=True)
++        print('Strict decoder load: zero missing or unexpected keys')
+         if missing:
+             print("Depth decoder missing keys during load: {}".format(missing))
+         if unexpected:
