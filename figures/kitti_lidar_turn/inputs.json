@@ -1,0 +1,235 @@
+{
+  "selection": {
+    "drive": "2011_09_26/2011_09_26_drive_0117_sync",
+    "frames": [
+      535,
+      540,
+      545,
+      550,
+      555,
+      560,
+      565,
+      570,
+      575,
+      580,
+      585,
+      590,
+      595,
+      600,
+      605,
+      610,
+      615,
+      620,
+      625,
+      630,
+      635,
+      640,
+      645,
+      650,
+      655
+    ],
+    "frame_interval": 5,
+    "duration_seconds": 12.411928,
+    "yaw_change_degrees": 89.90332329599326,
+    "path_length_m": 60.338986059137255,
+    "turn_center_sample": 12,
+    "selection": "Before inference, search eligible held-out drives for 25 images every fifth frame. Among windows with 40\u2013115\u00b0 consistent heading change, 25\u2013115 m travel, and approach and exit segments, minimize deviation from a 90\u00b0 turn near the window center.",
+    "eligible_drives": 10
+  },
+  "output_dir": "outs/kitti_lidar_turn",
+  "samples": [
+    {
+      "id": "frame_0535",
+      "frame": 535,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000535.png",
+      "rgb_sha256": "f53ea597455d4cd403d1a5e728e08f01ea2ec5a781bfc386deae5d63cbe47ab5",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0540",
+      "frame": 540,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000540.png",
+      "rgb_sha256": "0d6ab36a65df2ded7dbf7525d9216a3f81a1e9b98a50d40daf7b131cd218643e",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0545",
+      "frame": 545,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000545.png",
+      "rgb_sha256": "2f32331ec3c4169a6fa7bcb6128b003ad79b71007fe3f4a571e644e391a57c16",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0550",
+      "frame": 550,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000550.png",
+      "rgb_sha256": "86cd2132a7186078b5118ca1a2bc867221d67c96d8ec3c4bf92720aefbe1df42",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0555",
+      "frame": 555,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000555.png",
+      "rgb_sha256": "7e236365c7a2f4623cb6138a8c048138428dc8c8eb665e50384493cf21acc592",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0560",
+      "frame": 560,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000560.png",
+      "rgb_sha256": "736fdbe435493116d77e28f74d7c97fee8d3be4aff4549ed88b37c187de6d339",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0565",
+      "frame": 565,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000565.png",
+      "rgb_sha256": "62329d0b3ca92794ae22583cdda7c197691271143697259c29589bffefcd3ce1",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0570",
+      "frame": 570,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000570.png",
+      "rgb_sha256": "6c594b733080424716e386e4a222482b7fa442344ad22f962c3ea802757284d4",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0575",
+      "frame": 575,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000575.png",
+      "rgb_sha256": "868cfd77545f32af87fab2d3e848d073e9199662aad1dd29cb3ab70a9a8bbb96",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0580",
+      "frame": 580,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000580.png",
+      "rgb_sha256": "5b206a2c90dcc101d9fabd34a58daaa215f6c73eacf76202f97f6704d20e4eb0",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0585",
+      "frame": 585,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000585.png",
+      "rgb_sha256": "2ae6d7a340c47fcf019a938352c5a05a6739643a6d47a1212f5fbcbe90071b8d",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0590",
+      "frame": 590,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000590.png",
+      "rgb_sha256": "1c33553fd4ea022c7e6e6fae4d283aa8ef2d3aa899cd4f0fb006e7d86080d351",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0595",
+      "frame": 595,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000595.png",
+      "rgb_sha256": "a8fc71c0c0dc8653ba4b6f4bc8ec338b0182563b806e45d968e8e9abd9b27bda",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0600",
+      "frame": 600,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000600.png",
+      "rgb_sha256": "91d2cbb01ce52f2ddd9711b332e82bca0633aaa5c50514139858893b4390d14a",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0605",
+      "frame": 605,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000605.png",
+      "rgb_sha256": "af892fbc75ee6e6c0f9593b348d2def7afc9f57d09dbb88c249c95e8b6d274ae",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0610",
+      "frame": 610,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000610.png",
+      "rgb_sha256": "44e23184171756ce90b68e923f5bf230ad57fd34eddbdf074f59c0cb1a09d9ac",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0615",
+      "frame": 615,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000615.png",
+      "rgb_sha256": "99eacaeaf531976af7cbfe501eb2a00405fe5ce6dacc5c274dd038f0c5b4f43b",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0620",
+      "frame": 620,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000620.png",
+      "rgb_sha256": "925ca093524613c64a7e8c640893095efa2644588b4e98964fdbc0161884f574",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0625",
+      "frame": 625,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000625.png",
+      "rgb_sha256": "c55808c2d90488a77233b645a09f89fd9f5817ccd1dff9ce1b6c9c8e18da4871",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0630",
+      "frame": 630,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000630.png",
+      "rgb_sha256": "6a54dff6296a11edf01faa55fb779e588b9b03313c276e17651c13b8a8d8eef8",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0635",
+      "frame": 635,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000635.png",
+      "rgb_sha256": "feb26277a79283d3af931708c4f438be140b8029e68f0e48a8d2aafbc07786e6",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0640",
+      "frame": 640,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000640.png",
+      "rgb_sha256": "efdbe920b5e690ff3e278834c56d72e52412733706ac3a76b6dc16848c87d58b",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0645",
+      "frame": 645,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000645.png",
+      "rgb_sha256": "9778f5b349a0ecb0990284ef4e2135e1c33a5a60b8c5bbed12700f1a186978db",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0650",
+      "frame": 650,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000650.png",
+      "rgb_sha256": "d9d55f48261b7540061a0acdcf344ea3945fd6b11164bbd5ea68a99aeb880430",
+      "fx": 721.5377
+    },
+    {
+      "id": "frame_0655",
+      "frame": 655,
+      "rgb": "kitti_data/2011_09_26/2011_09_26_drive_0117_sync/image_02/data/0000000655.png",
+      "rgb_sha256": "7cb127326e111c1faa78bcc2295ba3e3f9562794e5dbaa838b99b0fac62f8c9e",
+      "fx": 721.5377
+    }
+  ],
+  "models": {
+    "adapted_vitl": {
+      "kind": "ours",
+      "label": "Adapted ViT-L",
+      "backbone": "vitl",
+      "height": 378,
+      "width": 1246,
+      "weights": "released/mdp_518_vitl/weights_4"
+    },
+    "metric3d": {
+      "kind": "metric3d",
+      "label": "Metric3D V2 \u00b7 ViT-L \u00b7 616\u00d71064 padded",
+      "vendor": "outs/visual_comparison/vendor/Metric3D",
+      "weights": "outs/visual_comparison/checkpoints/metric_depth_vit_large_800k.pth",
+      "source": "https://github.com/YvanYin/Metric3D",
+      "source_commit": "eb5b6fac0dc155e4e52f576e304fbf11655ff339"
+    }
+  }
+}
