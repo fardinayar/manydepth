@@ -659,7 +659,9 @@ def infer_comparison(config, model_id, refresh=False):
     if spec.get('model_config'):
         signature['model_config_sha256'] = file_sha256(repo_path(spec['model_config']))
     if spec['kind'] == 'ours':
-        from_config = weights.parent.parent / 'config.yaml'
+        from_config = weights / 'config.yaml'
+        if not from_config.is_file():
+            from_config = weights.parent / 'config.yaml'
         signature['saved_config_sha256'] = file_sha256(from_config)
         signature['base_checkpoint_sha256'] = file_sha256(
             REPO_ROOT / 'checkpoints' / f'depth_anything_v2_{spec["backbone"]}.pth')
@@ -726,12 +728,13 @@ def render_comparison(config, model_ids=None):
                                                        config['display']['percentiles'])
             panels.append((spec['label'], (cmap(normalized)[..., :3] * 255).astype(np.uint8)))
             stats[sample['id']][key] = {'inverse_depth_display_range': limits}
-        rows = (len(panels) + 1) // 2
-        sheet = Image.new('RGB', (panel_w * 2, (panel_h+label_h) * rows + 80), 'white')
+        columns = 3 if len(panels) == 9 else 2
+        rows = (len(panels) + columns - 1) // columns
+        sheet = Image.new('RGB', (panel_w * columns, (panel_h+label_h) * rows + 80), 'white')
         draw = ImageDraw.Draw(sheet)
         draw.text((12, 8), sample['id'] + ' | ' + sample['split_line'], fill='black', font=font)
         for i, (label, pixels) in enumerate(panels):
-            x, y = i % 2 * panel_w, 44 + i // 2 * (panel_h+label_h)
+            x, y = i % columns * panel_w, 44 + i // columns * (panel_h+label_h)
             draw.text((x+12, y+6), label, fill='black', font=font)
             image = Image.fromarray(pixels).resize((panel_w, panel_h), Image.Resampling.BILINEAR)
             sheet.paste(image, (x, y+label_h))
@@ -752,16 +755,17 @@ def render_comparison(config, model_ids=None):
         html_rows.append(f'<section><h2>{html.escape(sample["id"])}</h2>'
             f'<a href="{sample["id"]}.png"><img loading="lazy" src="{sample["id"]}.png"></a>'
             f'<p><a href="{sample["id"]}.pdf">PDF</a> · {html.escape(sample["split_line"])}</p></section>')
-    contact = Image.new('RGB', (640*4, 490*((len(overview_images)+3)//4)), '#eeeeee')
+    contact_row_h = max(thumb.height for _, thumb in overview_images) + 32
+    contact = Image.new('RGB', (640*4, contact_row_h*((len(overview_images)+3)//4)), '#eeeeee')
     draw = ImageDraw.Draw(contact)
     for i, (name, thumb) in enumerate(overview_images):
-        x, y = i % 4 * 640, i // 4 * 490
+        x, y = i % 4 * 640, i // 4 * contact_row_h
         draw.text((x+10, y+5), name, fill='black', font=small_font)
         contact.paste(thumb, (x, y+25))
     contact.save(out / 'overview.jpg', quality=94)
     choices = ''.join(f'<label><input type="checkbox" checked value="{html.escape(k)}">'
                       f'{html.escape(config["models"][k]["label"])}</label> ' for k in models)
-    page = ('<!doctype html><meta charset="utf-8"><title>KITTI seven-model review</title>'
+    page = ('<!doctype html><meta charset="utf-8"><title>KITTI visual comparison</title>'
             '<style>body{font:16px system-ui;margin:24px;background:#eee}img{width:100%;max-width:1600px}'
             'label{display:inline-block;margin:8px}section{background:white;padding:16px;margin:24px 0}'
             'textarea{width:95%;height:80px}</style><h1>KITTI model comparison: 20 random test frames</h1>'

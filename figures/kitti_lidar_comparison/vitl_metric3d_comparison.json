@@ -1,0 +1,51 @@
+{
+  "protocol": "Camera-visible nearest LiDAR return per image pixel; predicted Z sampled at the same ray. Same supplied GPS/IMU poses and camera, LiDAR, and IMU calibration for both maps. No pose estimation, fitted transform, or depth rescaling.",
+  "selection": "Middle eligible six-frame window per held-out left-camera drive; maximum span 35 frame IDs. Figure shows the first, middle, and last drives in sorted order.",
+  "limitations": "Visible LiDAR support only; dynamic objects are included. Six sampled frames per clip; this does not evaluate a pose estimator or full mapping pipeline.",
+  "frames": 48,
+  "metric3d": {
+    "checkpoint_sha256": {
+      "/data/fardin/manydepth/outs/visual_comparison/checkpoints/metric_depth_vit_large_800k.pth": "15328ffc42b528b95f188687418f6f03b3f123eb34ccdbd686c112abbea6d972"
+    },
+    "input_hw": [
+      616,
+      1064
+    ],
+    "preprocessing": "Official hubconf.py aspect resize/pad/ImageNet transform",
+    "camera": "KITTI P_rect_02 focal length, official canonical-camera conversion",
+    "postprocessing": "Bilinear resize of metric depth and the release's 300 m cap"
+  },
+  "adapted_vitl": {
+    "input_hw": [
+      378,
+      1246
+    ],
+    "preprocessing": "PIL LANCZOS, ImageNet normalization",
+    "checkpoint_sha256": {
+      "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/depth.pth": "e2215936263323b128330608dbf7b632393cc3daf773b64cd768580a7930369e",
+      "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/encoder.pth": "addc8bdeb248e5e77b59f2663cb35ad95b9bbc80f644df1ade5b81b8e06127a0",
+      "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/pose.pth": "184134696e942a625655dc2f745d7c6d4724ffdff308e119ce243cfe5e562a74",
+      "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/pose_encoder.pth": "1ad659f977240360904514a28e1b2b628fdad304bb9edbaf8df710d319f39277",
+      "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/scheduler.pth": "df96c6ab10e5cfaa23d94a326a9681f98da8c1e6ff07a25030fec0e28f7d0970",
+      "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/training_state.pth": "2edb5c1c1a3bb3fa815245df2714ed7bb88e38d72f50811e583f2ae90b3d1e05"
+    },
+    "base_checkpoint_sha256": "a7ea19fa0ed99244e67b624c72b8580b7e9553043245905be58796a608eb9345",
+    "saved_config_sha256": "7277a3a5fed780c09bc3694eb767fdb31e2c0a3300830e32e07517e1b76d91b7"
+  },
+  "summary": {
+    "adapted_vitl": {
+      "paired_returns": 914094,
+      "pooled_paired_median_m": 0.6029397528110505,
+      "pooled_paired_p90_m": 3.9913687662839687,
+      "pooled_paired_rmse_m": 5.012588739284448,
+      "mean_clip_symmetric_nearest_neighbor_m": 0.6065259354259032
+    },
+    "metric3d_vitl": {
+      "paired_returns": 914094,
+      "pooled_paired_median_m": 0.3782508257642713,
+      "pooled_paired_p90_m": 3.5043235035767375,
+      "pooled_paired_rmse_m": 4.291974162831541,
+      "mean_clip_symmetric_nearest_neighbor_m": 0.5528330285904719
+    }
+  }
+}

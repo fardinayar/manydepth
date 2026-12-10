@@ -308,6 +308,14 @@
       "width": 1246,
       "weights": "outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4"
     },
+    "ours_vitl": {
+      "kind": "ours",
+      "label": "Ours · ViT-L · 378×1246",
+      "backbone": "vitl",
+      "height": 378,
+      "width": 1246,
+      "weights": "released/mdp_518_vitl/weights_4"
+    },
     "prodepth": {
       "kind": "prodepth",
       "label": "ProDepth · 192×640 · two frames",

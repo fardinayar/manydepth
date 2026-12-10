@@ -6,6 +6,12 @@
         0.18289785891771318
       ]
     },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.009587190765887498,
+        0.1873599827289582
+      ]
+    },
     "prodepth": {
       "inverse_depth_display_range": [
         0.41861070334911343,
@@ -48,6 +54,12 @@
       "inverse_depth_display_range": [
         0.011039359867572785,
         0.1651871544122696
+      ]
+    },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.008660889714956283,
+        0.16610363990068436
       ]
     },
     "prodepth": {
@@ -94,6 +106,12 @@
         0.18183380722999573
       ]
     },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.006751881306990981,
+        0.17754285424947738
+      ]
+    },
     "prodepth": {
       "inverse_depth_display_range": [
         0.3361583262681961,
@@ -136,6 +154,12 @@
       "inverse_depth_display_range": [
         0.014025426283478738,
         0.22930903345346454
+      ]
+    },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.01112613085657358,
+        0.24499504685401935
       ]
     },
     "prodepth": {
@@ -182,6 +206,12 @@
         0.17989703267812737
       ]
     },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.011546494141221046,
+        0.18409348011016857
+      ]
+    },
     "prodepth": {
       "inverse_depth_display_range": [
         0.4367529249191284,
@@ -224,6 +254,12 @@
       "inverse_depth_display_range": [
         0.005559193883091211,
         0.21182793706655506
+      ]
+    },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.0033333334140479565,
+        0.20992627263069155
       ]
     },
     "prodepth": {
@@ -270,6 +306,12 @@
         0.19189904272556307
       ]
     },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.0033333334140479565,
+        0.19378494083881379
+      ]
+    },
     "prodepth": {
       "inverse_depth_display_range": [
         0.21277454257011413,
@@ -312,6 +354,12 @@
       "inverse_depth_display_range": [
         0.0033690254762768737,
         0.31124801278114334
+      ]
+    },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.0033333334140479565,
+        0.31133379995822913
       ]
     },
     "prodepth": {
@@ -358,6 +406,12 @@
         0.16697384357452394
       ]
     },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.008127707429230214,
+        0.17223253160715105
+      ]
+    },
     "prodepth": {
       "inverse_depth_display_range": [
         0.43649240911006926,
@@ -400,6 +454,12 @@
       "inverse_depth_display_range": [
         0.012837469764053821,
         0.4138698041439057
+      ]
+    },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.009856158848851918,
+        0.41511956572532654
       ]
     },
     "prodepth": {
@@ -446,6 +506,12 @@
         0.1629843306541443
       ]
     },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.006496793730184436,
+        0.16556801915168765
+      ]
+    },
     "prodepth": {
       "inverse_depth_display_range": [
         0.31301570117473604,
@@ -488,6 +554,12 @@
       "inverse_depth_display_range": [
         0.012146985102444887,
         0.3173755830526352
+      ]
+    },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.0118150494992733,
+        0.30816874325275423
       ]
     },
     "prodepth": {
@@ -534,6 +606,12 @@
         0.17982028722763063
       ]
     },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.015184528455138206,
+        0.18785181581974034
+      ]
+    },
     "prodepth": {
       "inverse_depth_display_range": [
         0.6519634079933166,
@@ -576,6 +654,12 @@
       "inverse_depth_display_range": [
         0.035123181045055386,
         0.1885495802760125
+      ]
+    },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.03217281676828861,
+        0.18663389176130304
       ]
     },
     "prodepth": {
@@ -622,6 +706,12 @@
         0.16369710773229598
       ]
     },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.007692701173946262,
+        0.16616103827953338
+      ]
+    },
     "prodepth": {
       "inverse_depth_display_range": [
         0.3311308115720749,
@@ -664,6 +754,12 @@
       "inverse_depth_display_range": [
         0.01054564282298088,
         0.17249928295612332
+      ]
+    },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.008447386715561151,
+        0.18240817099809645
       ]
     },
     "prodepth": {
@@ -710,6 +806,12 @@
         0.16706846177577972
       ]
     },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.006978440256789327,
+        0.1667203831672668
+      ]
+    },
     "prodepth": {
       "inverse_depth_display_range": [
         0.341699166893959,
@@ -752,6 +854,12 @@
       "inverse_depth_display_range": [
         0.010615308098495008,
         0.16367387235164643
+      ]
+    },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.008645560536533594,
+        0.168764730989933
       ]
     },
     "prodepth": {
@@ -798,6 +906,12 @@
         0.17708082646131515
       ]
     },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.0033333334140479565,
+        0.18586260735988616
+      ]
+    },
     "prodepth": {
       "inverse_depth_display_range": [
         0.2471810120344162,
@@ -840,6 +954,12 @@
       "inverse_depth_display_range": [
         0.0033333334140479565,
         0.26986803114414215
+      ]
+    },
+    "ours_vitl": {
+      "inverse_depth_display_range": [
+        0.0033333334140479565,
+        0.26672197580337526
       ]
     },
     "prodepth": {

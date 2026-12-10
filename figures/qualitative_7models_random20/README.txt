@@ -1,16 +1,16 @@
-Seven-model KITTI visual comparison
+Eight-model KITTI visual comparison
 
 20 uniformly random test images; RNG seed 42; all 20 included.
 Frame identities and RGB SHA256 fingerprints were saved before inference.
 
 Open index.html for all individual sheets, or overview.jpg for the contact sheet.
-Each frame_XXX.png has RGB plus all seven methods; PDF versions embed the raster losslessly.
+Each frame_XXX.png has RGB plus all eight models in a 3×3 grid. PDF versions embed the raster losslessly.
 rgb/ contains copies of the original images. predictions/ contains unnormalized
 float32 inverse-depth arrays, exact model/checkpoint fingerprints and input settings.
 source/ records the shared runner and both Python environments. config.json is
 the full configuration, including frame paths and official model source revisions.
 
-Models: Ours ViT-B, ProDepth, Depth Anything V2 ViT-L, Metric3D V2 ViT-L,
+Models: Ours ViT-B, Ours ViT-L, ProDepth, Depth Anything V2 ViT-L, Metric3D V2 ViT-L,
 ManyDepth, UniDepth V2 ViT-L, Depth Pro 2 H+.
 
 Display: same colormap and independent full-image 2nd-98th percentile inverse-
@@ -23,7 +23,7 @@ The HTML checkboxes produce a model-ID list for selection. Re-render a subset
 using the existing shared entrypoint, e.g.
   outs/visual_comparison/venv/bin/python depth_predictions/vis.py \
     --config configs/evaluations/qualitative_7models_random20.json \
-    --action render --models ours prodepth depth_anything
+    --action render --models ours ours_vitl depth_anything
 This changes sheets only; all raw predictions are retained.
 
 All inference used GPUs 0 and 1. These newly selected random images replace the

@@ -1,0 +1,41 @@
+{
+  "protocol": "Camera-visible nearest LiDAR return per image pixel; predicted Z sampled at the same ray. Same supplied GPS/IMU poses and camera, LiDAR, and IMU calibration for both maps. No pose estimation, fitted transform, or depth rescaling.",
+  "selection": "Middle eligible six-frame window per held-out left-camera drive; maximum span 35 frame IDs. Figure shows the first, middle, and last drives in sorted order.",
+  "limitations": "Visible LiDAR support only; dynamic objects are included. Six sampled frames per clip; this does not evaluate a pose estimator or full mapping pipeline.",
+  "frames": 48,
+  "metric3d": {
+    "checkpoint_sha256": {
+      "/data/fardin/manydepth/outs/visual_comparison/checkpoints/metric_depth_vit_large_800k.pth": "15328ffc42b528b95f188687418f6f03b3f123eb34ccdbd686c112abbea6d972"
+    },
+    "input_hw": [
+      616,
+      1064
+    ],
+    "preprocessing": "Official hubconf.py aspect resize/pad/ImageNet transform",
+    "camera": "KITTI P_rect_02 focal length, official canonical-camera conversion",
+    "postprocessing": "Bilinear resize of metric depth and the release's 300 m cap"
+  },
+  "adapted_vitb": {
+    "input_hw": [
+      378,
+      1246
+    ],
+    "prediction": "outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/multi_eigen_benchmark_split.npy"
+  },
+  "summary": {
+    "adapted_vitb": {
+      "paired_returns": 914094,
+      "pooled_paired_median_m": 0.6086729988676693,
+      "pooled_paired_p90_m": 3.888953350867046,
+      "pooled_paired_rmse_m": 4.407632185978456,
+      "mean_clip_symmetric_nearest_neighbor_m": 0.5466824276278899
+    },
+    "metric3d_vitl": {
+      "paired_returns": 914094,
+      "pooled_paired_median_m": 0.3782508257642713,
+      "pooled_paired_p90_m": 3.5043235035767375,
+      "pooled_paired_rmse_m": 4.291974162831541,
+      "mean_clip_symmetric_nearest_neighbor_m": 0.5528330285904719
+    }
+  }
+}

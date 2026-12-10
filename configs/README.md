@@ -402,7 +402,7 @@ and the reproducibility bundle under `results/vitb_table2/`.
 
 `evaluations/qualitative_7models_random20.json` fixes 20 uniformly sampled frames
 from the 652-image improved-GT KITTI test split (NumPy default_rng seed 42).
-The selection was saved before inference. The seven models are ours (ViT-B),
+The selection was saved before inference. The eight models are ours (ViT-B and ViT-L),
 ProDepth, raw Depth Anything V2 (ViT-L), Metric3D V2 (ViT-L), ManyDepth,
 UniDepth V2 (ViT-L), and Depth Pro 2 (H+).
 
@@ -412,7 +412,7 @@ Use the existing shared visualization entrypoint with this config:
 CUDA_VISIBLE_DEVICES=0 MPLCONFIGDIR=/tmp/manydepth_matplotlib \
   outs/visual_comparison/venv/bin/python depth_predictions/vis.py \
   --config configs/evaluations/qualitative_7models_random20.json \
-  --action infer --model ours
+  --action infer --model ours_vitl
 
 MPLCONFIGDIR=/tmp/manydepth_matplotlib \
   outs/visual_comparison/venv/bin/python depth_predictions/vis.py \

@@ -1,0 +1,161 @@
+{
+  "prediction": "outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/multi_eigen_benchmark_split.npy",
+  "split": "splits/eigen_benchmark/test_files.txt",
+  "selection": "Middle eligible six-frame window per held-out left-camera drive; maximum span 35 frame IDs. Figure shows the first, middle, and last drives in sorted order.",
+  "protocol": "Camera-visible nearest LiDAR return per image pixel; predicted Z sampled at the same ray. Same supplied GPS/IMU poses and camera, LiDAR, and IMU calibration for both maps. No pose estimation, fitted transform, or depth rescaling.",
+  "lidar_camera_z_range_m": [
+    2.0,
+    80.0
+  ],
+  "voxel_size_m": 0.2,
+  "dense_display_pixel_stride": 6,
+  "limitations": "Visible LiDAR support only; dynamic objects are included. Six sampled frames per clip; this does not evaluate a pose estimator or full mapping pipeline.",
+  "clips": [
+    {
+      "paired_returns": 114917,
+      "paired_median_m": 0.2627311702479535,
+      "paired_p90_m": 2.32807010594238,
+      "paired_rmse_m": 2.4405448850184297,
+      "symmetric_mean_nearest_neighbor_m": 0.38058754383170246,
+      "camera_z_absrel": 0.03453228477920004,
+      "drive": "2011_09_26/2011_09_26_drive_0002_sync",
+      "frames": [
+        30,
+        33,
+        36,
+        39,
+        42,
+        45
+      ],
+      "shown": true
+    },
+    {
+      "paired_returns": 114915,
+      "paired_median_m": 0.470128264524409,
+      "paired_p90_m": 5.178496702583073,
+      "paired_rmse_m": 5.569023362692838,
+      "symmetric_mean_nearest_neighbor_m": 0.5612236621166247,
+      "camera_z_absrel": 0.0943760281641258,
+      "drive": "2011_09_26/2011_09_26_drive_0013_sync",
+      "frames": [
+        65,
+        70,
+        80,
+        85,
+        90,
+        95
+      ],
+      "shown": false
+    },
+    {
+      "paired_returns": 119695,
+      "paired_median_m": 0.3503199479972246,
+      "paired_p90_m": 2.3733513541968456,
+      "paired_rmse_m": 2.6598786787487207,
+      "symmetric_mean_nearest_neighbor_m": 0.3788155473985393,
+      "camera_z_absrel": 0.05570721156176014,
+      "drive": "2011_09_26/2011_09_26_drive_0020_sync",
+      "frames": [
+        36,
+        42,
+        45,
+        48,
+        51,
+        54
+      ],
+      "shown": false
+    },
+    {
+      "paired_returns": 115094,
+      "paired_median_m": 1.1596784562948343,
+      "paired_p90_m": 7.120268021422947,
+      "paired_rmse_m": 5.618042707246695,
+      "symmetric_mean_nearest_neighbor_m": 0.714501798690838,
+      "camera_z_absrel": 0.11684946190272075,
+      "drive": "2011_09_26/2011_09_26_drive_0027_sync",
+      "frames": [
+        42,
+        49,
+        56,
+        63,
+        70,
+        77
+      ],
+      "shown": true
+    },
+    {
+      "paired_returns": 118678,
+      "paired_median_m": 0.5464976686608305,
+      "paired_p90_m": 2.3029244461626655,
+      "paired_rmse_m": 2.641265675860215,
+      "symmetric_mean_nearest_neighbor_m": 0.3753868790578654,
+      "camera_z_absrel": 0.06397587446018185,
+      "drive": "2011_09_26/2011_09_26_drive_0046_sync",
+      "frames": [
+        50,
+        55,
+        60,
+        65,
+        70,
+        75
+      ],
+      "shown": false
+    },
+    {
+      "paired_returns": 116349,
+      "paired_median_m": 1.1391711508107891,
+      "paired_p90_m": 4.682272504745478,
+      "paired_rmse_m": 4.104086257023133,
+      "symmetric_mean_nearest_neighbor_m": 0.6729447048228288,
+      "camera_z_absrel": 0.09904353955912941,
+      "drive": "2011_09_26/2011_09_26_drive_0048_sync",
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "shown": false
+    },
+    {
+      "paired_returns": 100453,
+      "paired_median_m": 0.54118599082857,
+      "paired_p90_m": 1.9682407344150803,
+      "paired_rmse_m": 5.524920423025898,
+      "symmetric_mean_nearest_neighbor_m": 0.655993909632279,
+      "camera_z_absrel": 0.11257988863452008,
+      "drive": "2011_09_26/2011_09_26_drive_0052_sync",
+      "frames": [
+        22,
+        26,
+        28,
+        30,
+        32,
+        36
+      ],
+      "shown": false
+    },
+    {
+      "paired_returns": 113993,
+      "paired_median_m": 0.7345011405626076,
+      "paired_p90_m": 5.017447514668619,
+      "paired_rmse_m": 5.278730096269914,
+      "symmetric_mean_nearest_neighbor_m": 0.634005375472442,
+      "camera_z_absrel": 0.08631306804029373,
+      "drive": "2011_09_28/2011_09_28_drive_0002_sync",
+      "frames": [
+        39,
+        45,
+        48,
+        51,
+        54,
+        57
+      ],
+      "shown": true
+    }
+  ],
+  "pooled_paired_median_m": 0.6086729988676693,
+  "pooled_paired_p90_m": 3.888953350867046
+}

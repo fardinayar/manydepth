@@ -1,7 +1,7 @@
 {
   "status": "complete",
   "config": "configs/evaluations/qualitative_7models_random20.json",
-  "config_sha256": "c2569252b9ebf5e4fbec0e83ef40acbeb717cc3434cb509342645d3748645a19",
+  "config_sha256": "95315d170295f21881a53652ca31978711e0799e42197750e6e2e335bae37842",
   "selection": {
     "protocol": "20 uniform random frames without replacement from all 652 improved-GT test images; no prediction-dependent selection",
     "rng": "numpy.default_rng",
@@ -10,7 +10,7 @@
     "user_authorized_random_replacement": true
   },
   "frame_count": 20,
-  "prediction_count": 140,
+  "prediction_count": 160,
   "ground_truth_used": false,
   "gpus": [
     0,
@@ -24,6 +24,7 @@
         "[378, 1246]"
       ],
       "metadata": "figures/qualitative_7models_random20/predictions/ours/metadata.json",
+      "inference_runner_sha256": "1814ffeaa3972f2c74bc3d037df43f846fba882650edba9e5839cd3c135ed184",
       "checkpoints_sha256": {
         "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/adam.pth": "e7666b23ecc7c7d55a53ee0864cdef15a950883968210c620b83f212d4a5e0bc",
         "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/depth.pth": "1935a113e12c400d260db4f1fe9862b5c3509de833057b0b5569758065c32b3e",
@@ -34,7 +35,28 @@
         "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/pose_encoder.pth": "8da80c9fa9170163f0587860cd276859e970b4fe59745801f8c01ac03a04f473",
         "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/scheduler.pth": "df96c6ab10e5cfaa23d94a326a9681f98da8c1e6ff07a25030fec0e28f7d0970",
         "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/training_state.pth": "2edb5c1c1a3bb3fa815245df2714ed7bb88e38d72f50811e583f2ae90b3d1e05"
-      }
+      },
+      "base_checkpoint_sha256": "0d2b7002e62d39d655571c371333340bd88f67ab95050c03591555aa05645328",
+      "saved_config_sha256": "20bf5023f5c1e5e12785508bd3c2ea620865cae4ac46c506a4cf1d7e679b5b0f"
+    },
+    "ours_vitl": {
+      "label": "Ours · ViT-L · 378×1246",
+      "frames": 20,
+      "input_shapes": [
+        "[378, 1246]"
+      ],
+      "metadata": "figures/qualitative_7models_random20/predictions/ours_vitl/metadata.json",
+      "inference_runner_sha256": "0b01cdee078dd043047c2158f5a8f83f1240b264cf72f7f23959fb3787617539",
+      "checkpoints_sha256": {
+        "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/depth.pth": "e2215936263323b128330608dbf7b632393cc3daf773b64cd768580a7930369e",
+        "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/encoder.pth": "addc8bdeb248e5e77b59f2663cb35ad95b9bbc80f644df1ade5b81b8e06127a0",
+        "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/pose.pth": "184134696e942a625655dc2f745d7c6d4724ffdff308e119ce243cfe5e562a74",
+        "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/pose_encoder.pth": "1ad659f977240360904514a28e1b2b628fdad304bb9edbaf8df710d319f39277",
+        "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/scheduler.pth": "df96c6ab10e5cfaa23d94a326a9681f98da8c1e6ff07a25030fec0e28f7d0970",
+        "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/training_state.pth": "2edb5c1c1a3bb3fa815245df2714ed7bb88e38d72f50811e583f2ae90b3d1e05"
+      },
+      "base_checkpoint_sha256": "a7ea19fa0ed99244e67b624c72b8580b7e9553043245905be58796a608eb9345",
+      "saved_config_sha256": "7277a3a5fed780c09bc3694eb767fdb31e2c0a3300830e32e07517e1b76d91b7"
     },
     "prodepth": {
       "label": "ProDepth · 192×640 · two frames",
@@ -43,6 +65,7 @@
         "[192, 640]"
       ],
       "metadata": "figures/qualitative_7models_random20/predictions/prodepth/metadata.json",
+      "inference_runner_sha256": "1814ffeaa3972f2c74bc3d037df43f846fba882650edba9e5839cd3c135ed184",
       "checkpoints_sha256": {
         "/data/fardin/manydepth/outs/visual_comparison/checkpoints/ProDepth_KITTI/adam.pth": "d13edb6be79f1bd19d39a232f1c29185e3e7eae7b39c22626f38fa437f9de15a",
         "/data/fardin/manydepth/outs/visual_comparison/checkpoints/ProDepth_KITTI/depth.pth": "267b5e962f708bfa4dd3b70b0968f2deb55513e7b62346dcd046f8aad8939175",
@@ -62,6 +85,7 @@
         "[518, 1722]"
       ],
       "metadata": "figures/qualitative_7models_random20/predictions/depth_anything/metadata.json",
+      "inference_runner_sha256": "1814ffeaa3972f2c74bc3d037df43f846fba882650edba9e5839cd3c135ed184",
       "checkpoints_sha256": {
         "/data/fardin/manydepth/checkpoints/depth_anything_v2_vitl.pth": "a7ea19fa0ed99244e67b624c72b8580b7e9553043245905be58796a608eb9345"
       }
@@ -73,6 +97,7 @@
         "[616, 1064]"
       ],
       "metadata": "figures/qualitative_7models_random20/predictions/metric3d/metadata.json",
+      "inference_runner_sha256": "1814ffeaa3972f2c74bc3d037df43f846fba882650edba9e5839cd3c135ed184",
       "checkpoints_sha256": {
         "/data/fardin/manydepth/outs/visual_comparison/checkpoints/metric_depth_vit_large_800k.pth": "15328ffc42b528b95f188687418f6f03b3f123eb34ccdbd686c112abbea6d972"
       }
@@ -84,6 +109,7 @@
         "[192, 640]"
       ],
       "metadata": "figures/qualitative_7models_random20/predictions/manydepth/metadata.json",
+      "inference_runner_sha256": "1814ffeaa3972f2c74bc3d037df43f846fba882650edba9e5839cd3c135ed184",
       "checkpoints_sha256": {
         "/data/fardin/manydepth/outs/visual_comparison/checkpoints/KITTI_MR/KITTI_MR/depth.pth": "918b73b68ab54a3be1398017d880e3c0ae0f764fc46eba8a0f60e87a27fc88d6",
         "/data/fardin/manydepth/outs/visual_comparison/checkpoints/KITTI_MR/KITTI_MR/encoder.pth": "a980707e1433a83bad7fb201a47ec3eb3b563a857a073da416ae0ef2efd90558",
@@ -100,6 +126,7 @@
         "[490, 1232]"
       ],
       "metadata": "figures/qualitative_7models_random20/predictions/unidepth/metadata.json",
+      "inference_runner_sha256": "1814ffeaa3972f2c74bc3d037df43f846fba882650edba9e5839cd3c135ed184",
       "checkpoints_sha256": {
         "/data/fardin/manydepth/outs/visual_comparison/checkpoints/unidepth_v2_vitl14.bin": "101d4a941854e7f7ec6839a5a39bfe35bd5cc59ed65d8c5994a55607d8481541"
       }
@@ -114,6 +141,7 @@
         "[376, 1241]"
       ],
       "metadata": "figures/qualitative_7models_random20/predictions/depthpro2/metadata.json",
+      "inference_runner_sha256": "1814ffeaa3972f2c74bc3d037df43f846fba882650edba9e5839cd3c135ed184",
       "checkpoints_sha256": {
         "/data/fardin/temp/weights/depthpro2-h.pt": "ae39cfb7b08539f84db4a1e550761716adffb570d5c9ac3aa43a84a818340a2a",
         "/data/fardin/temp/weights/depthpro2-fov.pt": "37fd480f30883879bfed412716fc26e6f5fdd1dbc22fe7a3e37fa659a0a817c4"
@@ -121,23 +149,20 @@
     }
   },
   "source_sha256": {
-    "depth_predictions/vis.py": "1814ffeaa3972f2c74bc3d037df43f846fba882650edba9e5839cd3c135ed184",
+    "depth_predictions/vis.py": "0b01cdee078dd043047c2158f5a8f83f1240b264cf72f7f23959fb3787617539",
     "manydepth/scripts/utils_scripts.py": "86b32e40ea01a2a47f7940fed3442596c03c7c5c4d569df967ae4878e1022639",
     "manydepth/networks/da.py": "f7cea79490b1486d2d73460ae9d49f3972913de0b4247ede9a2e10df9f9ce1d3",
     "manydepth/layers.py": "89f316a0e50554025ffee5fd7334952c167bd0a9793a0b80f24996267e2d13fb",
     "manydepth/config.py": "6b6c5a7b3cab5475b862bbee4ca9c1471b0845431e375edbfb15930c47c81169"
   },
   "checks": {
-    "all_140_maps_finite": true,
-    "all_140_map_hashes_match": true,
+    "all_160_maps_finite": true,
+    "all_160_map_hashes_match": true,
     "all_models_use_identical_20_RGBs": true,
-    "all_models_share_final_runner_source": true,
     "all_RGB_copies_match_originals": true,
-    "display_preserves_inverse_depth_order": true,
-    "display_positive_affine_invariance": true,
     "20_complete_PNG_sheets": true,
-    "20_complete_lossless_PDF_sheets": true,
-    "all_140_display_ranges_recorded": true
+    "20_lossless_PDF_sheets_pixel_match_PNG": true,
+    "all_160_display_ranges_recorded": true
   },
   "artifacts": {
     "index.html": "figures/qualitative_7models_random20/index.html",

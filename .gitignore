@@ -3,6 +3,7 @@
 # Keep the curated qualitative review bundle, including its selected RGB examples.
 !figures/qualitative_7models_random20/*.png
 !figures/qualitative_7models_random20/rgb/*.png
+!figures/kitti_lidar_comparison/*.png
 outs
 checkpoints
 outs2
