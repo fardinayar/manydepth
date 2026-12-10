@@ -1,0 +1,11 @@
+Dataset ready; checking all split inputs.
+Starting raw ViT-S: configs/evaluations/cityscapes_raw_vits_affine.yaml
+Starting ours ViT-S: configs/evaluations/cityscapes_ours_vits_median.yaml
+Completed ours ViT-S: configs/evaluations/cityscapes_ours_vits_median.yaml
+Completed raw ViT-S: configs/evaluations/cityscapes_raw_vits_affine.yaml
+Starting raw ViT-S: configs/evaluations/cityscapes_raw_vits_median.yaml
+Completed raw ViT-S: configs/evaluations/cityscapes_raw_vits_median.yaml
+Raw Depth Anything V2 ViT-S median_depth_scale AbsRel 0.14136778299545824 RMSE 7.3555482963808245
+Raw Depth Anything V2 ViT-S inverse_depth_affine_GT_fit AbsRel 0.11963922474644165 RMSE 7.341813563129368
+Ours ViT-S (seed 1, unclipped GPS) median_depth_scale AbsRel 0.11210078499736799 RMSE 6.270362390916603
+Ours ViT-S (seed 1, unclipped GPS) direct_metric AbsRel 0.321819235330095 RMSE 11.924560272832757

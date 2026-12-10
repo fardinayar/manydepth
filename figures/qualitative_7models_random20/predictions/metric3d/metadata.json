@@ -1,0 +1,299 @@
+{
+  "kind": "metric3d",
+  "ground_truth_used": false,
+  "test_time_augmentation": false,
+  "preprocessing": "Official hubconf.py aspect resize/pad/ImageNet transform",
+  "input_hw": [
+    616,
+    1064
+  ],
+  "checkpoint_missing_training_only": [
+    "depth_model.encoder.mask_token"
+  ],
+  "camera": "KITTI P_rect_02 focal length, official canonical-camera conversion",
+  "model_id": "metric3d",
+  "torch_version": "2.6.0+cu124",
+  "cuda_visible_devices": "GPU-3bfe67ee-a8f5-a9a8-0e60-84f440e2c7aa",
+  "samples": [
+    {
+      "id": "frame_054",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.00808892771601677,
+      "max": 0.2450123131275177,
+      "prediction_sha256": "42d2ebbd1775163c131083468063162540599af60c7f5c4c86818def9eb82e36",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_056",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.00808892771601677,
+      "max": 0.20941157639026642,
+      "prediction_sha256": "1871594f92f6437bed7d34ad4ad59aa2559a7ac02de126ce53169cb94761257f",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_060",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.00808892771601677,
+      "max": 0.20553065836429596,
+      "prediction_sha256": "b291ac3d50ca9c84d4a91d7be3bdb1688ec2fec02658abf1b47be7dc1348c958",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_083",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.00808892771601677,
+      "max": 16.176868438720703,
+      "prediction_sha256": "bea8130c58f8b29cbbada7ac66f2805c4e0d3c1b34d640aae613d1da44485f01",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_129",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.00808892771601677,
+      "max": 0.21506242454051971,
+      "prediction_sha256": "13ade21cd5f7c88b8408b9b58343ead74daef30cb6ba26a830e47443c4d20ba6",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_275",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.00808892771601677,
+      "max": 0.21472617983818054,
+      "prediction_sha256": "139e3e80960ac3e58d9f3b0b2cb96a7e4fbb906b62780230200c5d3eab86143e",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_279",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.00808892771601677,
+      "max": 0.25872504711151123,
+      "prediction_sha256": "84dfdd64a7c2bdbe3a603f12566e7912bb7b52c07f37fff3794a67727334be77",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_293",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.00808892771601677,
+      "max": 0.39182373881340027,
+      "prediction_sha256": "456c0c0864068918e3f600c05ad33c0f79242de89fa37e6ef10766f0ae2266e4",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_333",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.00808892771601677,
+      "max": 0.19217440485954285,
+      "prediction_sha256": "65c2153cac12b7d7ef3ad9ad9f8d62ffda36d9cbabcfe161a2b338e8383340ce",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_338",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.00808892771601677,
+      "max": 0.46149811148643494,
+      "prediction_sha256": "9df11b026f88ac773b54bcf142ed0e9034682c39971b8d20adcf73a0e4fed4cc",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_415",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.00808892771601677,
+      "max": 0.18605293333530426,
+      "prediction_sha256": "ac78967f18171f4eaf832512182566c74f285ff4123716456d78834c6947ce33",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_446",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.00808892771601677,
+      "max": 0.4010348916053772,
+      "prediction_sha256": "dafbb2b5b961287f45a560f507aec5239cb60b91becaa3a2f1c749ddc4e70cc5",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_464",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.01734413392841816,
+      "max": 0.220185324549675,
+      "prediction_sha256": "5bc030be48671587ca6101ce30fb13f737d303f586544c5017144dda46a97929",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_474",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.03582270070910454,
+      "max": 0.24311670660972595,
+      "prediction_sha256": "2b0da853dded5e0904db40d3c7571bbbe29fb29bb982b9481a6ae227f6206e77",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_490",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.008135047741234303,
+      "max": 0.19771388173103333,
+      "prediction_sha256": "e7f0907731244541eb61ebe7d8370d51c2f2fcc31f430facf9f63066e3cf06d5",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_491",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.008135047741234303,
+      "max": 0.23333069682121277,
+      "prediction_sha256": "8649b5db35c0be78e9b2feabd0fdd798b6cccad6b23a45fda658575b7a4a6fa1",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_509",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.008135047741234303,
+      "max": 0.2031700313091278,
+      "prediction_sha256": "9b4b199d3333902faca0a6686b6a9954524ed3ecebdc6781b6d76f04df4ea526",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_546",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.008147857151925564,
+      "max": 0.25197625160217285,
+      "prediction_sha256": "232399721fe05bf2742aab0f071c58e1d5014803765a7ecae1d64619326a9ac1",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_547",
+      "shape": [
+        321,
+        1064
+      ],
+      "min": 0.008147857151925564,
+      "max": 0.20054267346858978,
+      "prediction_sha256": "81129bc50f56efae3035b9f00c166d562253e606f153310533ec477e18f60815",
+      "input_hw": [
+        616,
+        1064
+      ]
+    },
+    {
+      "id": "frame_628",
+      "shape": [
+        322,
+        1064
+      ],
+      "min": 0.00811256654560566,
+      "max": 0.3434440791606903,
+      "prediction_sha256": "89db80b2b464d37993b394a8d03e91325bc73d31e57cd4639e3de849f251c5d0",
+      "input_hw": [
+        616,
+        1064
+      ]
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "kind": "manydepth",
+  "ground_truth_used": false,
+  "test_time_augmentation": false,
+  "input_hw": [
+    192,
+    640
+  ],
+  "source_frames": [
+    0,
+    -1
+  ],
+  "strict_checkpoint_load": true,
+  "preprocessing": "Official KITTI dataset, normalized KITTI intrinsics at scale 2",
+  "depth_binning": "linear",
+  "num_depth_bins": 96,
+  "model_id": "manydepth",
+  "torch_version": "2.6.0+cu124",
+  "cuda_visible_devices": "GPU-5d3fe86d-9463-aba5-95e5-f338c6acdbb3",
+  "samples": [
+    {
+      "id": "frame_054",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.2672894597053528,
+      "max": 7.3415117263793945,
+      "prediction_sha256": "c04c0ecac88cf6e57add62ce2496a9f3cbf0ab1deb25d53ea3c5fe165f175113",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_056",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.3132803738117218,
+      "max": 6.516661643981934,
+      "prediction_sha256": "226b0f4506b36db2b6c9529b60d30b4b29427dbc42c43dcba6fa5cfe43d9b652",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_060",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.24681751430034637,
+      "max": 6.681580543518066,
+      "prediction_sha256": "103b7c603d253fd1d279b7eea0b1fed886b40408d50e37efb2faafbaf5ee7c05",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_083",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.23620390892028809,
+      "max": 7.945984840393066,
+      "prediction_sha256": "cbf8897aa4e21848d24cd483008f4d0129dd453a928e3ec386440a20cdc75b6e",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_129",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.17812880873680115,
+      "max": 7.716405868530273,
+      "prediction_sha256": "13c3fd71fd4fcf5ba84a5cc07948acaec30c7cbab075b34c8a5e0b4aa4506e42",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_275",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.1441347599029541,
+      "max": 7.07700777053833,
+      "prediction_sha256": "d9a975c985f51d349f1d6b5d3027edfecdd89c5e8fd07f387d5d13720737f4cf",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_279",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.1271999180316925,
+      "max": 7.695034980773926,
+      "prediction_sha256": "b5a3f41b3172b600f70abdfd0094137fa5362dc04ffad0057da3d31905798d1b",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_293",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.19626747071743011,
+      "max": 9.999848365783691,
+      "prediction_sha256": "4dcafcecd60df083e4377abce4939f9a11de000e85093785a62c02383a7f8b98",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_333",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.3260917067527771,
+      "max": 5.880739212036133,
+      "prediction_sha256": "256116697e52010a9cd2a570964b89ae0a362d5d703fd96b7a260a3eb12d84f6",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_338",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.20830918848514557,
+      "max": 10.0,
+      "prediction_sha256": "1d39468fdfa1fa28a89965e01bb88703312333f99be8f11b10007080f47345a3",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_415",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.08713223040103912,
+      "max": 6.381501197814941,
+      "prediction_sha256": "138771984d1cf43e73f3a1abfcdbefac8a0b4314fbb9303742853f087c86367a",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_446",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.2495536357164383,
+      "max": 9.362003326416016,
+      "prediction_sha256": "be8f2a1dd843ffd46b1a019e0d3a149b4cfa152755f8c1311faa95d0be70870d",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_464",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.6797716021537781,
+      "max": 6.226337432861328,
+      "prediction_sha256": "cc3738a4862adbefd60447c67be352f0ab22cafdcf861fb60da4306bce17a53c",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_474",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 1.033614993095398,
+      "max": 6.482772350311279,
+      "prediction_sha256": "e754ec58c94574a9a32cbb82d05e96fb5205cbd419c1f65c649e00857f94359d",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_490",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.1726723313331604,
+      "max": 6.273143291473389,
+      "prediction_sha256": "e89bd81374aabee2d40e421c210c42fdab958d45af8998347ccb6be0ba6bcd93",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_491",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.12159200012683868,
+      "max": 7.305514812469482,
+      "prediction_sha256": "118b391d9902790721db1fef9046a2a4408bf2ca67f4b02ef32c446e16f95c5f",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_509",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.14896491169929504,
+      "max": 6.285715579986572,
+      "prediction_sha256": "9112a567b638fc5f41bac217ec47e5c2a8d72028d331bd8fee4f50ef58a1e6de",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_546",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.1243954598903656,
+      "max": 8.531445503234863,
+      "prediction_sha256": "0fe7bcb6015c5a54d6af878fa98042c7b328dd5bcfeee13ed6bad7433fa5e155",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_547",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.13364189863204956,
+      "max": 6.75253438949585,
+      "prediction_sha256": "b78ff9b8ef021e405ba327a78fe2cdbcdcd4dafadec21a722d069f7ab59a941c",
+      "input_hw": [
+        192,
+        640
+      ]
+    },
+    {
+      "id": "frame_628",
+      "shape": [
+        192,
+        640
+      ],
+      "min": 0.1284569352865219,
+      "max": 7.427850723266602,
+      "prediction_sha256": "9fff48b5eaaf69ddc2fd46d97ad0b097c77ff83f06254603b3eb4fc1418feb52",
+      "input_hw": [
+        192,
+        640
+      ]
+    }
+  ]
+}

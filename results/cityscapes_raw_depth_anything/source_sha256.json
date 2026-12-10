@@ -1,0 +1,13 @@
+{
+  "manydepth/evaluate_depth_mda.py": "70380fd63d7b46bbac923bec2c7d911245774f6a238e1f2e915d482531c6185a",
+  "manydepth/datasets/cityscapes_evaldataset.py": "86748662f8686c33555cf5b3183c3e421180baffc528e2f534855b2c5522a794",
+  "manydepth/datasets/mono_dataset.py": "350892cbfeca016a17ba10933a20bde55d0feca0eba3559f56892cfa45cb5349",
+  "manydepth/networks/da.py": "f7cea79490b1486d2d73460ae9d49f3972913de0b4247ede9a2e10df9f9ce1d3",
+  "manydepth/layers.py": "89f316a0e50554025ffee5fd7334952c167bd0a9793a0b80f24996267e2d13fb",
+  "manydepth/options.py": "19ab6000351af878ae7c09fa10ced2921df879b1e93ce4cbcfb1cb2086b64f75",
+  "manydepth/config.py": "6b6c5a7b3cab5475b862bbee4ca9c1471b0845431e375edbfb15930c47c81169",
+  "configs/base.yaml": "bac968aef25eea5ad03c6e82797b6d78e8ac10dfa7ea65571fb89d99a6d25de9",
+  "configs/evaluations/cityscapes_raw_vits_affine.yaml": "2940492b14114344ec671fe396d637f8de3b6186aa7204d13675885184811a6e",
+  "configs/evaluations/cityscapes_raw_vits_median.yaml": "199bfc8f09f55f71e86cdb2d4999a4a58debdbce14a3b6eac81e0e8449a58b90",
+  "configs/evaluations/cityscapes_ours_vits_median.yaml": "702b5beaabee1c2c9a0b82483275bdf5c7c86192f7d2d23eb455990840eb3fd8"
+}

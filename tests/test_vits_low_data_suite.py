@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 
 from manydepth.config import TrainConfig, load_yaml_with_extends
@@ -53,8 +54,15 @@ class VitsLowDataTests(unittest.TestCase):
                          'outs/vits_gps_clipping/vits_gps_without_clipping_seed1/preflight.json')
 
     def test_existing_queue_accepts_the_plan_and_excludes_gpu_two(self):
-        accepted = subprocess.run(['bash', 'ablation.sh', '--suite', str(FOLDER/'plan.json'),
-                                   '--validate-only'], capture_output=True, text=True, timeout=30)
+        # Test the current queue's config/GPU policy. Completed runs retain
+        # their original frozen source hashes for snapshot reproduction.
+        current_plan = dict(self.plan)
+        current_plan['source_sha256'] = {}
+        with tempfile.TemporaryDirectory() as temporary:
+            filename = Path(temporary)/'plan.json'
+            filename.write_text(json.dumps(current_plan))
+            accepted = subprocess.run(['bash', 'ablation.sh', '--suite', str(filename),
+                                       '--validate-only'], capture_output=True, text=True, timeout=30)
         self.assertEqual(accepted.returncode, 0, accepted.stderr)
         self.assertEqual(len(accepted.stdout.splitlines()), 5)
         self.assertEqual(self.plan['allowed_gpu_indices'], [0, 1])

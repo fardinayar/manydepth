@@ -1,0 +1,24 @@
+# Frozen Depth Anything V2 ViT-S, with inverse-depth scale-and-shift evaluation.
+# Stage mono_encoder.pth and mono_depth.pth from the official raw checkpoint.
+# This first pass also saves raw predictions for the median-only comparison.
+extends: ../base.yaml
+model_name: raw_depth_anything_v2_vits_cityscapes
+log_dir: outs/cityscapes_raw_depth_anything
+load_weights_folder: outs/cityscapes_raw_depth_anything/vits_182x630
+data_path: outs/cityscapes_raw_depth_anything/data/cityscapes
+depth_anything_encoder: vits
+height: 182
+width: 630
+batch_size: 2
+num_workers: 2
+no_lora: true
+use_cls_scale_shift: false
+eval_split: cityscapes
+eval_teacher: true
+ext_disp_to_eval: null
+disable_median_scaling: false
+pred_depth_scale_factor: 1.0
+eval_eigen_to_benchmark: false
+save_pred_disps: true
+no_cuda: false
+no_eval: false

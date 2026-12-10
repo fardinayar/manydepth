@@ -1,0 +1,435 @@
+{
+  "state": "complete",
+  "created_utc": "2026-12-09T15:35:53.432449+00:00",
+  "results_available": true,
+  "model": "Raw pretrained Depth Anything V2 ViT-S; no adaptation or learned alignment head",
+  "model_input_height_width": [
+    182,
+    630
+  ],
+  "test_images": 1525,
+  "preferred_physical_gpu": 0,
+  "allowed_gpu_indices": [
+    0,
+    1
+  ],
+  "dataset_root": "outs/cityscapes_raw_depth_anything/data/cityscapes",
+  "required_dataset_layout": [
+    "leftImg8bit/test/<city>/<frame>_leftImg8bit.png",
+    "camera/test/<city>/<frame>_camera.json"
+  ],
+  "ground_truth_cache": "splits/cityscapes/gt_depths/<index>_depth.npy",
+  "ground_truth_download": "https://storage.googleapis.com/niantic-lon-static/research/manydepth/gt_depths_cityscapes.zip",
+  "alignment": {
+    "primary": "One per-image GT median scale applied to raw predicted depth; no shift fit.",
+    "secondary": "Separate diagnostic: per-image GT inverse-depth least-squares scale-and-shift fit; not an upper bound on depth metrics.",
+    "unscaled_output": "Native relative units; not a calibrated metric-depth baseline."
+  },
+  "crop_and_mask": {
+    "image_input": "Keep top 3/4 of the original RGB before network resize.",
+    "gt_and_prediction": "Keep top 3/4 of GT; resize disparity to that size; crop [256:,192:1856].",
+    "gt_mask": "0.001 < gt_depth < 80 metres",
+    "predicted_depth_clip_m": [
+      0.001,
+      80.0
+    ],
+    "gt_native_shape": [
+      1024,
+      2048
+    ],
+    "evaluated_crop_shape": [
+      512,
+      1664
+    ]
+  },
+  "configs": {
+    "configs/evaluations/cityscapes_raw_vits_affine.yaml": {
+      "data_path": "outs/cityscapes_raw_depth_anything/data/cityscapes",
+      "log_dir": "outs/cityscapes_raw_depth_anything",
+      "model_name": "raw_depth_anything_v2_vits_cityscapes",
+      "split": "eigen_zhou",
+      "dataset": "kitti",
+      "png": true,
+      "height": 182,
+      "width": 630,
+      "disparity_smoothness": 0.0001,
+      "scales": [
+        0
+      ],
+      "max_depth": 300.0,
+      "frame_ids": [
+        0,
+        -1,
+        1
+      ],
+      "batch_size": 2,
+      "learning_rate": 0.0001,
+      "num_epochs": 5,
+      "pytorch_random_seed": null,
+      "max_grad_norm": 10,
+      "warmup_steps": 500,
+      "pose_weights_init": "pretrained",
+      "no_lora": true,
+      "no_consistency_loss": false,
+      "no_loss_dynamic_weight": false,
+      "ignore_high_low_loss_pixels": true,
+      "consistency_disp_margin": 0.05,
+      "consistency_patch_size": [
+        32,
+        32
+      ],
+      "consistency_global_ssi": false,
+      "consistency_global_ssi_weight": 1.0,
+      "no_cuda": false,
+      "num_workers": 2,
+      "load_weights_folder": "outs/cityscapes_raw_depth_anything/vits_182x630",
+      "mono_weights_folder": null,
+      "models_to_load": [
+        "encoder",
+        "depth",
+        "pose_encoder",
+        "pose"
+      ],
+      "log_frequency": 50,
+      "save_frequency": 1,
+      "save_intermediate_models": false,
+      "disable_median_scaling": false,
+      "pred_depth_scale_factor": 1.0,
+      "ext_disp_to_eval": null,
+      "eval_split": "cityscapes",
+      "save_pred_disps": true,
+      "no_eval": false,
+      "eval_eigen_to_benchmark": false,
+      "eval_teacher": true,
+      "eval_after_each_epoch": true,
+      "depth_anything_encoder": "vits",
+      "depth_anything_checkpoint_dir": "checkpoints",
+      "encoder_lr_coef": 1,
+      "encoder_token_lr_coef": 0.0,
+      "g2s": true,
+      "gps_loss_variant": "robust_log",
+      "gps_filter_low_motion": true,
+      "gps_log_residual_clip": 5.0,
+      "g2s_weight_factor": 4,
+      "data_percent": 100.0,
+      "pose_from_scratch": false,
+      "gradient_accumulation_steps": 1,
+      "lora_encoder_rank": 16,
+      "lora_encoder_alpha": 16,
+      "lora_encoder_targets": [
+        "mlp"
+      ],
+      "lora_decoder_rank": 16,
+      "lora_decoder_alpha": 16,
+      "lora_dropout": 0.1,
+      "use_cls_scale_shift": false,
+      "train_cls_token": null,
+      "isolate_cls_head_rng": false,
+      "dataloader_seed": null,
+      "cosine_min_lr_factor": 0.01,
+      "pose_encoder_num_layers": 18
+    },
+    "configs/evaluations/cityscapes_raw_vits_median.yaml": {
+      "data_path": "outs/cityscapes_raw_depth_anything/data/cityscapes",
+      "log_dir": "outs/cityscapes_raw_depth_anything",
+      "model_name": "raw_depth_anything_v2_vits_cityscapes",
+      "split": "eigen_zhou",
+      "dataset": "kitti",
+      "png": true,
+      "height": 182,
+      "width": 630,
+      "disparity_smoothness": 0.0001,
+      "scales": [
+        0
+      ],
+      "max_depth": 300.0,
+      "frame_ids": [
+        0,
+        -1,
+        1
+      ],
+      "batch_size": 2,
+      "learning_rate": 0.0001,
+      "num_epochs": 5,
+      "pytorch_random_seed": null,
+      "max_grad_norm": 10,
+      "warmup_steps": 500,
+      "pose_weights_init": "pretrained",
+      "no_lora": true,
+      "no_consistency_loss": false,
+      "no_loss_dynamic_weight": false,
+      "ignore_high_low_loss_pixels": true,
+      "consistency_disp_margin": 0.05,
+      "consistency_patch_size": [
+        32,
+        32
+      ],
+      "consistency_global_ssi": false,
+      "consistency_global_ssi_weight": 1.0,
+      "no_cuda": false,
+      "num_workers": 2,
+      "load_weights_folder": "outs/cityscapes_raw_depth_anything/vits_182x630",
+      "mono_weights_folder": null,
+      "models_to_load": [
+        "encoder",
+        "depth",
+        "pose_encoder",
+        "pose"
+      ],
+      "log_frequency": 50,
+      "save_frequency": 1,
+      "save_intermediate_models": false,
+      "disable_median_scaling": false,
+      "pred_depth_scale_factor": 1.0,
+      "ext_disp_to_eval": "outs/cityscapes_raw_depth_anything/vits_182x630/teacher_cityscapes_split.npy",
+      "eval_split": "cityscapes",
+      "save_pred_disps": true,
+      "no_eval": false,
+      "eval_eigen_to_benchmark": false,
+      "eval_teacher": false,
+      "eval_after_each_epoch": true,
+      "depth_anything_encoder": "vits",
+      "depth_anything_checkpoint_dir": "checkpoints",
+      "encoder_lr_coef": 1,
+      "encoder_token_lr_coef": 0.0,
+      "g2s": true,
+      "gps_loss_variant": "robust_log",
+      "gps_filter_low_motion": true,
+      "gps_log_residual_clip": 5.0,
+      "g2s_weight_factor": 4,
+      "data_percent": 100.0,
+      "pose_from_scratch": false,
+      "gradient_accumulation_steps": 1,
+      "lora_encoder_rank": 16,
+      "lora_encoder_alpha": 16,
+      "lora_encoder_targets": [
+        "mlp"
+      ],
+      "lora_decoder_rank": 16,
+      "lora_decoder_alpha": 16,
+      "lora_dropout": 0.1,
+      "use_cls_scale_shift": false,
+      "train_cls_token": null,
+      "isolate_cls_head_rng": false,
+      "dataloader_seed": null,
+      "cosine_min_lr_factor": 0.01,
+      "pose_encoder_num_layers": 18
+    },
+    "configs/evaluations/cityscapes_ours_vits_median.yaml": {
+      "data_path": "outs/cityscapes_raw_depth_anything/data/cityscapes",
+      "log_dir": "outs/cityscapes_raw_depth_anything",
+      "model_name": "ours_vits_cityscapes",
+      "split": "eigen_zhou",
+      "dataset": "kitti",
+      "png": true,
+      "height": 182,
+      "width": 630,
+      "disparity_smoothness": 0.0001,
+      "scales": [
+        0
+      ],
+      "max_depth": 300.0,
+      "frame_ids": [
+        0,
+        -1,
+        1
+      ],
+      "batch_size": 2,
+      "learning_rate": 0.0001,
+      "num_epochs": 5,
+      "pytorch_random_seed": 1,
+      "max_grad_norm": 10,
+      "warmup_steps": 500,
+      "pose_weights_init": "scratch",
+      "no_lora": false,
+      "no_consistency_loss": false,
+      "no_loss_dynamic_weight": false,
+      "ignore_high_low_loss_pixels": true,
+      "consistency_disp_margin": 0.05,
+      "consistency_patch_size": [
+        32,
+        32
+      ],
+      "consistency_global_ssi": false,
+      "consistency_global_ssi_weight": 1.0,
+      "no_cuda": false,
+      "num_workers": 2,
+      "load_weights_folder": "outs/cityscapes_raw_depth_anything/ours_vits_182x630",
+      "mono_weights_folder": null,
+      "models_to_load": [
+        "encoder",
+        "depth",
+        "pose_encoder",
+        "pose"
+      ],
+      "log_frequency": 100,
+      "save_frequency": 5,
+      "save_intermediate_models": false,
+      "disable_median_scaling": false,
+      "pred_depth_scale_factor": 1.0,
+      "ext_disp_to_eval": null,
+      "eval_split": "cityscapes",
+      "save_pred_disps": true,
+      "no_eval": false,
+      "eval_eigen_to_benchmark": false,
+      "eval_teacher": false,
+      "eval_after_each_epoch": true,
+      "depth_anything_encoder": "vits",
+      "depth_anything_checkpoint_dir": "checkpoints",
+      "encoder_lr_coef": 1,
+      "encoder_token_lr_coef": 0.0,
+      "g2s": true,
+      "gps_loss_variant": "robust_log",
+      "gps_filter_low_motion": true,
+      "gps_log_residual_clip": null,
+      "g2s_weight_factor": 4,
+      "data_percent": 100.0,
+      "pose_from_scratch": false,
+      "gradient_accumulation_steps": 1,
+      "lora_encoder_rank": 16,
+      "lora_encoder_alpha": 16,
+      "lora_encoder_targets": [
+        "mlp"
+      ],
+      "lora_decoder_rank": 16,
+      "lora_decoder_alpha": 16,
+      "lora_dropout": 0.1,
+      "use_cls_scale_shift": true,
+      "train_cls_token": true,
+      "isolate_cls_head_rng": true,
+      "dataloader_seed": 1,
+      "cosine_min_lr_factor": 0.01,
+      "pose_encoder_num_layers": 18
+    }
+  },
+  "raw_weight_audit": {
+    "encoder_tensor_count": 175,
+    "decoder_tensor_count": 64,
+    "all_tensors_equal_official_checkpoint": true,
+    "all_tensors_finite": true,
+    "lora_or_alignment_head_tensors": 0
+  },
+  "files_sha256": {
+    "checkpoints/depth_anything_v2_vits.pth": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+    "manydepth/evaluate_depth_mda.py": "70380fd63d7b46bbac923bec2c7d911245774f6a238e1f2e915d482531c6185a",
+    "manydepth/datasets/cityscapes_evaldataset.py": "86748662f8686c33555cf5b3183c3e421180baffc528e2f534855b2c5522a794",
+    "manydepth/datasets/mono_dataset.py": "350892cbfeca016a17ba10933a20bde55d0feca0eba3559f56892cfa45cb5349",
+    "splits/cityscapes/test_files.txt": "e70c04ba9d091d11b4dc25de78ec8d33212081c72e641ce3c42aab1a07331daa",
+    "outs/cityscapes_raw_depth_anything/vits_182x630/mono_encoder.pth": "1dcd477469451bf9de80de0bdedce6e06f8f335ff2ff8bfee1c2798fb30de50f",
+    "outs/cityscapes_raw_depth_anything/vits_182x630/mono_depth.pth": "c5c345c49590568fb2a86672956067c1ee8184b44ac05c6686afb9ce912495cf",
+    "configs/evaluations/cityscapes_raw_vits_affine.yaml": "2940492b14114344ec671fe396d637f8de3b6186aa7204d13675885184811a6e",
+    "configs/evaluations/cityscapes_raw_vits_median.yaml": "199bfc8f09f55f71e86cdb2d4999a4a58debdbce14a3b6eac81e0e8449a58b90",
+    "outs/cityscapes_raw_depth_anything/ours_vits_182x630/encoder.pth": "cbbfa8abd69f17154bf01c31daf5634bf0a849de0ace2d83f24334a8287ec563",
+    "outs/cityscapes_raw_depth_anything/ours_vits_182x630/depth.pth": "608bf754bd401afcca5ead298d446e87e76b573bc0ccbd51d035c88d4398ecca",
+    "outs/cityscapes_raw_depth_anything/ours_vits_182x630/training_config.yaml": "829f25ee1bc201542f23001fa18548f4cf4ccd20c78ba78562182ff2595e6ece",
+    "configs/evaluations/cityscapes_ours_vits_median.yaml": "702b5beaabee1c2c9a0b82483275bdf5c7c86192f7d2d23eb455990840eb3fd8"
+  },
+  "updated_utc": "2026-12-09T16:53:30Z",
+  "legacy_camera_layout": "camera_trainvaltest/camera/test/<city>/<frame>_camera.json",
+  "sequence_archive_required_for_single_frame": false,
+  "download_authorized": true,
+  "account_status": "User supplied working credentials; authenticated successfully. Credentials and session cookies stay only in downloader process memory.",
+  "ground_truth_status": "ready",
+  "ground_truth": {
+    "state": "ready",
+    "source": "https://storage.googleapis.com/niantic-lon-static/research/manydepth/gt_depths_cityscapes.zip",
+    "download_bytes": 2593244162,
+    "archive_sha256": "42932b6e4c9a8d9ccf277fb07bb755a433ef17dec2b09eb07e9dfdfed6e88566",
+    "depth_maps": 1525,
+    "extracted_bytes": 25585449600,
+    "sampled_shapes": [
+      [
+        1024,
+        2048
+      ]
+    ],
+    "sampled_dtypes": [
+      "float64"
+    ],
+    "gt_directory": "splits/cityscapes/gt_depths",
+    "checked_utc": "2026-12-09T15:50:18.391343+00:00",
+    "sampled_indices": [
+      0,
+      1,
+      762,
+      1524
+    ]
+  },
+  "setup_validation": {
+    "tests_passed": 86,
+    "raw_encoder_and_decoder_equal_official_checkpoint": true,
+    "raw_weight_tensors_finite": true,
+    "raw_lora_or_cls_alignment_tensors": 0,
+    "dataset_single_frame_without_sequence_archive_tested": true,
+    "canonical_and_legacy_camera_layouts_tested": true,
+    "real_cityscapes_inference_completed": true
+  },
+  "download_status": "outs/cityscapes_raw_depth_anything/data/download_status.json",
+  "matched_ours_control": {
+    "config": "configs/evaluations/cityscapes_ours_vits_median.yaml",
+    "original_checkpoint": "/ehsan/fardin/manydepth_runs/vits_gps_clipping_20261208/vits_gps_without_clipping_seed1/models/weights_4",
+    "evaluation_folder": "outs/cityscapes_raw_depth_anything/ours_vits_182x630",
+    "training_recipe": "Selected ViT-S seed-1 checkpoint: GPS log loss with low-motion gate, no residual clipping",
+    "input_height_width": [
+      182,
+      630
+    ],
+    "median_scaling": true,
+    "note": "New matched re-evaluation; do not treat historical paper Cityscapes scores as reproduced until checked."
+  },
+  "results_json": "results/cityscapes_raw_depth_anything/results.json",
+  "dataset_validation": "All 1,525 image/camera/GT headers validated in exact split order",
+  "official_packages": {
+    "camera_trainvaltest.zip": {
+      "package_id": 8,
+      "path": "/ehsan/fardin/manydepth_runs/cityscapes_raw_depth_anything_20261209/archives/camera_trainvaltest.zip",
+      "bytes": 1947737,
+      "sha256": "79a698c52e1ef5a8d481cb9344ea4f5e19f6332dcd4791a10dfc1e6a4a4b0ed4",
+      "official_source": "https://www.cityscapes-dataset.com/file-handling/?packageID=8"
+    },
+    "leftImg8bit_trainvaltest.zip": {
+      "package_id": 3,
+      "path": "/ehsan/fardin/manydepth_runs/cityscapes_raw_depth_anything_20261209/archives/leftImg8bit_trainvaltest.zip",
+      "bytes": 11592327197,
+      "sha256": "3ccff9ac1fa1d80a6a064407e589d747ed0657aac7dc495a4403ae1235a37525",
+      "official_source": "https://www.cityscapes-dataset.com/file-handling/?packageID=3"
+    }
+  },
+  "evaluation_source_sha256": {
+    "manydepth/evaluate_depth_mda.py": "70380fd63d7b46bbac923bec2c7d911245774f6a238e1f2e915d482531c6185a",
+    "manydepth/datasets/cityscapes_evaldataset.py": "86748662f8686c33555cf5b3183c3e421180baffc528e2f534855b2c5522a794",
+    "manydepth/datasets/mono_dataset.py": "350892cbfeca016a17ba10933a20bde55d0feca0eba3559f56892cfa45cb5349",
+    "manydepth/networks/da.py": "f7cea79490b1486d2d73460ae9d49f3972913de0b4247ede9a2e10df9f9ce1d3",
+    "manydepth/layers.py": "89f316a0e50554025ffee5fd7334952c167bd0a9793a0b80f24996267e2d13fb",
+    "manydepth/options.py": "19ab6000351af878ae7c09fa10ced2921df879b1e93ce4cbcfb1cb2086b64f75",
+    "manydepth/config.py": "6b6c5a7b3cab5475b862bbee4ca9c1471b0845431e375edbfb15930c47c81169",
+    "configs/base.yaml": "bac968aef25eea5ad03c6e82797b6d78e8ac10dfa7ea65571fb89d99a6d25de9",
+    "configs/evaluations/cityscapes_raw_vits_affine.yaml": "2940492b14114344ec671fe396d637f8de3b6186aa7204d13675885184811a6e",
+    "configs/evaluations/cityscapes_raw_vits_median.yaml": "199bfc8f09f55f71e86cdb2d4999a4a58debdbce14a3b6eac81e0e8449a58b90",
+    "configs/evaluations/cityscapes_ours_vits_median.yaml": "702b5beaabee1c2c9a0b82483275bdf5c7c86192f7d2d23eb455990840eb3fd8"
+  },
+  "validation": {
+    "raw_median_and_affine_predictions_bit_identical": true,
+    "raw_prediction_sha256": "00e042e9b7c4d2e25bff9085e84d6b11e394b02b8b512d987cef40c17b63e759",
+    "all_native_predictions_shape": [
+      1525,
+      182,
+      630
+    ],
+    "all_native_predictions_finite_positive": true,
+    "all_four_error_arrays_shape": [
+      1525,
+      7
+    ],
+    "all_four_error_arrays_finite": true,
+    "all_1525_image_camera_gt_matches_validated": true,
+    "all_evaluation_sources_unchanged_during_run": true,
+    "single_frame_dataset_tests_passed": 3
+  },
+  "results_sha256": {
+    "results/cityscapes_raw_depth_anything/raw_vits_median_errors.npy": "41d8bee2d0457f479d5634e9ed06605d5ec384b1e96d71f612e14c661c5d7671",
+    "results/cityscapes_raw_depth_anything/raw_vits_affine_errors.npy": "a1c1134fc46b2c8e47e54efe4141e332abbc6de8d635935cc9fcf3c8cbfc6535",
+    "results/cityscapes_raw_depth_anything/ours_vits_median_errors.npy": "90c00cfe3ebb23d69ff872bc35e3dde93fa2f2843d14319ef369ac5a2b21a37c",
+    "results/cityscapes_raw_depth_anything/ours_vits_direct_errors.npy": "00c422bd7ac52e3f8e151aff78f5749a6dbe3cadd522e640300987245fb20587"
+  }
+}

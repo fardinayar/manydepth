@@ -1,0 +1,106 @@
+{
+  "dataset": "Cityscapes official test split, public ManyDepth SGM GT",
+  "image_count": 1525,
+  "input_height_width": [
+    182,
+    630
+  ],
+  "protocol": {
+    "RGB_crop": "top 768 rows from 1024x2048 before resize",
+    "GT_crop": "top 768 rows, then rows[256:] and cols[192:1856]",
+    "evaluated_shape": [
+      512,
+      1664
+    ],
+    "valid_GT_m": [
+      0.001,
+      80.0
+    ],
+    "prediction_clip_m": [
+      0.001,
+      80.0
+    ],
+    "median_alignment": "One scalar median depth ratio per image, same for raw and ours",
+    "affine_alignment": "Separate diagnostic: per-image inverse-depth least-squares scale and shift fit using GT",
+    "raw_unscaled_scores": "Omitted because raw DA V2 has arbitrary relative units",
+    "augmentation": false
+  },
+  "rows": [
+    {
+      "model": "Raw Depth Anything V2 ViT-S",
+      "alignment": "median_depth_scale",
+      "images": 1525,
+      "input_height": 182,
+      "input_width": 630,
+      "abs_rel": 0.14136778299545824,
+      "sq_rel": 1.6073340096900115,
+      "rmse": 7.3555482963808245,
+      "rmse_log": 0.19582143126807744,
+      "delta1": 0.8419730383531246,
+      "delta2": 0.9598816461689633,
+      "delta3": 0.9867151769700021,
+      "per_image_errors": "raw_vits_median_errors.npy"
+    },
+    {
+      "model": "Raw Depth Anything V2 ViT-S",
+      "alignment": "inverse_depth_affine_GT_fit",
+      "images": 1525,
+      "input_height": 182,
+      "input_width": 630,
+      "abs_rel": 0.11963922474644165,
+      "sq_rel": 1.5593989335922869,
+      "rmse": 7.341813563129368,
+      "rmse_log": 0.3136040908839045,
+      "delta1": 0.8731987616555036,
+      "delta2": 0.9647334489656834,
+      "delta3": 0.9863627349748394,
+      "per_image_errors": "raw_vits_affine_errors.npy"
+    },
+    {
+      "model": "Ours ViT-S (seed 1, unclipped GPS)",
+      "alignment": "median_depth_scale",
+      "images": 1525,
+      "input_height": 182,
+      "input_width": 630,
+      "abs_rel": 0.11210078499736799,
+      "sq_rel": 1.0729633431862942,
+      "rmse": 6.270362390916603,
+      "rmse_log": 0.1645753273061121,
+      "delta1": 0.885846855415256,
+      "delta2": 0.9759909158867893,
+      "delta3": 0.9920465910982352,
+      "per_image_errors": "ours_vits_median_errors.npy"
+    },
+    {
+      "model": "Ours ViT-S (seed 1, unclipped GPS)",
+      "alignment": "direct_metric",
+      "images": 1525,
+      "input_height": 182,
+      "input_width": 630,
+      "abs_rel": 0.321819235330095,
+      "sq_rel": 3.5360063779168214,
+      "rmse": 11.924560272832757,
+      "rmse_log": 0.4229049765682485,
+      "delta1": 0.10559224139172392,
+      "delta2": 0.6894165064981973,
+      "delta3": 0.9401939098865836,
+      "per_image_errors": "ours_vits_direct_errors.npy"
+    }
+  ],
+  "ours_checkpoint": "outs/vits_gps_clipping/vits_gps_without_clipping_seed1/models/weights_4",
+  "original_paper_scores_reproduction_claimed": false,
+  "source_sha256": {
+    "manydepth/evaluate_depth_mda.py": "70380fd63d7b46bbac923bec2c7d911245774f6a238e1f2e915d482531c6185a",
+    "manydepth/datasets/cityscapes_evaldataset.py": "86748662f8686c33555cf5b3183c3e421180baffc528e2f534855b2c5522a794",
+    "manydepth/datasets/mono_dataset.py": "350892cbfeca016a17ba10933a20bde55d0feca0eba3559f56892cfa45cb5349",
+    "manydepth/networks/da.py": "f7cea79490b1486d2d73460ae9d49f3972913de0b4247ede9a2e10df9f9ce1d3",
+    "manydepth/layers.py": "89f316a0e50554025ffee5fd7334952c167bd0a9793a0b80f24996267e2d13fb",
+    "manydepth/options.py": "19ab6000351af878ae7c09fa10ced2921df879b1e93ce4cbcfb1cb2086b64f75",
+    "manydepth/config.py": "6b6c5a7b3cab5475b862bbee4ca9c1471b0845431e375edbfb15930c47c81169",
+    "configs/base.yaml": "bac968aef25eea5ad03c6e82797b6d78e8ac10dfa7ea65571fb89d99a6d25de9",
+    "configs/evaluations/cityscapes_raw_vits_affine.yaml": "2940492b14114344ec671fe396d637f8de3b6186aa7204d13675885184811a6e",
+    "configs/evaluations/cityscapes_raw_vits_median.yaml": "199bfc8f09f55f71e86cdb2d4999a4a58debdbce14a3b6eac81e0e8449a58b90",
+    "configs/evaluations/cityscapes_ours_vits_median.yaml": "702b5beaabee1c2c9a0b82483275bdf5c7c86192f7d2d23eb455990840eb3fd8"
+  },
+  "completed_utc": "2026-12-09T16:53:30Z"
+}

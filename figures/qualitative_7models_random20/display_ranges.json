@@ -1,0 +1,882 @@
+{
+  "frame_054": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.012522846776992082,
+        0.18289785891771318
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.41861070334911343,
+        5.808135766983035
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        9.994149951934814,
+        452.60556701660164
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.010522652976214885,
+        0.19250557452440265
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.4423404860496521,
+        5.9624042701721205
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.009883996956050396,
+        0.17953372031450274
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.010226270612329244,
+        0.17401480704545974
+      ]
+    }
+  },
+  "frame_056": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.011039359867572785,
+        0.1651871544122696
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.4347261071205139,
+        5.3864804553985595
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        564.1389697265626
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.00808892771601677,
+        0.16617679595947266
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.517700217962265,
+        5.839084110260011
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.0065176427084952596,
+        0.16261202543973924
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.00023892543278634433,
+        0.15383847832679748
+      ]
+    }
+  },
+  "frame_060": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.009576079584658146,
+        0.18183380722999573
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.3361583262681961,
+        5.744037551879883
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        515.5435205078124
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.00808892771601677,
+        0.17857809156179438
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.4231667786836624,
+        5.882611722946168
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.005646810587495566,
+        0.16611103922128678
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.1654487133026123
+      ]
+    }
+  },
+  "frame_083": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.014025426283478738,
+        0.22930903345346454
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.4678116953372955,
+        6.890807676315307
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        11.3461057472229,
+        547.0453735351564
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.012392019908875227,
+        0.26230452060699466
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.3994713085889816,
+        6.83857526779175
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.01231749814003706,
+        0.2371568757295609
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.010034314524382353,
+        0.2537132334709168
+      ]
+    }
+  },
+  "frame_129": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.013509523551911116,
+        0.17989703267812737
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.4367529249191284,
+        6.176097869873047
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        1.9975230860710123,
+        501.5615032958986
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.010005240812897682,
+        0.18073870837688452
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.45453989267349243,
+        6.941495332717896
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.007376782605424522,
+        0.16989570170640952
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.008048804458230734,
+        0.16336477309465408
+      ]
+    }
+  },
+  "frame_275": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.005559193883091211,
+        0.21182793706655506
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.23391105532646178,
+        6.596479597091675
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        586.707420654297
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.00808892771601677,
+        0.2079527232050896
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.3966278326511383,
+        6.570060997009279
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.0029344687890261413,
+        0.21339462846517565
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.21559657633304596
+      ]
+    }
+  },
+  "frame_279": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.0038994952710345388,
+        0.19189904272556307
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.21277454257011413,
+        6.50116307258606
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        490.3762310791016
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.00808892771601677,
+        0.23280550867319122
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.3274021762609482,
+        6.21443588256836
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.0028698818758130075,
+        0.17509425073862078
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.20043466985225683
+      ]
+    }
+  },
+  "frame_293": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.0033690254762768737,
+        0.31124801278114334
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.18146106451749802,
+        9.551302986145021
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        688.956979980469
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.00808892771601677,
+        0.311100697517395
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.4262737768888473,
+        9.473343162536624
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.005345548903569579,
+        0.28393551111221316
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.2950276863574983
+      ]
+    }
+  },
+  "frame_333": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.011484148930758237,
+        0.16697384357452394
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.43649240911006926,
+        5.316908855438232
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        484.6420617675782
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.00808892771601677,
+        0.16962829262018206
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.45931194722652435,
+        5.387641077041626
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.0029469819180667402,
+        0.17059405595064164
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.16345998495817185
+      ]
+    }
+  },
+  "frame_338": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.012837469764053821,
+        0.4138698041439057
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.44438378751277924,
+        9.999566078186035
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        876.3988684082033
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.00808892771601677,
+        0.411260227560997
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.40669070959091186,
+        9.999999046325684
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.0051358006242662665,
+        0.3972210985422135
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.4313976800441742
+      ]
+    }
+  },
+  "frame_415": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.009637502860277892,
+        0.1629843306541443
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.31301570117473604,
+        5.674990901947021
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        609.962607421875
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.00808892771601677,
+        0.16852326780557633
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.3177575135231018,
+        6.084132347106934
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.0035818221233785154,
+        0.16623728334903717
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.16628327757120134
+      ]
+    }
+  },
+  "frame_446": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.012146985102444887,
+        0.3173755830526352
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.39577967882156373,
+        8.9988027381897
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        715.5176330566406
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.00808892771601677,
+        0.361465699672699
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.43232342958450315,
+        8.436840667724613
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.006634170357137918,
+        0.32538406014442445
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.3650040978193283
+      ]
+    }
+  },
+  "frame_464": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.01986317314207554,
+        0.17982028722763063
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.6519634079933166,
+        5.831620473861696
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        13.519176578521728,
+        579.0326281738284
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.019984810277819634,
+        0.19758375555276875
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.7476297974586487,
+        5.61036319732666
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.020947446897625923,
+        0.17909439593553547
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.01841795589774847,
+        0.18545711785554891
+      ]
+    }
+  },
+  "frame_474": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.035123181045055386,
+        0.1885495802760125
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        1.181609013080597,
+        5.390635261535646
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        33.04625228881836,
+        535.1185217285158
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.040302960872650145,
+        0.1992450585961343
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        1.2064722633361817,
+        5.5076923656463626
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.03569897592067719,
+        0.16651192426681521
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.03908107735216618,
+        0.17318715363740927
+      ]
+    }
+  },
+  "frame_490": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.01070741394534707,
+        0.16369710773229598
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.3311308115720749,
+        5.405186071395874
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        637.8858544921875
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.008135047741234303,
+        0.1769298332929611
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.39620412707328795,
+        5.486142654418944
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.0034747298015281557,
+        0.1701494550704956
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.16364616751670838
+      ]
+    }
+  },
+  "frame_491": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.01054564282298088,
+        0.17249928295612332
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.31077464163303375,
+        6.053288068771358
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        500.6411157226562
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.008135047741234303,
+        0.19415960162878024
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.32151932775974273,
+        6.18484444618225
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.0032856595516204835,
+        0.17500150501728046
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.17372749060392373
+      ]
+    }
+  },
+  "frame_509": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.011563059259206056,
+        0.16706846177577972
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.341699166893959,
+        5.4567477512359615
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        571.2179760742187
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.008135047741234303,
+        0.18063144147396082
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.37578796207904813,
+        5.533096914291382
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.0034853225387632848,
+        0.1688490307331085
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.1736383545398712
+      ]
+    }
+  },
+  "frame_546": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.010615308098495008,
+        0.16367387235164643
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.35825298309326176,
+        5.593524293899536
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        481.08770935058595
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.008147857151925564,
+        0.16883825063705443
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.3401987844705582,
+        6.049409694671631
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.004999493975192309,
+        0.16650083512067795
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.15751779794692994
+      ]
+    }
+  },
+  "frame_547": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.0033333334140479565,
+        0.17708082646131515
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.2471810120344162,
+        5.676221389770507
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        500.9755236816406
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.008147857151925564,
+        0.17878831923007965
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.3330313217639923,
+        5.729860372543335
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.004616240039467812,
+        0.17695799827575684
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.1684276533126831
+      ]
+    }
+  },
+  "frame_628": {
+    "ours": {
+      "inverse_depth_display_range": [
+        0.0033333334140479565,
+        0.26986803114414215
+      ]
+    },
+    "prodepth": {
+      "inverse_depth_display_range": [
+        0.10812649205327035,
+        7.434939193725594
+      ]
+    },
+    "depth_anything": {
+      "inverse_depth_display_range": [
+        0.0,
+        844.0319580078129
+      ]
+    },
+    "metric3d": {
+      "inverse_depth_display_range": [
+        0.00811256654560566,
+        0.2601757109165192
+      ]
+    },
+    "manydepth": {
+      "inverse_depth_display_range": [
+        0.2887914448976517,
+        6.054124975204472
+      ]
+    },
+    "unidepth": {
+      "inverse_depth_display_range": [
+        0.0040664694737643,
+        0.2543543428182602
+      ]
+    },
+    "depthpro2": {
+      "inverse_depth_display_range": [
+        0.0,
+        0.2717930376529694
+      ]
+    }
+  }
+}

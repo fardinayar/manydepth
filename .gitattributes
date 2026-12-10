@@ -1,2 +1,6 @@
 # Empty context lines in archived unified diffs require a leading space.
 results/table3_improved_gt/*.patch -whitespace
+# Frozen experiment sources and logs retain their original bytes.
+results/cityscapes_raw_depth_anything/source/** -whitespace
+results/cityscapes_raw_depth_anything/*.log -whitespace
+figures/qualitative_7models_random20/source/vis.py -whitespace

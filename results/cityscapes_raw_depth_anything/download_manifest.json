@@ -1,0 +1,32 @@
+{
+  "state": "ready",
+  "authenticated": true,
+  "credentials_persisted": false,
+  "cookies_persisted": false,
+  "updated_utc": "2026-12-09T16:49:20Z",
+  "package": "leftImg8bit_trainvaltest.zip",
+  "bytes_received": 11454644224,
+  "total_bytes": 11592327197,
+  "needed_files": 1525,
+  "extracted_bytes": 3463318443,
+  "packages": {
+    "camera_trainvaltest.zip": {
+      "package_id": 8,
+      "path": "/ehsan/fardin/manydepth_runs/cityscapes_raw_depth_anything_20261209/archives/camera_trainvaltest.zip",
+      "bytes": 1947737,
+      "sha256": "79a698c52e1ef5a8d481cb9344ea4f5e19f6332dcd4791a10dfc1e6a4a4b0ed4",
+      "official_source": "https://www.cityscapes-dataset.com/file-handling/?packageID=8"
+    },
+    "leftImg8bit_trainvaltest.zip": {
+      "package_id": 3,
+      "path": "/ehsan/fardin/manydepth_runs/cityscapes_raw_depth_anything_20261209/archives/leftImg8bit_trainvaltest.zip",
+      "bytes": 11592327197,
+      "sha256": "3ccff9ac1fa1d80a6a064407e589d747ed0657aac7dc495a4403ae1235a37525",
+      "official_source": "https://www.cityscapes-dataset.com/file-handling/?packageID=3"
+    }
+  },
+  "dataset_root": "/data/fardin/manydepth/outs/cityscapes_raw_depth_anything/data/cityscapes",
+  "test_images": 1525,
+  "camera_files": 1525,
+  "split_file": "splits/cityscapes/test_files.txt"
+}

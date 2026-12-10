@@ -311,6 +311,59 @@ paper now uses these fresh improved-GT results. The historical partial report is
 superseded. The code/config snapshot, exact subset lists, and audit reports are
 preserved with the new checkpoints.
 
+### Raw Depth Anything V2 on Cityscapes
+
+Raw ViT-S is evaluated at 182×630 on our 1,525-image Cityscapes test
+list. The staged `mono_encoder.pth` and `mono_depth.pth` tensors are identical
+to `checkpoints/depth_anything_v2_vits.pth`: there are no LoRA adapters or learned
+alignment-head weights. Raw relative output is not a calibrated metric baseline.
+
+The public ManyDepth SGM depth cache has been downloaded and extracted into
+`splits/cityscapes/gt_depths/`. The official test RGB images and camera JSONs
+have also been downloaded and extracted. The single-frame loader supports the archive's standard
+`camera/test/` layout as well as the legacy nested layout; it no longer requires
+the sequence archive when evaluating frame 0 alone.
+
+The existing `download_cityscapes.pbs` script expects `CITYSCAPES_USER` and
+`CITYSCAPES_PASS` environment variables. Its form string is a printf template,
+not stored credentials. The user subsequently provided a working account and
+authorized the official RGB/camera downloads. Authentication succeeded with
+credentials and cookies kept only in process memory. Download/extraction status
+is recorded in `outs/cityscapes_raw_depth_anything/data/download_status.json`;
+evaluation status is in `outs/cityscapes_raw_depth_anything/evaluation_status.json`.
+
+With the dataset at
+`outs/cityscapes_raw_depth_anything/data/cityscapes`, use the existing evaluator:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python manydepth/evaluate_depth_mda.py \
+  -c configs/evaluations/cityscapes_raw_vits_affine.yaml
+CUDA_VISIBLE_DEVICES=0 python manydepth/evaluate_depth_mda.py \
+  -c configs/evaluations/cityscapes_raw_vits_median.yaml
+CUDA_VISIBLE_DEVICES=1 python manydepth/evaluate_depth_mda.py \
+  -c configs/evaluations/cityscapes_ours_vits_median.yaml
+```
+
+The first pass saves predictions and reports the teacher branch's per-image
+inverse-depth least-squares scale-and-shift fit. The second scores those exact
+raw predictions with median scaling only, matching the alignment used for our
+non-metric student results. Report these two protocols separately. Both use the
+same Cityscapes crop, valid-depth mask, and 80 m prediction cap. Setup status,
+checkpoint hashes, protocol details, and the GT archive checksum are in
+`results/cityscapes_raw_depth_anything/experiment_manifest.json`.
+The third config re-evaluates the selected, unclipped GPS ViT-S seed-1 checkpoint
+on those same images with median scaling, and also saves direct metric errors.
+Its weights are staged through links in a separate evaluation folder so the
+training checkpoint and historical results are preserved. The new control is
+identified explicitly; historical Cityscapes scores in the paper are not treated
+as reproduced by this run. Completed results are saved to `results.json` and
+`summary.csv` in the result bundle above.
+At this matched resolution with median scaling, raw ViT-S has AbsRel 0.141368,
+RMSE 7.355548, and delta1 0.841973; the selected adapted ViT-S has AbsRel
+0.112101, RMSE 6.270362, and delta1 0.885847. Raw ViT-S with the separate
+GT inverse-depth affine fit has AbsRel 0.119639 and RMSE 7.341814. That fit
+optimizes inverse-depth least squares, so it need not improve every depth metric.
+
 ### Main Table 2: high-resolution ViT-B
 
 `ablations/vitb_table2/vitb_highres.yaml` trains one ViT-B full model at
@@ -344,3 +397,42 @@ This run is complete: five epochs, 16,590 optimizer updates, and the final
 652-image evaluation. Direct AbsRel is **0.06123** and median-scaled AbsRel is
 **0.05279**. See the [high-resolution result table](../docs/VITB_ABLATION_RESULTS.md#main-table-2-high-resolution-backbones)
 and the reproducibility bundle under `results/vitb_table2/`.
+
+## Qualitative comparison on 20 random KITTI frames
+
+`evaluations/qualitative_7models_random20.json` fixes 20 uniformly sampled frames
+from the 652-image improved-GT KITTI test split (NumPy default_rng seed 42).
+The selection was saved before inference. The seven models are ours (ViT-B),
+ProDepth, raw Depth Anything V2 (ViT-L), Metric3D V2 (ViT-L), ManyDepth,
+UniDepth V2 (ViT-L), and Depth Pro 2 (H+).
+
+Use the existing shared visualization entrypoint with this config:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 MPLCONFIGDIR=/tmp/manydepth_matplotlib \
+  outs/visual_comparison/venv/bin/python depth_predictions/vis.py \
+  --config configs/evaluations/qualitative_7models_random20.json \
+  --action infer --model ours
+
+MPLCONFIGDIR=/tmp/manydepth_matplotlib \
+  outs/visual_comparison/venv/bin/python depth_predictions/vis.py \
+  --config configs/evaluations/qualitative_7models_random20.json --action render
+```
+
+Inference accepts one model ID per process to isolate upstream module names.
+Depth Pro 2 uses `/data/fardin/temp/depthpro2-venv/bin/python`; the remaining
+models use the isolated comparison environment above. The completed comparison
+used GPUs 0 and 1. To render a selected subset, add `--models ours prodepth
+ depth_anything` to the render command (this replaces the rendered sheets, while
+preserving all raw predictions).
+
+Artifacts are in `figures/qualitative_7models_random20/`: `index.html`,
+`overview.jpg`, individual PNG/PDF sheets, original `rgb/`, raw inverse-depth
+`predictions/`, and preprocessing/checkpoint metadata. Each full map uses the
+same 2nd–98th percentile inverse-depth display rule independently. The figures
+compare shape and boundaries; their colors do not establish metric accuracy.
+No GT depth, smoothing, sharpening, or test-time augmentation is used.
+ProDepth and ManyDepth also receive the preceding RGB frame, as in their official
+inference protocols. Native input resolutions and preprocessing differ by model
+and are recorded explicitly. These are newly selected random images, replacing
+the unavailable paper Figure 3 images with the user's authorization.

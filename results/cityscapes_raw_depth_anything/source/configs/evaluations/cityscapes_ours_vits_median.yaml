@@ -1,0 +1,18 @@
+# Re-evaluate the selected, unclipped ViT-S checkpoint on the exact same
+# Cityscapes images and median-only protocol as the raw ViT-S baseline.
+extends: ../ablations/vits_gps_clipping/without_clipping_seed_1.yaml
+model_name: ours_vits_cityscapes
+log_dir: outs/cityscapes_raw_depth_anything
+load_weights_folder: outs/cityscapes_raw_depth_anything/ours_vits_182x630
+data_path: outs/cityscapes_raw_depth_anything/data/cityscapes
+eval_split: cityscapes
+eval_teacher: false
+ext_disp_to_eval: null
+batch_size: 2
+num_workers: 2
+disable_median_scaling: false
+pred_depth_scale_factor: 1.0
+eval_eigen_to_benchmark: false
+save_pred_disps: true
+no_cuda: false
+no_eval: false

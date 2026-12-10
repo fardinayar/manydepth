@@ -1,0 +1,149 @@
+{
+  "status": "complete",
+  "config": "configs/evaluations/qualitative_7models_random20.json",
+  "config_sha256": "c2569252b9ebf5e4fbec0e83ef40acbeb717cc3434cb509342645d3748645a19",
+  "selection": {
+    "protocol": "20 uniform random frames without replacement from all 652 improved-GT test images; no prediction-dependent selection",
+    "rng": "numpy.default_rng",
+    "seed": 42,
+    "paper_original_images_recovered": false,
+    "user_authorized_random_replacement": true
+  },
+  "frame_count": 20,
+  "prediction_count": 140,
+  "ground_truth_used": false,
+  "gpus": [
+    0,
+    1
+  ],
+  "models": {
+    "ours": {
+      "label": "Ours · ViT-B · 378×1246",
+      "frames": 20,
+      "input_shapes": [
+        "[378, 1246]"
+      ],
+      "metadata": "figures/qualitative_7models_random20/predictions/ours/metadata.json",
+      "checkpoints_sha256": {
+        "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/adam.pth": "e7666b23ecc7c7d55a53ee0864cdef15a950883968210c620b83f212d4a5e0bc",
+        "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/depth.pth": "1935a113e12c400d260db4f1fe9862b5c3509de833057b0b5569758065c32b3e",
+        "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/encoder.pth": "e499927b188ab2058ac77fa712f9c0ecd2dcb7c73da12dcedf24a7cee91e0f13",
+        "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/mono_depth.pth": "e1a0a4bf0274e21de72c1ddc3516ccad7aa06b30526f30f2554fa9473e9822d4",
+        "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/mono_encoder.pth": "62d0562d2a75b18dbd614e8666c1a3dc4b34ed715f9086291ba3e40bace4f2d6",
+        "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/pose.pth": "571326c26f5e309dab5a62572ee493235739ac6d6c6447ad52b4b095928516bf",
+        "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/pose_encoder.pth": "8da80c9fa9170163f0587860cd276859e970b4fe59745801f8c01ac03a04f473",
+        "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/scheduler.pth": "df96c6ab10e5cfaa23d94a326a9681f98da8c1e6ff07a25030fec0e28f7d0970",
+        "/data/fardin/manydepth/outs/vitb_table2/vitb_table2_highres_seed1/models/weights_4/training_state.pth": "2edb5c1c1a3bb3fa815245df2714ed7bb88e38d72f50811e583f2ae90b3d1e05"
+      }
+    },
+    "prodepth": {
+      "label": "ProDepth · 192×640 · two frames",
+      "frames": 20,
+      "input_shapes": [
+        "[192, 640]"
+      ],
+      "metadata": "figures/qualitative_7models_random20/predictions/prodepth/metadata.json",
+      "checkpoints_sha256": {
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/ProDepth_KITTI/adam.pth": "d13edb6be79f1bd19d39a232f1c29185e3e7eae7b39c22626f38fa437f9de15a",
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/ProDepth_KITTI/depth.pth": "267b5e962f708bfa4dd3b70b0968f2deb55513e7b62346dcd046f8aad8939175",
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/ProDepth_KITTI/encoder.pth": "2d11ab85b6dd2f80a5e4ba3053390e596883638586bd6c430e55bfa80b6a5bb5",
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/ProDepth_KITTI/mono_depth.pth": "0b41fd1ebb69391e28226b466cbfde72e12084c244f9dfd2f41c7842c9e9830c",
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/ProDepth_KITTI/mono_encoder.pth": "5ea23e847fa67e4dd679f072c4f03733a834a900ac4c5a61017e010c96f501dc",
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/ProDepth_KITTI/mono_uncert.pth": "0433e8e956c93cacaaa6699736d4128f120628a09cfcbb9a71f0388d16378df7",
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/ProDepth_KITTI/pose.pth": "257f16a20b4ea77d613a4e8b1132bd3472092b34fdc23caa9dad837b1bd0d8af",
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/ProDepth_KITTI/pose_encoder.pth": "759e15d45fd4c65443dfcb4923959e853a9d67ca3023b3549dfd7301eed15d4c"
+      }
+    },
+    "depth_anything": {
+      "label": "Depth Anything V2 · ViT-L · short side 518",
+      "frames": 20,
+      "input_shapes": [
+        "[518, 1708]",
+        "[518, 1722]"
+      ],
+      "metadata": "figures/qualitative_7models_random20/predictions/depth_anything/metadata.json",
+      "checkpoints_sha256": {
+        "/data/fardin/manydepth/checkpoints/depth_anything_v2_vitl.pth": "a7ea19fa0ed99244e67b624c72b8580b7e9553043245905be58796a608eb9345"
+      }
+    },
+    "metric3d": {
+      "label": "Metric3D V2 · ViT-L · 616×1064 padded",
+      "frames": 20,
+      "input_shapes": [
+        "[616, 1064]"
+      ],
+      "metadata": "figures/qualitative_7models_random20/predictions/metric3d/metadata.json",
+      "checkpoints_sha256": {
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/metric_depth_vit_large_800k.pth": "15328ffc42b528b95f188687418f6f03b3f123eb34ccdbd686c112abbea6d972"
+      }
+    },
+    "manydepth": {
+      "label": "ManyDepth · ResNet18 · 192×640 · two frames",
+      "frames": 20,
+      "input_shapes": [
+        "[192, 640]"
+      ],
+      "metadata": "figures/qualitative_7models_random20/predictions/manydepth/metadata.json",
+      "checkpoints_sha256": {
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/KITTI_MR/KITTI_MR/depth.pth": "918b73b68ab54a3be1398017d880e3c0ae0f764fc46eba8a0f60e87a27fc88d6",
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/KITTI_MR/KITTI_MR/encoder.pth": "a980707e1433a83bad7fb201a47ec3eb3b563a857a073da416ae0ef2efd90558",
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/KITTI_MR/KITTI_MR/mono_depth.pth": "2fd6aa060400ffe4dfb74534e2460844c50cfaa8ced1632abca7a37da0f5e772",
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/KITTI_MR/KITTI_MR/mono_encoder.pth": "1de03f4b157c2d6ee0f8254acc50bf52f0836e271837251a7aa705d76ca69556",
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/KITTI_MR/KITTI_MR/pose.pth": "34fe6e2553fbe5365c3da5bfe14fe1b30d563636c750a548075475db26fcc757",
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/KITTI_MR/KITTI_MR/pose_encoder.pth": "ee22d0f6bba7928fdc1097e80e953d6a5af037d2cb90862deb1c8ed0ec33a25c"
+      }
+    },
+    "unidepth": {
+      "label": "UniDepth V2 · ViT-L · resolution level 9",
+      "frames": 20,
+      "input_shapes": [
+        "[490, 1232]"
+      ],
+      "metadata": "figures/qualitative_7models_random20/predictions/unidepth/metadata.json",
+      "checkpoints_sha256": {
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/unidepth_v2_vitl14.bin": "101d4a941854e7f7ec6839a5a39bfe35bd5cc59ed65d8c5994a55607d8481541"
+      }
+    },
+    "depthpro2": {
+      "label": "Depth Pro 2 · H+ · native resolution",
+      "frames": 20,
+      "input_shapes": [
+        "[370, 1224]",
+        "[370, 1226]",
+        "[375, 1242]",
+        "[376, 1241]"
+      ],
+      "metadata": "figures/qualitative_7models_random20/predictions/depthpro2/metadata.json",
+      "checkpoints_sha256": {
+        "/data/fardin/temp/weights/depthpro2-h.pt": "ae39cfb7b08539f84db4a1e550761716adffb570d5c9ac3aa43a84a818340a2a",
+        "/data/fardin/temp/weights/depthpro2-fov.pt": "37fd480f30883879bfed412716fc26e6f5fdd1dbc22fe7a3e37fa659a0a817c4"
+      }
+    }
+  },
+  "source_sha256": {
+    "depth_predictions/vis.py": "1814ffeaa3972f2c74bc3d037df43f846fba882650edba9e5839cd3c135ed184",
+    "manydepth/scripts/utils_scripts.py": "86b32e40ea01a2a47f7940fed3442596c03c7c5c4d569df967ae4878e1022639",
+    "manydepth/networks/da.py": "f7cea79490b1486d2d73460ae9d49f3972913de0b4247ede9a2e10df9f9ce1d3",
+    "manydepth/layers.py": "89f316a0e50554025ffee5fd7334952c167bd0a9793a0b80f24996267e2d13fb",
+    "manydepth/config.py": "6b6c5a7b3cab5475b862bbee4ca9c1471b0845431e375edbfb15930c47c81169"
+  },
+  "checks": {
+    "all_140_maps_finite": true,
+    "all_140_map_hashes_match": true,
+    "all_models_use_identical_20_RGBs": true,
+    "all_models_share_final_runner_source": true,
+    "all_RGB_copies_match_originals": true,
+    "display_preserves_inverse_depth_order": true,
+    "display_positive_affine_invariance": true,
+    "20_complete_PNG_sheets": true,
+    "20_complete_lossless_PDF_sheets": true,
+    "all_140_display_ranges_recorded": true
+  },
+  "artifacts": {
+    "index.html": "figures/qualitative_7models_random20/index.html",
+    "overview.jpg": "figures/qualitative_7models_random20/overview.jpg",
+    "rgb_contact_sheet.jpg": "figures/qualitative_7models_random20/rgb_contact_sheet.jpg",
+    "review.zip": "figures/qualitative_7models_random20/review.zip",
+    "README.txt": "figures/qualitative_7models_random20/README.txt"
+  }
+}

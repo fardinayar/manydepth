@@ -1,5 +1,8 @@
 *.pyc
 *.png
+# Keep the curated qualitative review bundle, including its selected RGB examples.
+!figures/qualitative_7models_random20/*.png
+!figures/qualitative_7models_random20/rgb/*.png
 outs
 checkpoints
 outs2
@@ -12,6 +15,7 @@ outs_edited
 
 Grounded-SAM-2/
 *.zip
+!figures/qualitative_7models_random20/review.zip
 *.npy
 # Keep small per-image error arrays with their result bundles.
 !results/**/*_errors.npy

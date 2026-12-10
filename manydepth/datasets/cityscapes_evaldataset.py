@@ -40,8 +40,13 @@ class CityscapesEvalDataset(MonoDataset):
         # adapted from sfmlearner
         split = "test"  # if self.is_train else "val"
 
-        camera_file = os.path.join(self.data_path, 'camera_trainvaltest', 'camera',
-                                   split, city, frame_name + '_camera.json')
+        # The official archive extracts to camera/. Keep the older nested
+        # camera_trainvaltest/camera/ layout compatible as well.
+        camera_file = os.path.join(self.data_path, 'camera', split, city,
+                                   frame_name + '_camera.json')
+        if not os.path.isfile(camera_file):
+            camera_file = os.path.join(self.data_path, 'camera_trainvaltest', 'camera',
+                                       split, city, frame_name + '_camera.json')
         with open(camera_file, 'r') as f:
             camera = json.load(f)
         fx = camera['intrinsic']['fx']
@@ -85,12 +90,12 @@ class CityscapesEvalDataset(MonoDataset):
 
         color = self.get_color(city, frame_name, side, do_flip)
 
-        prev_name = self.get_offset_framename(frame_name, offset=-2)
-        prev_color = self.get_color(city, prev_name, side, do_flip, is_sequence=True)
-
         inputs = {}
         inputs[("color", 0, -1)] = color
-        inputs[("color", -1, -1)] = prev_color
+        if -1 in self.frame_idxs:
+            prev_name = self.get_offset_framename(frame_name, offset=-2)
+            inputs[("color", -1, -1)] = self.get_color(
+                city, prev_name, side, do_flip, is_sequence=True)
 
         return inputs
 

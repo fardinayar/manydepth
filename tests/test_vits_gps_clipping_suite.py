@@ -39,8 +39,15 @@ class VitsGPSClippingTests(unittest.TestCase):
 
     def test_small_backbone_requires_an_explicit_matching_suite(self):
         command = ['bash', 'ablation.sh', '--validate-only']
-        accepted = subprocess.run(command+['--suite', str(FOLDER/'plan.json')],
-                                  capture_output=True, text=True, timeout=30)
+        # Exercise current backbone validation without rewriting historical
+        # source hashes, which intentionally reject later source changes.
+        current_plan = dict(self.plan)
+        current_plan['source_sha256'] = {}
+        with tempfile.TemporaryDirectory() as temporary:
+            filename = Path(temporary)/'plan.json'
+            filename.write_text(json.dumps(current_plan))
+            accepted = subprocess.run(command+['--suite', str(filename)],
+                                      capture_output=True, text=True, timeout=30)
         self.assertEqual(accepted.returncode, 0, accepted.stderr)
         self.assertEqual(len(accepted.stdout.splitlines()), 2)
         config = next(iter(self.plan['resolved_configs']))
@@ -48,9 +55,9 @@ class VitsGPSClippingTests(unittest.TestCase):
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn('requested ViT-B resolution', rejected.stderr)
         with tempfile.TemporaryDirectory() as temporary:
-            self.plan.pop('depth_anything_encoder')
+            current_plan.pop('depth_anything_encoder')
             filename = Path(temporary)/'plan.json'
-            filename.write_text(json.dumps(self.plan))
+            filename.write_text(json.dumps(current_plan))
             rejected = subprocess.run(command+['--suite', str(filename)],
                                       capture_output=True, text=True, timeout=30)
             self.assertNotEqual(rejected.returncode, 0)

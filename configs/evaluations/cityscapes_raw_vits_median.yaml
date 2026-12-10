@@ -1,0 +1,6 @@
+# Primary comparison: median-only alignment of the SAME frozen raw predictions.
+# eval_teacher=false selects scalar median alignment for external predictions;
+# no adapted/student network is loaded because ext_disp_to_eval is supplied.
+extends: cityscapes_raw_vits_affine.yaml
+eval_teacher: false
+ext_disp_to_eval: outs/cityscapes_raw_depth_anything/vits_182x630/teacher_cityscapes_split.npy
