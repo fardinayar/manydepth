@@ -134,8 +134,8 @@ Following standard practice~\cite{eigen2015predicting, godard2019digging}, we re
 
 \begin{figure*}
     \centering
-    \includegraphics[width=\linewidth]{imgs/Picture3.png}
-    \caption{Visual comparison. Failure regions are highlighted in red and successful predictions in green. Metric3D often underestimates tiny and narrow objects, producing smaller predictions even when the structures are partially preserved. In contrast, our framework better captures fine object boundaries and maintains accurate scale for small objects.}
+    \includegraphics[width=\linewidth]{imgs/qualitative_depth_regions.pdf}
+    \caption{Regional depth comparison on selected KITTI scenes. Each row shows matching crops on a shared depth color scale. The values below the panels are median depth and, for each prediction, absolute relative error on valid LiDAR pixels inside the cyan box. The inverse-depth affine fits for ProDepth and Depth Anything V2 use LiDAR outside the box and its 10-pixel margin. Metric3D V2 and both adapted models use their direct metric outputs.}
     \label{fig:viscomp}
 \end{figure*}
 
@@ -197,7 +197,7 @@ Table~\ref{tab:cityscapes_generalization} evaluates zero-shot transfer: trained 
 
 \subsection{Qualitative Analysis}
 
-Figure~\ref{fig:viscomp} presents qualitative comparisons. Our method produces sharper depth boundaries and better-preserved thin structures (e.g., traffic barriers, poles) than ProDepth and Metric3D\,V2, substantially reducing the over-smoothing that affects methods without strong pretrained priors. Our predictions match the geometric fidelity of DepthAnything\,V2 while adding metric scale, validating that teacher SSI distillation preserves the foundation model's edge-aware detail during adaptation.
+Figure~\ref{fig:viscomp} shows four examples selected from a pool of 20 randomly sampled improved-Eigen test frames. Both adapted models estimate the depth of the highlighted regions more accurately than affine-aligned Depth Anything V2 (ViT-L). For the brick wall behind the parked car, the LiDAR median is 13.8\,m. Depth Anything V2 predicts 19.1\,m, while our ViT-L and ViT-B models predict 14.0\,m and 13.5\,m, respectively. The other examples show regional depth errors on foreground motorcycles, a shadowed fa\c{c}ade, and a white van in a high-contrast street.
 
 \subsection{GPS Objective Ablation}
 
