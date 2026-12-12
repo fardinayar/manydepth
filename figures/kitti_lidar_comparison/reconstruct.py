@@ -102,7 +102,8 @@ def unproject(pixels, z, intrinsic):
     return rays * z[:, None]
 
 
-def points_for_frame(drive, frame, disparity, intrinsic, camera_from_lidar, resize_depth=False):
+def points_for_frame(drive, frame, disparity, intrinsic, camera_from_lidar, resize_depth=False, *,
+                     camera_range_m=None):
     stem = f"{frame:010d}"
     directory = ROOT / drive
     with (directory / "image_02" / "data" / f"{stem}.png").open("rb") as image:
@@ -114,6 +115,8 @@ def points_for_frame(drive, frame, disparity, intrinsic, camera_from_lidar, resi
                         dtype="<f4").reshape(-1, 4)[:, :3]
     camera_xyz = apply_transform(camera_from_lidar, lidar)
     within = (camera_xyz[:, 2] >= MIN_Z) & (camera_xyz[:, 2] < MAX_Z)
+    if camera_range_m is not None:
+        within &= np.linalg.norm(camera_xyz, axis=1) <= camera_range_m
     camera_xyz, lidar = camera_xyz[within], lidar[within]
     projected = camera_xyz @ intrinsic.T
     uv = projected[:, :2] / projected[:, 2, None]
@@ -152,6 +155,8 @@ def points_for_frame(drive, frame, disparity, intrinsic, camera_from_lidar, resi
     dense_mask = np.isfinite(dense_z) & (dense_z >= MIN_Z) & (dense_z < MAX_Z)
     dense_pixels = np.column_stack([x[dense_mask], y[dense_mask]])
     dense = unproject(dense_pixels, dense_z[dense_mask], intrinsic)
+    if camera_range_m is not None:
+        dense = dense[np.linalg.norm(dense, axis=1) <= camera_range_m]
     return lidar, reconstructed, dense, camera_xyz[:, 2], pred_z
 
 
@@ -178,7 +183,7 @@ def summarize_distances(reference, estimate, gt_z, pred_z):
     }
 
 
-def reconstruct_clip(drive, frames, predictions, resize_depth=False):
+def reconstruct_clip(drive, frames, predictions, resize_depth=False, *, camera_range_m=None):
     intrinsic, cam_from_lidar, imu_from_lidar = camera_geometry(drive.split("/")[0])
     imu_from_cam = imu_from_lidar @ np.linalg.inv(cam_from_lidar)
     directory = ROOT / drive / "oxts" / "data"
@@ -191,7 +196,8 @@ def reconstruct_clip(drive, frames, predictions, resize_depth=False):
     reference, estimate, dense_maps, gt_z, pred_z = [], [], [], [], []
     for (frame, idx), pose in zip(frames, local_from_imu):
         lidar, pred, dense, z, pred_depth = points_for_frame(
-            drive, frame, predictions[idx], intrinsic, cam_from_lidar, resize_depth)
+            drive, frame, predictions[idx], intrinsic, cam_from_lidar, resize_depth,
+            camera_range_m=camera_range_m)
         # Validate the calibration chain: the same LiDAR point maps to the same
         # world point whether transformed through the camera or through LiDAR.
         posed_ref = apply_transform(pose @ imu_from_lidar, lidar)

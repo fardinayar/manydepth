@@ -75,25 +75,35 @@
   "metrics": {
     "adapted_vitl": {
       "entire_clip": {
-        "paired_returns": 687830,
-        "paired_median_m": 0.7123332325378657,
-        "paired_p90_m": 3.8529167176996943,
-        "paired_rmse_m": 3.1887259506746974,
-        "symmetric_mean_nearest_neighbor_m": 0.39416731767836205,
-        "camera_z_absrel": 0.0820984251350443
+        "paired_returns": 641172,
+        "paired_median_m": 0.660162384399192,
+        "paired_p90_m": 2.896753225340997,
+        "paired_rmse_m": 2.3499950039943944,
+        "symmetric_mean_nearest_neighbor_m": 0.3471344460714757,
+        "camera_z_absrel": 0.0781822159428252
       }
     },
     "metric3d": {
       "entire_clip": {
-        "paired_returns": 687830,
-        "paired_median_m": 0.5509898056862291,
-        "paired_p90_m": 3.0966990465139683,
-        "paired_rmse_m": 2.9060170076793437,
-        "symmetric_mean_nearest_neighbor_m": 0.4260418360247719,
-        "camera_z_absrel": 0.06912902442941027
+        "paired_returns": 641172,
+        "paired_median_m": 0.49871884535086486,
+        "paired_p90_m": 2.4422280956224505,
+        "paired_rmse_m": 2.0974323518813986,
+        "symmetric_mean_nearest_neighbor_m": 0.3195892720977246,
+        "camera_z_absrel": 0.06547149605108821
       }
     }
   },
   "protocol": "Direct metric depth and the same supplied GPS/IMU poses for all views. LiDAR comparisons use the same visible LiDAR returns for both models. No fitting to LiDAR or rescaling. The display maps use regular image-grid sampling.",
-  "view_limits": "Both perspectives show the full trajectory and a 45 m corridor around it. Shared view limits are set by LiDAR and the poses. Overhead views show low surfaces only, at or below 1.5 m relative to the first IMU pose."
+  "view_limits": "The overhead views show the full trajectory within a 45 m corridor. Shared view limits are set by LiDAR and the poses. Overhead views show low surfaces only, at or below 1.5 m relative to the first IMU pose.",
+  "map_display": {
+    "per_frame_camera_range_m": 35.0,
+    "range_filter": "Reject LiDAR and dense predicted points beyond the Euclidean range from each camera. Paired errors retain the model predictions on every eligible LiDAR ray.",
+    "reference_point_color": "Height relative to the first IMU pose in meters",
+    "model_point_color": "3D distance to the nearest retained return in the full fused LiDAR cloud in meters",
+    "distance_color_scale_m": [
+      0,
+      2.0
+    ]
+  }
 }
