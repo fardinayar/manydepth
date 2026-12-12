@@ -1,5 +1,6 @@
-"""Select a held-out 90-degree KITTI turn using only the supplied trajectory."""
+"""Select or extend a held-out KITTI turn using only the supplied trajectory."""
 
+import argparse
 import hashlib
 import json
 from concurrent.futures import ThreadPoolExecutor
@@ -61,6 +62,47 @@ def candidate_windows(drive):
     return sorted(out)[:1]
 
 
+def prepare_extension():
+    manifest = json.loads((OUT / "inputs.json").read_text())
+    selection = manifest["selection"]
+    previous = selection["frames"]
+    drive = selection["drive"]
+    directory = ROOT / drive
+    start = previous[0] - 10 * STRIDE
+    frames = list(range(start, previous[-1] + 1, STRIDE))
+    timestamps = (directory / "image_02/timestamps.txt").read_text().splitlines()
+    times = [datetime.fromisoformat(timestamps[i]) for i in (start, frames[-1])]
+    packets = np.array([np.loadtxt(directory / "oxts/data" / f"{i:010d}.txt") for i in frames])
+    latitude_scale = np.cos(np.deg2rad(packets[0, 0]))
+    positions = np.array([imu_pose(p, latitude_scale)[:2, 3] for p in packets])
+    yaw = np.rad2deg(np.unwrap(packets[:, 5]))
+    center_frame = previous[selection["turn_center_sample"]]
+    manifest["selection"] = {
+        "drive": drive,
+        "frames": frames,
+        "frame_interval": STRIDE,
+        "duration_seconds": (times[1] - times[0]).total_seconds(),
+        "yaw_change_degrees": float(yaw[-1] - yaw[0]),
+        "path_length_m": float(np.linalg.norm(np.diff(positions, axis=0), axis=1).sum()),
+        "turn_center_sample": frames.index(center_frame),
+        "selection": "Retain the original held-out turn and extend its approach by ten sampled frames. "
+                     "Select the extension from the synchronized trajectory before model inference.",
+    }
+    fx = manifest["samples"][0]["fx"]
+    samples = []
+    for i in frames:
+        stem = f"{i:010d}"
+        if not (directory / "velodyne_points/data" / f"{stem}.bin").is_file():
+            raise FileNotFoundError(f"Missing synchronized LiDAR for {drive} frame {i}")
+        rgb = directory / "image_02/data" / f"{stem}.png"
+        samples.append({"id": f"frame_{i:04d}", "frame": i, "rgb": str(rgb),
+                        "rgb_sha256": hash_file(rgb), "fx": fx})
+    manifest["samples"] = samples
+    manifest["output_dir"] = "outs/kitti_lidar_turn_extended"
+    (OUT / "extended_inputs.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(f"{drive} frames {start}–{frames[-1]}, {len(frames)} synchronized samples", flush=True)
+
+
 def main():
     test = {line.split()[0] for line in SPLIT.read_text().splitlines()}
     train = {line.split()[0] for line in Path("splits/eigen_zhou/train_files.txt").read_text().splitlines()}
@@ -102,4 +144,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--extend-approach", action="store_true")
+    args = parser.parse_args()
+    if args.extend_approach:
+        prepare_extension()
+    else:
+        main()

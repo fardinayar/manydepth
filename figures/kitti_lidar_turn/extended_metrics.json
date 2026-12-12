@@ -1,0 +1,99 @@
+{
+  "selection": {
+    "drive": "2011_09_26/2011_09_26_drive_0117_sync",
+    "frames": [
+      485,
+      490,
+      495,
+      500,
+      505,
+      510,
+      515,
+      520,
+      525,
+      530,
+      535,
+      540,
+      545,
+      550,
+      555,
+      560,
+      565,
+      570,
+      575,
+      580,
+      585,
+      590,
+      595,
+      600,
+      605,
+      610,
+      615,
+      620,
+      625,
+      630,
+      635,
+      640,
+      645,
+      650,
+      655
+    ],
+    "frame_interval": 5,
+    "duration_seconds": 17.583642,
+    "yaw_change_degrees": 90.0104091079032,
+    "path_length_m": 76.19065208783897,
+    "turn_center_sample": 22,
+    "selection": "Retain the original held-out turn and extend its approach by ten sampled frames. Select the extension from the synchronized trajectory before model inference."
+  },
+  "models": {
+    "adapted_vitl": {
+      "input_hw": [
+        378,
+        1246
+      ],
+      "preprocessing": "PIL LANCZOS, ImageNet normalization",
+      "weights_sha256": {
+        "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/depth.pth": "e2215936263323b128330608dbf7b632393cc3daf773b64cd768580a7930369e",
+        "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/encoder.pth": "addc8bdeb248e5e77b59f2663cb35ad95b9bbc80f644df1ade5b81b8e06127a0",
+        "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/pose.pth": "184134696e942a625655dc2f745d7c6d4724ffdff308e119ce243cfe5e562a74",
+        "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/pose_encoder.pth": "1ad659f977240360904514a28e1b2b628fdad304bb9edbaf8df710d319f39277",
+        "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/scheduler.pth": "df96c6ab10e5cfaa23d94a326a9681f98da8c1e6ff07a25030fec0e28f7d0970",
+        "/data/fardin/manydepth/released/mdp_518_vitl/weights_4/training_state.pth": "2edb5c1c1a3bb3fa815245df2714ed7bb88e38d72f50811e583f2ae90b3d1e05"
+      }
+    },
+    "metric3d": {
+      "input_hw": [
+        616,
+        1064
+      ],
+      "preprocessing": "Official hubconf.py aspect resize/pad/ImageNet transform",
+      "weights_sha256": {
+        "/data/fardin/manydepth/outs/visual_comparison/checkpoints/metric_depth_vit_large_800k.pth": "15328ffc42b528b95f188687418f6f03b3f123eb34ccdbd686c112abbea6d972"
+      }
+    }
+  },
+  "metrics": {
+    "adapted_vitl": {
+      "entire_clip": {
+        "paired_returns": 687830,
+        "paired_median_m": 0.7123332325378657,
+        "paired_p90_m": 3.8529167176996943,
+        "paired_rmse_m": 3.1887259506746974,
+        "symmetric_mean_nearest_neighbor_m": 0.39416731767836205,
+        "camera_z_absrel": 0.0820984251350443
+      }
+    },
+    "metric3d": {
+      "entire_clip": {
+        "paired_returns": 687830,
+        "paired_median_m": 0.5509898056862291,
+        "paired_p90_m": 3.0966990465139683,
+        "paired_rmse_m": 2.9060170076793437,
+        "symmetric_mean_nearest_neighbor_m": 0.4260418360247719,
+        "camera_z_absrel": 0.06912902442941027
+      }
+    }
+  },
+  "protocol": "Direct metric depth and the same supplied GPS/IMU poses for all views. LiDAR comparisons use the same visible LiDAR returns for both models. No fitting to LiDAR or rescaling. The display maps use regular image-grid sampling.",
+  "view_limits": "Both perspectives show the full trajectory and a 45 m corridor around it. Shared view limits are set by LiDAR and the poses. Overhead views show low surfaces only, at or below 1.5 m relative to the first IMU pose."
+}

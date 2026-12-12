@@ -1,5 +1,6 @@
 """Compare direct metric depth on a KITTI turn with supplied poses."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -71,17 +72,20 @@ def draw_view(ax, projected, heights, trajectory, extent, norm, cmap):
             bbox={"facecolor": "white", "edgecolor": "none", "alpha": .85, "pad": 1})
 
 
-def plot_turn(clouds, origins, selection):
-    bend = origins[selection["turn_center_sample"]]
+def plot_turn(clouds, origins, selection, extended=False):
     route_center = origins.mean(axis=0)
     turn_side = np.sign(selection["yaw_change_degrees"])
     views = (
         ("Overhead · low surfaces", view_basis(0, 90), origins, ROUTE_RADIUS, route_center),
         ("Oblique · full turn", view_basis(135 * turn_side, 34), origins, ROUTE_RADIUS, route_center),
-        ("Low oblique · turn detail", view_basis(-120 * turn_side, 22), bend, CORNER_RADIUS, bend),
     )
-    fig, axes = plt.subplots(3, 3, figsize=(13.3, 12.1))
-    fig.subplots_adjust(left=.08, right=.97, top=.88, bottom=.10, wspace=.09, hspace=.15)
+    if not extended:
+        bend = origins[selection["turn_center_sample"]]
+        views += (("Low oblique · turn detail", view_basis(-120 * turn_side, 22), bend, CORNER_RADIUS, bend),)
+    fig, axes = plt.subplots(len(views), 3, figsize=(13.3, 7.4 if extended else 12.1))
+    fig.subplots_adjust(left=.08, right=.97, top=.86 if extended else .88,
+                        bottom=.13 if extended else .10, wspace=.09,
+                        hspace=.08 if extended else .15)
     norm = colors.Normalize(*HEIGHT_INTERVAL)
     cmap = "viridis"
     for row, (name, basis, centers, radius, center) in enumerate(views):
@@ -96,8 +100,11 @@ def plot_turn(clouds, origins, selection):
         projected = [(points - center) @ basis.T for points in selected]
         route = ((origins - center) @ basis.T)[:, :2]
         # Share panel extents chosen using the reference and the supplied poses.
+        reference_bounds = projected[0][:, :2]
+        if not extended:
+            reference_bounds = np.percentile(reference_bounds, [1, 99], axis=0)
         route_mask = within_radius(origins, centers, radius)
-        bounds = np.vstack([np.percentile(projected[0][:, :2], [1, 99], axis=0), route[route_mask]])
+        bounds = np.vstack([reference_bounds, route[route_mask]])
         lo, hi = bounds.min(axis=0), bounds.max(axis=0)
         margin = .055 * np.max(hi - lo)
         extent = (lo[0] - margin, hi[0] + margin, lo[1] - margin, hi[1] + margin)
@@ -111,18 +118,21 @@ def plot_turn(clouds, origins, selection):
     drive = selection["drive"].split("/")[-1].split("_")[-2]
     title = f"KITTI drive {drive} · {abs(selection['yaw_change_degrees']):.0f}° {direction} turn"
     fig.suptitle(title, fontsize=19, fontweight="bold", y=.973)
-    subtitle = f"{len(origins)} frames · every fifth frame · {selection['path_length_m']:.0f} m traveled · supplied GPS/IMU poses"
-    fig.text(.525, .934, subtitle, ha="center", fontsize=11, color="#354451")
-    cax = fig.add_axes([.32, .044, .39, .012])
+    subtitle = (f"{len(origins)} sampled frames · {selection['path_length_m']:.0f} m in "
+                f"{selection['duration_seconds']:.1f} s · supplied GPS/IMU poses" if extended else
+                f"{len(origins)} frames · every fifth frame · {selection['path_length_m']:.0f} m traveled · supplied GPS/IMU poses")
+    fig.text(.525, .912 if extended else .934, subtitle, ha="center", fontsize=11, color="#354451")
+    cax = fig.add_axes([.32, .073 if extended else .044, .39, .012])
     colorbar = fig.colorbar(cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax, orientation="horizontal")
     colorbar.set_label("Height relative to the first IMU pose (m)", fontsize=9)
-    fig.savefig(OUT / "turn_comparison.png", dpi=180, facecolor="white")
-    fig.savefig(OUT / "turn_comparison.pdf", dpi=220, facecolor="white")
+    basename = "turn_comparison_extended" if extended else "turn_comparison"
+    fig.savefig(OUT / (basename + ".png"), dpi=180, facecolor="white")
+    fig.savefig(OUT / (basename + ".pdf"), dpi=220, facecolor="white")
     plt.close(fig)
 
 
-def main():
-    manifest = json.loads((OUT / "inputs.json").read_text())
+def main(extended=False):
+    manifest = json.loads((OUT / ("extended_inputs.json" if extended else "inputs.json")).read_text())
     selection = manifest["selection"]
     frames = selection["frames"]
     if frames != [row["frame"] for row in manifest["samples"]] or np.any(np.diff(frames) != 5):
@@ -137,11 +147,10 @@ def main():
             reference = ref
         else:
             np.testing.assert_array_equal(reference, ref)
-        corner = within_radius(ref, origins[selection["turn_center_sample"]], CORNER_RADIUS)
-        scores[name] = {
-            "entire_clip": summarize_distances(ref, compared, gt, pred),
-            "turn_detail": summarize_distances(ref[corner], compared[corner], gt[corner], pred[corner]),
-        }
+        scores[name] = {"entire_clip": summarize_distances(ref, compared, gt, pred)}
+        if not extended:
+            corner = within_radius(ref, origins[selection["turn_center_sample"]], CORNER_RADIUS)
+            scores[name]["turn_detail"] = summarize_distances(ref[corner], compared[corner], gt[corner], pred[corner])
         clouds.append(dense)
         print(name, json.dumps(scores[name]), flush=True)
     results = {
@@ -149,13 +158,18 @@ def main():
         "protocol": "Direct metric depth and the same supplied GPS/IMU poses for all views. "
                     "LiDAR comparisons use the same visible LiDAR returns for both models. "
                     "No fitting to LiDAR or rescaling. The display maps use regular image-grid sampling.",
-        "view_limits": "45 m around the supplied trajectory, with a 24 m detail region centered "
-                       "on the pose at the midpoint of the heading change. Shared view limits are set by LiDAR and the poses. "
-                       "Overhead views show low surfaces only, at or below 1.5 m relative to the first IMU pose.",
+        "view_limits": (("Both perspectives show the full trajectory and a 45 m corridor around it. " if extended else
+                         "45 m around the supplied trajectory, with a 24 m detail region centered "
+                         "on the pose at the midpoint of the heading change. ") +
+                        "Shared view limits are set by LiDAR and the poses. "
+                        "Overhead views show low surfaces only, at or below 1.5 m relative to the first IMU pose."),
     }
-    (OUT / "metrics.json").write_text(json.dumps(results, indent=2) + "\n")
-    plot_turn([reference, *clouds], origins, selection)
+    metrics_file = "extended_metrics.json" if extended else "metrics.json"
+    (OUT / metrics_file).write_text(json.dumps(results, indent=2) + "\n")
+    plot_turn([reference, *clouds], origins, selection, extended=extended)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--extended", action="store_true", help="Render full maps for the longer turn")
+    main(parser.parse_args().extended)
