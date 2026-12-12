@@ -35,7 +35,7 @@ RELATIVE = {"prodepth", "depth_anything"}
 SCENES = (
     (338, "Brick wall behind a parked car", (735, 91, 1223, 335), (879, 146, 1062, 167)),
     (446, "Foreground motorcycles", (748, 104, 1242, 351), (1105, 238, 1236, 293)),
-    (474, "Shadowed building façade", (750, 57, 1238, 301), (924, 138, 1049, 193)),
+    (279, "Pedestrian-crossing sign", (428, 100, 680, 226), (515, 152, 530, 170)),
     (83, "White van in a high-contrast street", (282, 84, 770, 328), (479, 161, 518, 188)),
 )
 
@@ -83,7 +83,7 @@ def main():
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42,
                          "font.size": 7, "text.color": "#161b22"})
-    figure = plt.figure(figsize=(7.16, 4.0), facecolor="white")
+    figure = plt.figure(figsize=(7.16, 3.45), facecolor="white")
     style = {"cmap": "magma_r", "norm": LogNorm(vmin=3, vmax=80)}
     left, panel_width, spacing = .014, .155, .008
     for i, label in enumerate(("RGB", *MODELS.values())):
@@ -113,9 +113,7 @@ def main():
         scoring = np.zeros_like(valid)
         scoring[y0:y1, x0:x1] = valid[y0:y1, x0:x1]
         actual = gt[scoring]
-        figure_y = .735 - .215 * j
-        figure.text(left, figure_y + .154, f"({chr(97 + j)})  {label}",
-                    weight="bold", va="bottom", size=8)
+        figure_y = .762 - .211 * j
 
         panels = [(rgb[in_crop], f"LiDAR {np.median(actual):.1f} m")]
         for model in MODELS:
@@ -137,25 +135,26 @@ def main():
                          "lidar_median_m": float(np.median(actual)), "predicted_median_m": median,
                          "absrel_percent": absrel_pct, "affine_absrel_percent": aligned_absrel_pct,
                          "affine_scale": scale, "affine_shift": shift})
-            panels.append((shown[in_crop], f"{median:.1f} m  ·  {absrel_pct:.1f}%"))
+            panels.append((shown[in_crop], f"{median:.1f} m"))
 
         for i, (data, numbers) in enumerate(panels):
             panel_left = left + i * (panel_width + spacing)
-            axis = figure.add_axes((panel_left, figure_y, panel_width, .145))
+            axis = figure.add_axes((panel_left, figure_y, panel_width, .166))
             axis.imshow(data, interpolation="nearest", **(style if i else {}))
-            outlined_box(axis, region, crop)
+            if i == 0:
+                outlined_box(axis, region, crop)
             axis.set_axis_off()
             figure.text(panel_left + panel_width / 2, figure_y - .007, numbers,
                         ha="center", va="top", size=7.2)
 
-    cax = figure.add_axes((.352, .042, .365, .012))
+    cax = figure.add_axes((.352, .052, .365, .012))
     mapper = ScalarMappable(**style)
     color = figure.colorbar(mapper, cax=cax, orientation="horizontal", ticks=(3, 5, 10, 20, 40, 80))
     color.minorticks_off()
     color.ax.set_xticklabels(("3", "5", "10", "20", "40", "80"))
     color.ax.tick_params(length=2, pad=1.5, labelsize=6.8)
     color.outline.set_visible(False)
-    figure.text(.336, .048, "Depth (m)", ha="right", va="center", size=7.2)
+    figure.text(.336, .058, "Depth (m)", ha="right", va="center", size=7.2)
 
     with (OUTPUT / "regional_depth.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
